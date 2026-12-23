@@ -1,0 +1,68 @@
+﻿field,type,definition,unit,source,role
+site_id,str,대청호 경보 지점명,지점,K02·03,결합 키
+issue_at,datetime64[us],매주 월요일 발행 기준시각,KST,달력,결합 키
+g_code,str,"매뉴얼의 경보 지점 코드, 과거 유효기간 미상",코드,K03,공간 대응 후보
+lat,float64,경보 지점 북위,도,K03,공간 대응 후보
+lon,float64,경보 지점 동경,도,K03,공간 대응 후보
+station,int64,대응 기상관서 후보,관서 번호,K04,공간 대응 후보
+target_date,datetime64[us],발행일에서 7일 뒤인 목표일,KST 일자,달력,정답·평가 전용
+season_sin,float64,연초부터의 경과일을 해당 연도 길이로 나눈 주기의 사인,무차원,달력,입력 후보
+season_cos,float64,같은 연중 주기의 코사인,무차원,달력,입력 후보
+state_asof,Int64,발행 직전 일요일 말 복원한 단계,"0 미발령, 1 관심, 2 경계",K03·07,회고 분석
+state_t7,Int64,다음 주 월요일 직전 복원한 단계,"0 미발령, 1 관심, 2 경계",K03·07,정답·평가 전용
+source,str,발행 직전 단계 복원 근거,자료 ID,K03·07,회고 분석
+target_cells,float64,목표창 내 유효 유해남조류 세포수,세포/mL,K02,정답·평가 전용
+target_sample_date,datetime64[ns],선택된 목표 채수일,KST 일자,K02,정답·평가 전용
+target_available_at,datetime64[ns],정답 최초 게시일 말,KST,K02,정답·평가 전용
+lead_days,float64,발행일에서 목표 채수일까지 일수,일,K02,정답·평가 전용
+target_file,str,정답의 최초 게시 파일,파일명,K02,정답·평가 전용
+cells_last,float64,최근 공개 유해남조류 세포수,세포/mL,K02,입력 후보
+cells_age_days,float64,유해남조류 세포수 채수일부터 발행일까지,일,K02,입력 후보
+cells_available_at,datetime64[ns],유해남조류 세포수의 최초 게시일 말,KST,K02,시점·출처 검산
+sample_date,datetime64[ns],최근 공개 세포수의 채수일,KST 일자,K02,시점·출처 검산
+source_record_id,str,최근 공개 세포수의 출처,파일명,K02,시점·출처 검산
+water_temp_last,float64,최근 공개 현장 수온,°C,K02,입력 후보
+water_temp_age_days,float64,현장 수온 채수일부터 발행일까지,일,K02,입력 후보
+water_temp_available_at,datetime64[ns],현장 수온의 최초 게시일 말,KST,K02,시점·출처 검산
+water_temp_mean2,float64,"최근 공개된 유효 수온 두 건의 평균, 시간 간격 가변",°C,K02,입력 후보
+chla_last,float64,최근 공개 클로로필 a,mg/m³,K02,입력 후보
+chla_age_days,float64,클로로필 a 채수일부터 발행일까지,일,K02,입력 후보
+chla_available_at,datetime64[ns],클로로필 a의 최초 게시일 말,KST,K02,시점·출처 검산
+target_band,Int64,목표 채수 구간,"0 <1천, 1 ≥1천 및 <1만, 2 ≥1만 세포/mL",K02,정답·평가 전용
+last_band,Int64,최근 공개 채수 구간,target_band와 동일,K02,입력 후보
+air_temp_days,float64,D−8~D−2 기온 평균의 유효 관측 일수,일,K04,회고 분석
+air_temp_7d,float64,D−8~D−2 기온 평균,°C,K04,회고 분석
+air_temp_7d_prev,float64,D−15~D−9 기온 평균,°C,K04,회고 분석
+air_temp_7d_lag2,float64,D−22~D−16 기온 평균,°C,K04,회고 분석
+rain_days,float64,D−8~D−2 원열 강수량 합의 유효 관측 일수,일,K04,회고 분석
+rain_7d,float64,D−8~D−2 원열 강수량 합,mm,K04,회고 분석
+rain_7d_prev,float64,D−15~D−9 원열 강수량 합,mm,K04,회고 분석
+rain_7d_lag2,float64,D−22~D−16 원열 강수량 합,mm,K04,회고 분석
+rain_checked_days,float64,D−8~D−2 월합 대조 후 강수량 합의 유효 관측 일수,일,K04,회고 분석
+rain_checked_7d,float64,D−8~D−2 월합 대조 후 강수량 합,mm,K04,회고 분석
+wind_days,float64,D−8~D−2 풍속 평균의 유효 관측 일수,일,K04,회고 분석
+wind_7d,float64,D−8~D−2 풍속 평균,m/s,K04,회고 분석
+sunshine_days,float64,D−8~D−2 일조시간 합의 유효 관측 일수,일,K04,회고 분석
+sunshine_7d,float64,D−8~D−2 일조시간 합,시간,K04,회고 분석
+inflow_days,float64,D−8~D−2 댐 유입량 평균의 유효 관측 일수,일,K06,회고 분석
+inflow_7d,float64,D−8~D−2 댐 유입량 평균,m³/s,K06,회고 분석
+inflow_7d_prev,float64,D−15~D−9 댐 유입량 평균,m³/s,K06,회고 분석
+inflow_7d_lag2,float64,D−22~D−16 댐 유입량 평균,m³/s,K06,회고 분석
+outflow_days,float64,D−8~D−2 댐 총방류량 평균의 유효 관측 일수,일,K06,회고 분석
+outflow_7d,float64,D−8~D−2 댐 총방류량 평균,m³/s,K06,회고 분석
+outflow_7d_prev,float64,D−15~D−9 댐 총방류량 평균,m³/s,K06,회고 분석
+outflow_7d_lag2,float64,D−22~D−16 댐 총방류량 평균,m³/s,K06,회고 분석
+storage_pct_days,float64,D−8~D−2 댐 저수율 평균의 유효 관측 일수,일,K06,회고 분석
+storage_pct_7d,float64,D−8~D−2 댐 저수율 평균,%,K06,회고 분석
+dam_rain_days,float64,D−8~D−2 댐 강우량 합의 유효 관측 일수,일,K06,회고 분석
+dam_rain_7d,float64,D−8~D−2 댐 강우량 합,mm,K06,회고 분석
+dam_rain_7d_prev,float64,D−15~D−9 댐 강우량 합,mm,K06,회고 분석
+dam_rain_7d_lag2,float64,D−22~D−16 댐 강우량 합,mm,K06,회고 분석
+level_last,float64,D−2 댐 수위,EL.m,K06,회고 분석
+level_change,float64,D−2 수위에서 D−9 수위를 차감,m,K06,회고 분석
+era_solar_days,float64,D−8~D−2 재분석 단파 일사량 합의 유효 관측 일수,일,I04,회고 분석
+era_solar_7d,float64,D−8~D−2 재분석 단파 일사량 합,MJ/m²,I04,회고 분석
+era_rain_days,float64,D−8~D−2 재분석 강수량 합의 유효 관측 일수,일,I04,회고 분석
+era_rain_7d,float64,D−8~D−2 재분석 강수량 합,mm,I04,회고 분석
+era_temp_days,float64,D−8~D−2 재분석 기온 평균의 유효 관측 일수,일,I04,회고 분석
+era_temp_7d,float64,D−8~D−2 재분석 기온 평균,°C,I04,회고 분석

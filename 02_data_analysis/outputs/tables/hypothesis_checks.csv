@@ -1,0 +1,10 @@
+﻿test,train,dev,metric,value,interval_low,interval_high,bootstrap_n
+H01,470,170,B2-B1 macro-F1,0.06955054787,0.0118089014,0.1564343842,1967
+H03,470,167,base_AP,0.9697928275,,,0
+H03,470,167,base_Brier,0.07756864894,,,0
+H03,470,167,base_positive_share,0.4311377246,,,0
+H03,470,167,plus_AP,0.9715070953,,,0
+H03,470,167,plus_Brier,0.07881221087,,,0
+H03,470,167,plus_positive_share,0.4311377246,,,0
+H04,470,167,base_log_MAE,1.876669606,,,0
+H04,470,167,plus_log_MAE,1.845891095,,,0
