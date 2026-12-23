@@ -1,0 +1,7 @@
+# Local caches and temporary Quarto build artifacts
+report/index_files/
+report/.quarto/
+report/assets/
+__pycache__/
+*.pyc
+.DS_Store
