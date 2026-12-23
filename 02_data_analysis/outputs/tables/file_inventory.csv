@@ -2,6 +2,18 @@
 .env.example,공유 검토 후보
 .gitignore,공유 검토 후보
 README.md,공유 검토 후보
+annual_review/README.md,공유 검토 후보
+annual_review/collect.py,공유 검토 후보
+annual_review/coverage.svg,공유 검토 후보
+annual_review/crosscheck.py,공유 검토 후보
+annual_review/evaluate.py,공유 검토 후보
+annual_review/extract.py,공유 검토 후보
+annual_review/figures.py,공유 검토 후보
+annual_review/review.md,공유 검토 후보
+annual_review/run.py,공유 검토 후보
+annual_review/site_year.svg,공유 검토 후보
+annual_review/sources.csv,공유 검토 후보
+annual_review/weekly.py,공유 검토 후보
 data/interim/alert_events.csv,로컬 전용
 data/interim/alert_periods.csv,로컬 전용
 data/interim/dam_daily.csv,로컬 전용
