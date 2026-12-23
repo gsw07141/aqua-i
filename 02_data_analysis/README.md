@@ -1,8 +1,52 @@
 # AQUA-I | 대청호 다음 주 녹조 위험을 평가하기 위한 데이터
 
-**[1주차 회의용 요약](reports/10_week1_summary.md)** · [그림 8개와 해석](reports/06_eda_report.md) · [데이터 목록](data/metadata/data_catalog.csv) · [공유 검토용 파일 목록](outputs/tables/file_inventory.csv)
+**[1주차 회의용 요약](reports/10_week1_summary.md)** · [그림 8개와 해석](reports/06_eda_report.md) · [데이터 목록](data/metadata/data_catalog.csv) · [기관별 다운로드 안내](reports/02_data_collection.md) · [공유 검토용 파일 목록](outputs/tables/file_inventory.csv)
 
 문의·추동·회남에서 매주 월요일 0시까지 공개된 자료로 다음 주 채수 농도 구간을 구분할 수 있는지 살펴본 작업이다. 취수·정수 준비를 위한 탐색 단계다. 단일 시료의 농도 구간과 행정기관의 경보 발효 이력을 별도로 다룬다.
+
+## 왜 이 다섯 자료를 골랐나
+
+매주 월요일에 **다음 주 어느 지점에서 유해남조류 농도가 높아질지** 예측하려면 채수 결과가 필요하다. 또 현장에서 언제 경보가 바뀌었는지 확인하려면 발령 기록이 필요하다. 두 기록을 따로 수집하고, 채수 전의 기상과 댐 운영 조건을 비교할 수 있는 자료를 더했다. 25개 후보 중 **세 지점과 관측 날짜가 맞는지, 당시 공개된 값인지, 같은 출처에서 다시 받을 수 있는지**를 우선 확인했다.
+
+| 자료 | 선택한 이유 | 분석에서 맡은 역할 |
+|---|---|---|
+| K02 금강청 조류현황 | 문의·추동·회남의 채수일, 세포수, 수온을 한 표에서 확인할 수 있다. | 다음 주 실제 농도를 정답으로 만들고, 발행일 전에 공개된 최근값을 입력으로 썼다. |
+| K03 조류경보제 운영 매뉴얼 | 과거 발령 구간과 경보 지점 코드가 한 문서에 있어 연도별 집계와 위치를 검산할 수 있다. | 2016~2024년 발령 이력과 지점 대응을 확인했다. |
+| K07 금강청 발령문 | 매뉴얼 이후의 변동을 이어서 볼 수 있고 실제 발효일과 시각이 적혀 있다. | 2025~2026년 단계 변화를 복원하고 채수일의 농도와 비교했다. |
+| K04 기상청 일 관측 | 지점별로 대응시킨 청주·대전·보은 관서에서 기온, 강수, 풍속과 일조를 같은 일 단위로 얻을 수 있다. | 기상 조건이 다른 주를 비교했다. 강수 공란의 의미가 불확실해 월합으로 보완한 값은 예측 입력에서 제외했다. |
+| K06 K-water 대청댐 일 수문 | 세 지점이 공유하는 댐의 수위·유입·방류가 4,368일간 이어져 있다. | 최근 7일과 그 전 7일의 유입량·강우량을 비교해 시간차가 예측에 도움이 되는지 살폈다. |
+
+예를 들어 고농도 채수 131건 중 당일 종료 시점에 경계였던 사례는 [95건](outputs/tables/sample_vs_stage.csv)이었다. 세포수로 경보 단계를 대신 정하면 나머지 36건에서 실제 상태와 달라진다. 그래서 **채수 농도 예측**과 **공식 경보 변화 평가**를 분리했다.
+
+[선정 기준·보조 자료의 활용 범위](reports/01_data_research.md) · [기관별 다운로드 예시와 전체 수집 현황](reports/02_data_collection.md) · [자료별 이용 조건](data/metadata/licenses.md)
+
+## 원본 데이터 받기
+
+**표본 한 건만 보려면** [금강청 조류현황 게시물](https://mcee.go.kr/gg/web/board/read.do?boardId=1916280&boardMasterId=715&menuId=10141)에서 첨부 HWPX를 열어 대청호 세 지점의 채수일과 세포수를 확인한다. [수집 안내](reports/02_data_collection.md)에는 핵심 5종의 원문과 직접 다운로드 예시가 있다.
+
+**분석 자료 전체를 받으려면** 팀 저장소 읽기 권한이 있는 계정으로 아래 명령을 실행한다. 원본 18종 436개(약 237 MB)를 각 제공처에서 받는다. 이 경로에는 공공데이터포털 API 키가 필요 없다. 최초 수집본의 개별 URL과 저장 위치는 [수집 목록](data/metadata/download_manifest.csv)에 고정했다.
+
+```bash
+git clone --branch junseong/week1-data --single-branch https://github.com/gsw07141/aqua-i.git
+cd aqua-i/02_data_analysis
+uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install -r requirements.lock
+uv pip check
+python src/download_data.py
+```
+
+이미 브랜치를 받은 팀원은 `02_data_analysis`에서 환경 설정부터 진행한다. 가상환경까지 준비했다면 활성화 후 마지막 명령만 실행한다. 정상 종료하면 `data/raw/`에 원본이 생긴다. 중간에 연결이 끊기면 같은 명령으로 이어 받는다. 등록된 해시와 다른 기존 파일이 있으면 덮어쓰지 않고 멈춘다.
+
+**분석용 CSV까지 만들려면** 같은 폴더와 환경에서 아래 명령을 실행한다. 원본이 이미 있으면 해시를 대조하고 분석 단계로 넘어간다. 바로 분석까지 진행할 때는 앞의 `python src/download_data.py`를 생략해도 된다.
+
+```bash
+python src/run.py
+python src/notebooks.py
+python src/verify.py
+```
+
+주간 통합표는 `data/processed/weekly_integrated.csv`에 생성된다. 1주차 기준 1,716행 × 67열이다. 모델 개발 시에는 같은 폴더의 `weekly_inputs.csv`와 `weekly_targets.csv`를 지점과 발행 시각으로 연결한다. [67개 열의 정의와 용도](data/metadata/weekly_dictionary.csv)에서 정답과 검산 열을 확인할 수 있다.
 
 ## 먼저 볼 결과
 
@@ -15,23 +59,13 @@
 
 분석 폴더 안에서 Linux, Python 3.12.3, uv, CPU로 실행했다. 기존 팀 환경 설정은 없었다. 데이터 규모가 작고 표 추출과 검증이 주된 연산이라 GPU와 PyTorch는 쓰지 않았다. 한글 글꼴은 NanumGothic을 사용했다. Malgun Gothic, AppleGothic, Noto Sans CJK KR도 인식한다. Python에서 그래프가 깨지면 해당 글꼴이 시스템에 등록됐는지 확인한다.
 
-저장소 최상위에서 `cd 02_data_analysis`로 이동한 뒤 실행한다. 처음 설치할 때만 가상환경을 생성한다. [직접 의존성](requirements.txt)과 [검증한 전체 버전](requirements.lock)을 분리했다. 이미 준비된 서버에서는 활성화부터 시작한다.
-
-```bash
-uv venv --python 3.12 .venv
-source .venv/bin/activate
-uv pip install -r requirements.lock
-uv pip check
-python src/run.py
-python src/notebooks.py
-python src/verify.py
-```
+[직접 의존성](requirements.txt)과 [검증한 전체 버전](requirements.lock)을 분리했다.
 
 uv가 없는 환경에서는 Python 3.12의 `python -m venv .venv`와 활성화 후 `python -m pip install -r requirements.lock`을 사용할 수 있다. 검증에 assert를 사용하므로 Python 최적화 옵션은 끈다. 현재 기록된 해시와 행 수는 이 버전의 원본과 보고서에 대응한다.
 
 ### 다시 받을 때와 다시 계산할 때
 
-[전체 실행](src/run.py)은 아래 1~7단계를 순서대로 호출하며 오류가 나면 멈춘다. 원본이 있으면 네트워크 다운로드를 건너뛰고 해시를 대조한다. 비어 있는 환경에서는 `data/metadata/download_manifest.csv`와 `bulletins.csv`를 함께 받아 두어야 한다. 기본 분석에는 키가 필요 없다. 원본은 건드리지 않고 이 폴더 안에서 파생표와 그래프를 다시 만든다.
+[전체 실행](src/run.py)은 아래 1~7단계를 순서대로 호출하며 오류가 나면 멈춘다. 원본이 있으면 네트워크 다운로드를 건너뛰고 해시를 대조한다. 재수집에 필요한 `data/metadata/download_manifest.csv`와 `data/metadata/bulletins.csv`는 이 브랜치에 포함돼 있다. 기본 분석에는 키가 필요 없다. 원본은 건드리지 않고 이 폴더 안에서 파생표와 그래프를 다시 만든다.
 
 | 순서 | 단독 실행 명령 | 주된 결과 |
 |---|---|---|
@@ -45,7 +79,7 @@ uv가 없는 환경에서는 Python 3.12의 `python -m venv .venv`와 활성화 
 | 8 | `python src/notebooks.py` | 기존 노트북 5개를 각자 새 커널에서 처음부터 실행해 출력 저장 |
 | 9 | `python src/verify.py` | 1주차 수치, 공개일·키, 노트북 출력, PNG, 링크, 제외 규칙, 공유 후보 텍스트 검산 및 파일 목록 생성 |
 
-단계 8~9는 별도로 실행한다. 로그는 `logs/pipeline.log`에 쌓인다. 최초 수집 실패 기록은 `logs/failed.csv`에 있다. 재수집 시각·새 해시는 로컬 `data/metadata/retrievals.local.csv`에 쓴다. 다운로드 제한이나 인증 요청이 뜨면 중지하고 [수집 상세](reports/02_data_collection.md)에서 공식 경로를 확인한다. 원본이 변경되면 표의 기간·값·헤더를 대조하고 동일 판본으로 간주할 근거를 확인한다. 포털 경로 변경·동적 엑셀 때문에 향후 바이트 동일성은 보장되지 않는다. 새 기준일의 데이터를 추가할 때는 이번 주 버전을 따로 보존한다.
+단계 8~9는 별도로 실행한다. 로그는 `logs/pipeline.log`에 쌓인다. 최초 수집 실패 기록은 수집 당시의 로컬 `logs/failed.csv`에만 보관했다. 재수집 시각·새 해시는 로컬 `data/metadata/retrievals.local.csv`에 쓴다. 다운로드 제한이나 인증 요청이 뜨면 중지하고 [수집 상세](reports/02_data_collection.md)에서 공식 경로를 확인한다. 원본이 변경되면 표의 기간·값·헤더를 대조하고 동일 판본으로 간주할 근거를 확인한다. 포털 경로 변경·동적 엑셀 때문에 향후 바이트 동일성은 보장되지 않는다. 새 기준일의 데이터를 추가할 때는 이번 주 버전을 따로 보존한다.
 
 ### 이번 실행의 확인 범위
 

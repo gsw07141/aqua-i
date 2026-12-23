@@ -2,6 +2,29 @@
 
 2026년 12월 23일 10시 37분 49초부터 10시 43분 40초까지 한국시간으로 **436개 파일, 237,094,980바이트**를 보존했다. 조사한 25종 중 정한 범위에서 성공 17종, 부분 성공 1종, 미저장 7종이다. P0는 6종 중 5종, P1은 9종 중 8종, P2는 10종 중 5종을 확보했다. 부분 성공도 확보에 포함했다.
 
+## 공식 출처에서 직접 받는 방법
+
+먼저 [README 자동 수집 절차](../README.md)를 따르면 원본 436개를 정해진 위치에 저장할 수 있다. 아래 링크는 **각 자료를 한 건씩 확인할 때** 쓴다. 예시 한 건으로는 전체 분석을 재현할 수 없다. 핵심 5종의 423개 파일과 보조·비교 자료 13개 파일을 합쳐 436개다.
+
+| 자료 | 제공처에서 확인하는 순서 | 수집 파일과 상대경로 |
+|---|---|---|
+| K02 현장 관측 | [조류 알림방](https://mcee.go.kr/gg/web/index.do?menuId=10141)에서 금강수계 조류현황을 찾는다. [2026년 12월 16일 게시물](https://mcee.go.kr/gg/web/board/read.do?boardId=1916280&boardMasterId=715&menuId=10141)의 [현황표 HWPX](https://mcee.go.kr/gg/file/readDownloadFile.do?fileId=339672&fileSeq=1)를 열어 대청호 항목의 조사일·수온·세포수를 확인한다. 게시일은 따로 기록한다. | HWP·HWPX 232개, `data/raw/bulletins/` |
+| K03 과거 경보 | [2025년 8월 운영 매뉴얼 PDF](https://www.water.or.kr/upload/board/2026/04/20260416110044_1.pdf)를 받는다. PDF 17·20면의 표 1에서 대청호 발령 구간을, 25면에서 지점 코드와 좌표를 찾는다. | PDF 1개, `data/raw/manual.pdf` |
+| K07 최근 경보 | 금강청 [발령문 예시](https://mcee.go.kr/gg/web/board/read.do?boardId=1757320&boardMasterId=237&menuId=2291)에서 [첨부 HWPX](https://mcee.go.kr/gg/file/readDownloadFile.do?fileId=303354&fileSeq=1)를 연다. 본문 첫 단락의 대상 수역, 발효일과 시각, 변경 단계를 표시한다. 나머지는 수집 목록에서 K07을 필터링한다. | HWPX 22개, `data/raw/press/` |
+| K04 기상 | 날씨누리의 [청주 2015년 평균기온 표](https://www.weather.go.kr/w/weather/land/past-obs/obs-by-element.do?stn=131&yy=2015&obs=07)를 연다. 관서·연도·요소를 바꿔 조회한다. 청주 131·대전 133·보은 226에서 2015~2026년 평균기온 07·평균풍속 06·강수량 21·일조시간 35를 읽었다. 자동 수집기는 응답 HTML의 일별 표를 저장한다. | 3개 관서 × 12년 × 4요소, HTML 144개, `data/raw/kma/` |
+| K06 수문 | [MyWater 댐 자료](https://www.water.or.kr/kor/menu/sub.do?menuId=13_91)에서 대청댐(3008110)의 일별 상세 자료를 반기 단위로 조회한다. [2015년 상반기 엑셀](https://www.water.or.kr/kor/realtime/excel/excelDown.do?mode=getExcelDataDDetailExcel&title=Daechung&damCd=3008110&startDate=2015-01-01&endDate=2015-06-30)로 날짜, 수위, 유입량, 총방류량과 단위를 확인할 수 있다. | XLSX 24개, `data/raw/dam/` |
+
+### 특정 원본을 찾거나 다운로드가 중단된 경우
+
+1. 아래 표에서 자료 ID를 찾고 [원본 수집 목록](../data/metadata/download_manifest.csv)의 `id` 열에서 해당 ID만 선택한다. `scope`는 수집 범위, `detail`은 상세 페이지, `url`은 파일 또는 원 관측표 주소, `path`는 분석 폴더 기준 저장 경로다.
+2. URL이 바뀌었거나 인증 안내가 뜨면 `detail`의 기관 페이지에서 자료명·기준일·첨부 판본을 대조한다. 공공데이터포털은 해당 페이지의 다운로드 절차를 따른다. 표본 확인용으로 받은 파일은 자동 수집용 `data/raw/` 밖에 둔다. 등록되지 않은 파일이 섞이면 검증이 중단된다.
+3. 연결이 끊겼다면 `02_data_analysis`에서 가상환경을 활성화하고 `python src/download_data.py`를 다시 실행한다. 수집기가 이미 검증된 파일을 건너뛴다. `python src/validate_data.py`로 전체 형식과 해시를 점검한다.
+4. 해시 변경 경고가 뜨면 `data/metadata/retrievals.local.csv`와 최초 기록을 비교한다. 특히 동적 엑셀은 표의 열 순서·행 수·값까지 대조한다. 데이터 값이 달라졌다면 1주차 보고서와 동일한 판본으로 취급하지 않는다.
+
+추가 조사 대상인 K15~K18의 인증 API는 이 436개 파일에 포함하지 않았다. [README의 선택 API 안내](../README.md)에서 신청 경로와 별도 수집 명령을 확인할 수 있다.
+
+## 확보한 18종의 크기와 기간
+
 [원본별 다운로드 기록](../data/metadata/download_manifest.csv)에 상세 페이지, 직접 주소, 경로, 수집 시각, 범위, 바이트, SHA-256이 있다. 아래 행과 열은 CSV 원표 또는 지정한 시트·문서 표를 읽은 크기다. 날짜는 관측 기간이나 제원 기준일이다. 게시일과 측정일이 다른 경우 측정일을 썼다. 시각은 연월일시 10자리다.
 
 | ID | 자료 | 파일 | 바이트 | 행 × 열 | 기간 또는 기준일 |
