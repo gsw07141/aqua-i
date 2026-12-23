@@ -10,11 +10,10 @@ BEOMDO_ROOT = REPO_ROOT / "beomdo"
 OUT_TABLES = BEOMDO_ROOT / "outputs" / "tables"
 OUT_FIGS = BEOMDO_ROOT / "outputs" / "figures"
 OUT_MEDIA = BEOMDO_ROOT / "outputs" / "media"
-REPORT_DIR = BEOMDO_ROOT / "report"
 
 CACHE_8TB = Path("/mnt/archive/home/beomdo/raw/aqua-i/beomdo_cache")
 
-for p in (OUT_TABLES, OUT_FIGS, OUT_MEDIA, REPORT_DIR, CACHE_8TB):
+for p in (OUT_TABLES, OUT_FIGS, OUT_MEDIA, CACHE_8TB):
     p.mkdir(parents=True, exist_ok=True)
 
 SITES = ["회남", "문의", "추동"]  # Upstream -> Midstream -> Downstream (Daejeon intake)

@@ -132,7 +132,7 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 ::: {.kpi}
 **Open Artifacts**
 <div class="big">Code + Tables</div>
-<div class="sub">Public GitHub (`gsw07141/aqua-i`), 3-tab Streamlit demo with bundled past predictions, interactive Quarto report, and a 436-file checksum-verified source pipeline.</div>
+<div class="sub">Public GitHub (`gsw07141/aqua-i`), 3-tab Streamlit demo with bundled past predictions, and a 436-file checksum-verified source pipeline.</div>
 :::
 ::: {.kpi .red}
 **Next Milestones**
