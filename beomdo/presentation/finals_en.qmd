@@ -64,7 +64,7 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 ![](../outputs/figures_pub/fig1_overview.png)
 
 ::: {.callout-box}
-**Strict Temporal Integrity**: Every feature uses only records published strictly before Monday 00:00 KST (`available_at < issue_at`), with a 2-day weather/dam safety lag (`D-8..D-2`). **All 2026 observations remain strictly frozen as a blind retrospective holdout.**
+**Strict Temporal Integrity**: Every feature uses only records published strictly before Monday 00:00 KST (`available_at < issue_at`), with a 2-day weather/dam safety lag (`D-8..D-2`). **No 2026 record is used for model training, tuning, or evaluation**; 2026 is kept for one final test. Descriptive statistics and the time-lapse do include 2026.
 :::
 
 ---
@@ -73,8 +73,8 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 
 ![](../outputs/figures_pub/fig2_spatial.png)
 
-- **Hoenam is Daecheong's early-warning canary**: When Hoenam is already ≥10,000 cells/mL, next-week new onset probability at **Chudong intake** jumps from **0.5% (1/198) → 24.0% (6/25)** (**Risk Ratio ×47.5**).
-- **Directional proof**: Watch-level (≥1,000) amplification is **×17.0 downstream** (Hoenam→Chudong) vs only **×1.65 upstream** (Chudong→Hoenam).
+- **Hoenam leads Chudong**: when Hoenam is already ≥10,000 cells/mL, a new onset at **Chudong intake** the next week was observed in **6 of 25 weeks (24.0%)**, against **1 of 198 weeks (0.5%)** otherwise. The ratio (×47.5) rests on one event in the comparison group, so we report it as an observed association.
+- **Direction**: at the watch level (≥1,000) the ratio is **×17.0 downstream** (Hoenam to Chudong) and **×1.65** in the reverse direction. Season is not controlled yet.
 
 ---
 
@@ -82,7 +82,7 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 
 ![](../outputs/figures_pub/fig3_models_shap.png)
 
-- **Top-15 Pruning (from 57 multi-source vars)** cuts fatal misses (`≥10k → <1k`) to **ZERO across 4 years (2022–2025)** and catches **5× more new ≥10k onsets than Persistence (10/13 vs 2/13)**; **1D-CNN** leads neural baselines (5/13, 0 fatal).
+- **High-sensitivity model (15 selected variables)** catches **10 of 13** new ≥10k onsets (persistence: 2 of 13) and never predicts a ≥10k week as <1k, at a **10.1% false-alarm rate** (persistence: 7.7%). Thresholds and variables were chosen on 2022–2024; in 2025 alone it caught 4 of 4 at 17.1% (persistence: 0 of 4 at 8.6%). **1D-CNN** is the best neural baseline (5 of 13).
 - **Automatic spatial learning**: TreeSHAP importance of `upstream_gap` scales naturally from **0.018 (Hoenam)** → **0.051 (Munui)** → **0.059 (Chudong intake, 3.3×)**; nocturnal minimum temp outranks daytime maxima.
 
 ---
@@ -91,8 +91,8 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 
 ![](../outputs/figures_pub/fig4_regression.png)
 
-- **7-day cyanobacteria regression (`log(1+cells)`)**: Reaches **R² = 0.747, Spearman ρ = 0.898 at Chudong intake** (2.5× higher R² than Persistence 0.294).
-- **Nutrient gain on 7-day Chl-a**: Adding official NIER depth-resolved nutrients cuts Chudong RMSE from **8.33 (Persistence) → 6.32 → 6.03 mg/m³** and boosts R² by **+62% (0.129 → 0.208)**.
+- **7-day cyanobacteria regression (`log(1+cells)`)**: **R² = 0.747, Spearman ρ = 0.90 at Chudong intake** (persistence: R² 0.294). A linear Ridge model alone reaches R² 0.736.
+- **7-day Chl-a is harder**: adding official NIER depth-resolved nutrients cuts Chudong RMSE from **8.33 (persistence) → 6.32 → 6.03 mg/m³**, with R² rising from 0.13 to 0.21. The same nutrients do not improve the cell-count regression (R² 0.75 to 0.74).
 
 ---
 
@@ -100,9 +100,9 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 
 ![](../outputs/figures_pub/fig5_biogeochem_sludge.png)
 
-- **Measured Vertical Stratification (`ΔT = T_surf − T_deep`, 3,530 NIER K16 records)** jumped straight to **#4 / 74 features** (Hoenam summer median **14.0°C**, Chudong deep hypoxia **3.6 mg/L DO**, lowest N:P = **53**).
-- **K16 Integration (`Master_Top20_WithK16`)**: Sets new best **AUROC 0.957 & Macro-F1 0.746** while cutting **False Alarm Rate by 42% (7.66% → 4.44%)**, and boosts Chudong 7-day `Chl-a` R² by **+62% (0.129 → 0.208)**.
-- **Real SDG 12 Evidence (1,211 K-water sludge records, 2012–2026)**: Bloom-season sludge cake surges **+49.2% at Cheonan (480 → 716 t/mo)** and **+67.3% at Cheongju (295 → 494 t/mo)**.
+- **Measured vertical stratification (`ΔT = T_surf − T_deep`, 3,530 NIER water-quality records)** ranks **#4 of 74 features**. Summer medians: Hoenam ΔT **14.0°C**; Chudong bottom DO **3.6 mg/L** and N:P **53**, both the lowest of the three sites.
+- **Precision model (20 variables incl. NIER water quality)**: **4.4% false-alarm rate** (persistence: 7.7%) with 7 of 13 new onsets, Macro-F1 0.746, AUROC 0.957 over 2022–2025. In 2025 alone: 3 of 4 at 11.4%.
+- **K-water sludge records (2012–2026)**: Jul–Oct sludge cake is **49% higher than Dec–Mar at Cheonan (480 → 716 t/mo)** and **67% higher at Cheongju (295 → 494 t/mo)**. Monsoon turbidity falls in the same months, so this is not yet attributed to blooms.
 
 ---
 
@@ -116,7 +116,7 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 | **Data-Gap Guardrail** | `sample_age > 14d` | **Abstain / Flag uncertainty** → prioritize immediate field sampling | Prevent stale-data false confidence |
 
 ::: {.small-note}
-*Transparency Note: Actual utility dosing logs are non-public national infrastructure data (formal FOIA requests initiated to Daejeon Waterworks & K-water). PAC rates use Kim & Choi (2015, R²=0.96, Han River reference) and pilot coagulant savings (-34.1%, Oh et al. 2026) strictly as literature scenarios.*
+*Transparency Note: Actual utility dosing logs are not public, and no information-disclosure request has been filed yet. PAC rates use Kim & Choi (2015, R²=0.96, Han River reference) and pilot coagulant savings (-34.1%, Oh et al. 2026) strictly as literature scenarios.*
 :::
 
 ---
@@ -125,22 +125,22 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 
 ::: {.kpi-row}
 ::: {.kpi .teal}
-**5× New-Onset Detection**
-<div class="big">10 / 13 · 0 Fatal</div>
-<div class="sub">Top-15 multi-source ensemble catches 5× more sudden ≥10k blooms than persistence with zero catastrophic misses (2022–2025).</div>
+**New-Onset Detection**
+<div class="big">10 of 13</div>
+<div class="sub">High-sensitivity model vs 2 of 13 for persistence, at a 10.1% false-alarm rate (persistence 7.7%). Precision model: 7 of 13 at 4.4% (2022–2025).</div>
 :::
 ::: {.kpi}
-**Full Open Artifacts**
-<div class="big">100% Reproducible</div>
-<div class="sub">Public GitHub (`gsw07141/aqua-i`), portable 3-tab Streamlit app, interactive Quarto web brief, and 436-file SHA-256 verified pipeline.</div>
+**Open Artifacts**
+<div class="big">Code + Tables</div>
+<div class="sub">Public GitHub (`gsw07141/aqua-i`), 3-tab Streamlit demo with bundled past predictions, interactive Quarto report, and a 436-file checksum-verified source pipeline.</div>
 :::
 ::: {.kpi .red}
 **Next Milestones**
 <div class="big">2026 Blind Test</div>
-<div class="sub">Integrate NIER K16 nutrient API (T-N, T-P, turbidity), run single locked 2026 holdout test, and calibrate dosing with FOIA utility data.</div>
+<div class="sub">Freeze variables and thresholds, run the 2026 test once, confirm when NIER water-quality data become public, and calibrate dosing if utility data are disclosed.</div>
 :::
 :::
 
 <div style="text-align:center; margin-top: 32px; font-size: 1.05em; font-weight: 800; color: #0F2942;">
-  Thank You! — Questions & Live Streamlit Demo Ready (AQUA-I)
+  Thank you. Questions and a live Streamlit demo follow.
 </div>
