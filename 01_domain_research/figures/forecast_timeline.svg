@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="543" viewBox="0 0 1200 543" role="img" aria-labelledby="title desc" xml:lang="ko">
+<title id="title">추동에서 고농도를 맞힌 이유</title>
+<desc id="desc">2024년 8월 26일 0시에는 금강청 현황표의 8월 5일 고농도만 반영됐다. 8월 26일 채수값은 8월 28일 공개됐고 9월 2일 실측은 다시 고농도였다.</desc>
+<rect width="1200" height="543" fill="#f6fafc"/>
+<g font-family="Noto Sans CJK KR, Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, NanumBarunGothic, sans-serif">
+<text x="38" y="55" fill="#102e49" font-size="34" font-weight="700" text-anchor="start">추동에서 고농도를 맞힌 이유</text>
+<text x="1160" y="54" fill="#405b70" font-size="22" font-weight="500" text-anchor="end">2024년  ·  농도 단위  세포/mL</text>
+<rect x="35" y="94" width="1130" height="364" rx="18" fill="#ffffff" stroke="#ccdde6" stroke-width="2"/>
+<rect x="829" y="95" width="335" height="362" rx="16" fill="#fff7ee" stroke="none" stroke-width="1"/>
+<rect x="829" y="95" width="30" height="362" rx="0" fill="#fff7ee" stroke="none" stroke-width="1"/>
+<path d="M829 150V458" fill="none" stroke="#99440e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="697" y="114" width="264" height="36" rx="18" fill="#99440e" stroke="none" stroke-width="1"/>
+<text x="829" y="139" fill="#ffffff" font-size="21" font-weight="700" text-anchor="middle">예측  ·  8월 26일 0시</text>
+<text x="65" y="141" fill="#102e49" font-size="23" font-weight="700" text-anchor="start">실측 농도와 해석</text>
+<path d="M398 111V440" fill="none" stroke="#ccdde6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="420" y="141" fill="#006e67" font-size="22" font-weight="700" text-anchor="start">예측 전</text>
+<text x="1135" y="141" fill="#99440e" font-size="23" font-weight="700" text-anchor="end">예측 후</text>
+<path d="M62 256H1136" fill="none" stroke="#ccdde6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 352H1136" fill="none" stroke="#ccdde6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M451 195H577" fill="none" stroke="#006e67" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="451" cy="195" r="8.5" fill="#ffffff" stroke="#006e67" stroke-width="4"/>
+<rect x="568" y="186" width="18" height="18" rx="3" fill="#006e67" stroke="none" stroke-width="1"/>
+<text x="455" y="234" fill="#405b70" font-size="20" font-weight="500" text-anchor="middle">8월 5일 채수</text>
+<text x="591" y="234" fill="#405b70" font-size="20" font-weight="500" text-anchor="middle">8월 12일 게시</text>
+<text x="65" y="202" fill="#006e67" font-size="32" font-weight="700" text-anchor="start">11,809</text>
+<text x="65" y="235" fill="#102e49" font-size="20" font-weight="500" text-anchor="start">21일 전 시료로 고농도 예측</text>
+<text x="65" y="301" fill="#99440e" font-size="31" font-weight="700" text-anchor="start">5,902</text>
+<text x="65" y="332" fill="#102e49" font-size="21" font-weight="500" text-anchor="start">예측 당일 채수값은 이틀 뒤 공개</text>
+<path d="M829 298H865" fill="none" stroke="#99440e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="829" cy="298" r="8.5" fill="#ffffff" stroke="#99440e" stroke-width="4"/>
+<rect x="856" y="289" width="18" height="18" rx="3" fill="#99440e" stroke="none" stroke-width="1"/>
+<text x="802" y="305" fill="#405b70" font-size="20" font-weight="500" text-anchor="end">8월 26일 채수</text>
+<text x="891" y="305" fill="#405b70" font-size="20" font-weight="500" text-anchor="start">8월 28일 게시</text>
+<text x="65" y="397" fill="#1758ad" font-size="31" font-weight="700" text-anchor="start">28,952</text>
+<text x="65" y="432" fill="#102e49" font-size="21" font-weight="500" text-anchor="start">다음 주 실측으로 고농도 진입 확인</text>
+<path d="M955 398H1099" fill="none" stroke="#1758ad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="955" cy="398" r="8.5" fill="#ffffff" stroke="#1758ad" stroke-width="4"/>
+<rect x="1090" y="389" width="18" height="18" rx="3" fill="#1758ad" stroke="none" stroke-width="1"/>
+<text x="941" y="434" fill="#405b70" font-size="20" font-weight="500" text-anchor="middle">9월 2일 채수</text>
+<text x="1094" y="434" fill="#405b70" font-size="20" font-weight="500" text-anchor="middle">9월 10일 게시</text>
+<text x="37" y="507" fill="#405b70" font-size="20" font-weight="500" text-anchor="start">B0는 최근 공개된 높은 값을 그대로 유지했습니다. 예측 당시에는 농도가 낮아진 사실을 알 수 없었습니다.</text>
+</g>
+</svg>

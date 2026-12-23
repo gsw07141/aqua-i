@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="805" viewBox="0 0 1200 805" role="img" aria-labelledby="title desc" xml:lang="ko">
+<title id="title">AQUA-I 개발 과정</title>
+<desc id="desc">1주차에는 Python으로 기본 분석을 수행했다. 2주차에는 트리 모델을 비교해 공식 단계와 농도를 각각 평가하고 SHAP으로 변수 기여도를 살폈다. 시연과 2026년 평가는 후속 계획이다.</desc>
+<rect width="1200" height="805" fill="#f6fafc"/>
+<g font-family="Noto Sans CJK KR, Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, NanumBarunGothic, sans-serif">
+<text x="38" y="55" fill="#102e49" font-size="34" font-weight="700" text-anchor="start">수집부터 검증까지의 개발 과정</text>
+<text x="1160" y="54" fill="#405b70" font-size="22" font-weight="500" text-anchor="end">Linux   /   Python 3.12   /   uv   /   CPU</text>
+<rect x="32" y="90" width="1136" height="307" rx="21" fill="#ffffff" stroke="#ccdde6" stroke-width="2"/>
+<rect x="56" y="112" width="160" height="36" rx="18" fill="#006e67" stroke="none" stroke-width="1"/>
+<text x="136" y="137" fill="#ffffff" font-size="19" font-weight="700" text-anchor="middle">1주차 구현</text>
+<text x="240" y="138" fill="#405b70" font-size="23" font-weight="500" text-anchor="start">기본 분석과 연차보고서 대조</text>
+<path d="M207 199h212" fill="none" stroke="#85bcb8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M412 192l7 7 -7 7" fill="none" stroke="#006e67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="174" cy="199" r="24" fill="#ddf5ef" stroke="none" stroke-width="1"/>
+<text x="174" y="207" fill="#006e67" font-size="22" font-weight="700" text-anchor="middle">01</text>
+<text x="174" y="266" fill="#102e49" font-size="26" font-weight="700" text-anchor="middle">수집·추출</text>
+<text x="174" y="303" fill="#006e67" font-size="22" font-weight="600" text-anchor="middle">requests</text>
+<text x="174" y="335" fill="#006e67" font-size="21" font-weight="500" text-anchor="middle">pdfplumber · lxml</text>
+<text x="174" y="371" fill="#405b70" font-size="20" font-weight="400" text-anchor="middle">공공자료와 원문</text>
+<path d="M489 199h212" fill="none" stroke="#85bcb8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M694 192l7 7 -7 7" fill="none" stroke="#006e67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="456" cy="199" r="24" fill="#ddf5ef" stroke="none" stroke-width="1"/>
+<text x="456" y="207" fill="#006e67" font-size="22" font-weight="700" text-anchor="middle">02</text>
+<text x="456" y="266" fill="#102e49" font-size="26" font-weight="700" text-anchor="middle">검사·결합</text>
+<text x="456" y="303" fill="#006e67" font-size="22" font-weight="600" text-anchor="middle">pandas · NumPy</text>
+<text x="456" y="335" fill="#006e67" font-size="21" font-weight="500" text-anchor="middle">openpyxl</text>
+<text x="456" y="371" fill="#405b70" font-size="20" font-weight="400" text-anchor="middle">지점과 발행일 기준</text>
+<path d="M773 199h212" fill="none" stroke="#85bcb8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M978 192l7 7 -7 7" fill="none" stroke="#006e67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="740" cy="199" r="24" fill="#ddf5ef" stroke="none" stroke-width="1"/>
+<text x="740" y="207" fill="#006e67" font-size="22" font-weight="700" text-anchor="middle">03</text>
+<text x="740" y="266" fill="#102e49" font-size="26" font-weight="700" text-anchor="middle">기준 모델 비교</text>
+<text x="740" y="303" fill="#006e67" font-size="22" font-weight="600" text-anchor="middle">scikit-learn</text>
+<text x="740" y="335" fill="#006e67" font-size="21" font-weight="500" text-anchor="middle">최근값 · 로지스틱</text>
+<text x="740" y="371" fill="#405b70" font-size="20" font-weight="400" text-anchor="middle">연도별 순차 검증</text>
+<circle cx="1027" cy="199" r="24" fill="#ddf5ef" stroke="none" stroke-width="1"/>
+<text x="1027" y="207" fill="#006e67" font-size="22" font-weight="700" text-anchor="middle">04</text>
+<text x="1027" y="266" fill="#102e49" font-size="26" font-weight="700" text-anchor="middle">시각화·검산</text>
+<text x="1027" y="303" fill="#006e67" font-size="22" font-weight="600" text-anchor="middle">Matplotlib</text>
+<text x="1027" y="335" fill="#006e67" font-size="21" font-weight="500" text-anchor="middle">Jupyter · verify.py</text>
+<text x="1027" y="371" fill="#405b70" font-size="20" font-weight="400" text-anchor="middle">표와 그림 재현</text>
+<rect x="32" y="418" width="1136" height="209" rx="21" fill="#e7f1ff" stroke="none" stroke-width="1"/>
+<rect x="56" y="441" width="160" height="36" rx="18" fill="#1758ad" stroke="none" stroke-width="1"/>
+<text x="136" y="466" fill="#ffffff" font-size="19" font-weight="700" text-anchor="middle">2주차 구현</text>
+<text x="240" y="468" fill="#405b70" font-size="23" font-weight="500" text-anchor="start">세 지점 통합 모델과 변수 기여도 분석</text>
+<text x="213" y="520" fill="#1758ad" font-size="22" font-weight="700" text-anchor="middle">학습</text>
+<text x="213" y="560" fill="#102e49" font-size="24" font-weight="700" text-anchor="middle">XGBoost · LightGBM</text>
+<text x="213" y="598" fill="#405b70" font-size="21" font-weight="400" text-anchor="middle">직전 연도까지 누적 학습</text>
+<text x="605" y="520" fill="#1758ad" font-size="22" font-weight="700" text-anchor="middle">평가</text>
+<text x="605" y="560" fill="#102e49" font-size="24" font-weight="700" text-anchor="middle">공식 단계 · 상향 · 농도</text>
+<text x="605" y="598" fill="#405b70" font-size="21" font-weight="400" text-anchor="middle">2022~2025년을 한 해씩 평가</text>
+<text x="990" y="520" fill="#1758ad" font-size="22" font-weight="700" text-anchor="middle">해석</text>
+<text x="990" y="560" fill="#102e49" font-size="24" font-weight="700" text-anchor="middle">SHAP</text>
+<text x="990" y="598" fill="#405b70" font-size="21" font-weight="400" text-anchor="middle">예측에 기여한 변수 확인</text>
+<path d="M381 550h52" fill="none" stroke="#1758ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425 542l8 8 -8 8" fill="none" stroke="#1758ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M778 550h52" fill="none" stroke="#1758ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M822 542l8 8 -8 8" fill="none" stroke="#1758ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="648" width="1136" height="129" rx="20" fill="#ffffff" stroke="#b3c7d6" stroke-width="2" stroke-dasharray="9 7"/>
+<rect x="56" y="675" width="160" height="36" rx="18" fill="#405b70" stroke="none" stroke-width="1"/>
+<text x="136" y="700" fill="#ffffff" font-size="19" font-weight="700" text-anchor="middle">후속 계획</text>
+<text x="240" y="702" fill="#102e49" font-size="23" font-weight="700" text-anchor="start">3주차</text>
+<text x="240" y="744" fill="#405b70" font-size="21" font-weight="400" text-anchor="start">Streamlit 시연 · 표본이 충분하면 LSTM과 GRU 비교</text>
+<text x="823" y="702" fill="#102e49" font-size="23" font-weight="700" text-anchor="start">4주차</text>
+<text x="823" y="744" fill="#405b70" font-size="21" font-weight="400" text-anchor="start">설계 고정 후 2026년 후향 평가</text>
+</g>
+</svg>

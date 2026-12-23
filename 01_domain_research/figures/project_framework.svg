@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="572" viewBox="0 0 1200 572" role="img" aria-labelledby="title desc" xml:lang="ko">
+<title id="title">대청호의 다음 주 위험을 읽는 두 가지 기준</title>
+<desc id="desc">세 지점에서 월요일 자정에 확보한 공개 자료로 공식 단계와 실측 농도를 따로 예측하고 담당자에게 점검할 근거를 보여 주는 설계안.</desc>
+<rect width="1200" height="572" fill="#f6fafc"/>
+<g font-family="Noto Sans CJK KR, Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, NanumBarunGothic, sans-serif">
+<text x="38" y="56" fill="#102e49" font-size="34" font-weight="700" text-anchor="start">대청호의 다음 주 위험을 읽는 두 가지 기준</text>
+<text x="1160" y="55" fill="#405b70" font-size="23" font-weight="500" text-anchor="end">문의  ·  추동  ·  회남</text>
+<path d="M40 84H1160" fill="none" stroke="#ccdde6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="167" y="129" fill="#405b70" font-size="23" font-weight="700" text-anchor="middle">공개 자료</text>
+<text x="590" y="129" fill="#405b70" font-size="23" font-weight="700" text-anchor="middle">예측 대상</text>
+<text x="1023" y="129" fill="#405b70" font-size="23" font-weight="700" text-anchor="middle">점검 화면 구상</text>
+<rect x="32" y="153" width="270" height="334" rx="20" fill="#ffffff" stroke="#ccdde6" stroke-width="2"/>
+<rect x="886" y="153" width="282" height="334" rx="20" fill="#102e49" stroke="none" stroke-width="1"/>
+<path d="M302 229H370" fill="none" stroke="#1758ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M362 221l8 8 -8 8" fill="none" stroke="#1758ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M808 229H882" fill="none" stroke="#1758ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M874 221l8 8 -8 8" fill="none" stroke="#1758ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M302 411H370" fill="none" stroke="#006e67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M362 403l8 8 -8 8" fill="none" stroke="#006e67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M808 411H882" fill="none" stroke="#006e67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M874 403l8 8 -8 8" fill="none" stroke="#006e67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="376" y="153" width="432" height="152" rx="18" fill="#e7f1ff" stroke="none" stroke-width="1"/>
+<rect x="376" y="335" width="432" height="152" rx="18" fill="#ddf5ef" stroke="none" stroke-width="1"/>
+<text x="402" y="197" fill="#1758ad" font-size="28" font-weight="700" text-anchor="start">공식 조류경보 단계</text>
+<text x="402" y="238" fill="#102e49" font-size="23" font-weight="500" text-anchor="start">미발령  /  관심  /  경계 이상</text>
+<text x="402" y="277" fill="#405b70" font-size="22" font-weight="400" text-anchor="start">7일 뒤 0시의 단계와 상향 여부</text>
+<text x="402" y="380" fill="#006e67" font-size="28" font-weight="700" text-anchor="start">유해남조류 농도 구간</text>
+<text x="402" y="420" fill="#102e49" font-size="21" font-weight="500" text-anchor="start">1천 미만  /  1천~1만 미만  /  1만 이상</text>
+<text x="402" y="459" fill="#405b70" font-size="22" font-weight="400" text-anchor="start">7일 뒤에 가장 가까운 채수 결과</text>
+<circle cx="167" cy="213" r="39" fill="#e7f1ff" stroke="none" stroke-width="1"/>
+<path d="M139 225q7 -6 14 0t14 0t14 0t14 0M139 236q7 -6 14 0t14 0t14 0t14 0M141 215l14 -20 12 16 11 -13 14 17" fill="none" stroke="#1758ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="169" cy="192" r="5" fill="#1758ad" stroke="none" stroke-width="1"/>
+<text x="167" y="290" fill="#102e49" font-size="28" font-weight="700" text-anchor="middle">월요일 0시</text>
+<text x="167" y="328" fill="#405b70" font-size="21" font-weight="400" text-anchor="middle">발행 전 공개분만 사용</text>
+<path d="M61 352H273" fill="none" stroke="#ccdde6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="167" y="393" fill="#102e49" font-size="23" font-weight="500" text-anchor="middle">공식 발령 이력</text>
+<text x="167" y="435" fill="#102e49" font-size="23" font-weight="500" text-anchor="middle">채수일과 세포수</text>
+<rect x="1000" y="185" width="54" height="64" rx="7" fill="none" stroke="#8ce6d7" stroke-width="3"/>
+<rect x="1014" y="180" width="26" height="11" rx="4" fill="#102e49" stroke="#8ce6d7" stroke-width="3"/>
+<path d="M1009 206l4 4 7 -9M1027 206h16" fill="none" stroke="#8ce6d7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1009 229l4 4 7 -9M1027 229h16" fill="none" stroke="#8ce6d7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1027" y="290" fill="#ffffff" font-size="27" font-weight="700" text-anchor="middle">수역별 확인 순서</text>
+<path d="M915 315H1139" fill="none" stroke="#496780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1027" y="355" fill="#ffffff" font-size="21" font-weight="500" text-anchor="middle">현재 경보와 발효 시각</text>
+<text x="1027" y="399" fill="#ffffff" font-size="21" font-weight="500" text-anchor="middle">마지막 관측과 예측값</text>
+<text x="1027" y="443" fill="#ffffff" font-size="21" font-weight="500" text-anchor="middle">필요한 검사와 절차</text>
+<text x="39" y="538" fill="#405b70" font-size="21" font-weight="400" text-anchor="start">농도 단위는 세포/mL입니다. 채수일은 예측 5~9일 뒤로 제한하며, 공식 경보는 발령 이력으로 확인합니다.</text>
+</g>
+</svg>

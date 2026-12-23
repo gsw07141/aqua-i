@@ -79,4 +79,16 @@ flowchart TD
 - 화면에는 모델의 확률, 최근 관측일, 기관 상태와 발효시각, 확인할 분석 항목을 서로 다른 칸에 둔다. 원수 세포수와 처리수 수질의 관계는 별도 검증한다.
 - 지오스민 조견표와 환경부담 계산의 제한은 [활용 시나리오](05_problem_definition.md)에서 다룬다. 약품 자동 제어와 음용 안전 판정은 시연 범위에서 제외한다.
 
+## 5. 경보 지점에서 정수장까지
+
+[2024년 연차보고서 84쪽](https://www.water.or.kr/upload/board/2026/04/20260414110508_1.pdf#page=104)은 추동·문의 조사 지점을 각각 취수탑 상류 약 1 km, 회남을 상류 약 14 km로 설명한다. 이 거리는 조사 위치를 나타낸다. 물이 도달하는 시간은 유량·수심·취수 위치에 따라 달라지므로 같은 날의 경보 지점과 정수장 원수 자료를 곧바로 짝지을 수 없다.
+
+| 수역 | 공개 기록으로 확인한 관계 | 실제 연결 전 확인할 일 |
+|---|---|---|
+| 추동 | [대전시의 2010년 설명](https://www.daejeon.go.kr/drh/depart/board/boardNormalView.do?boardId=normal_0189&menuSeq=1632&ntatcSeq=115145&pageIndex=2547)에는 추동취수탑과 중리취수장이 나온다. [2024년 도수관로 준공 자료](https://www.daejeon.go.kr/drh/board/boardNormalView.do?boardId=normal_0189&menuSeq=1632&ntatcSeq=1468106421&pageIndex=214)에는 중리취수장에서 월평정수장으로 원수를 공급하는 경로가 나온다. | 해당 날짜에 사용한 취수원, 다른 수원과의 혼합 여부, 취수·도수 시차 확인 |
+| 문의 | [2014년 청주시의회 기록](https://councilrec.cheongju.go.kr/minutes/svc/web/cms/mnts/SvcMntsViewer.php?schSn=132)은 문의취수탑과 현도취수장의 수원을 구분한다. [2025년 회의록](https://councilrec.cheongju.go.kr/minutes/svc/web/cms/mnts/SvcMntsViewer.php?schSn=3663)은 국전취수장과 지북정수장 간 도수관로를 다룬다. | 시설 명칭·취수 계통의 적용 기간과 실제 급수 경로 대조. 두 기록을 하나의 연속 경로로 가정하지 않음 |
+| 회남 | 상류 경보 지점의 실측을 확인했다. 이번 조사에서 특정 정수장과 직접 연결할 근거는 확보하지 못했다. | 수역별 추세에만 사용하고 시설별 분석은 보류 |
+
+시설별 분석을 시작할 때는 [D03 지점 대응표와 D08~D10 공정자료](08_data_requirements.md)에 근거 문서와 유효기간을 남긴다. 시연 화면에서 지점 이름만으로 특정 정수장에 조치를 배정하지 않는다.
+
 [산업·정책과 통계](02_industry_and_trends.md) · [근거 목록](references/references.md) · [목차](README.md)

@@ -34,6 +34,12 @@
 - **2025년** 7월 21·28일 실측과 31일 발령 사이에 시차가 있었다. [R05 문의 발령표](https://mcee.go.kr/gg/web/board/read.do?boardCategoryId=&boardId=1757320&boardMasterId=237&decorator=&maxIndexPages=10&maxPageItems=10&menuId=2291&orgCd=&pagerOffset=10&searchKey=&searchValue=) 2026년 정부는 신속발령을 다른 수계로 확대할 계획을 밝혔다. 연도별로 채수일과 공표일 차이를 확인해야 한다. [R14 계절관리제 계획](https://www.mcee.go.kr/home/web/board/read.do?boardId=1836210&boardMasterId=939&menuId=10598)
 - **2026년** 7월 20일 회남에서 시작된 경보는 11월 23일 회남, 11월 30일 추동·문의 순으로 해제됐다. 금강청은 가을 강우 부족, 체류시간과 일사를 장기화 요인으로 해석했다. 이는 기관의 사후 분석이며 개별 요인의 인과효과 추정치는 없다. [R09 문의·추동 발령](https://www.mcee.go.kr/gg/file/readDownloadFile.do?fileId=329532&fileSeq=1) · [R11 회남 해제](https://www.mcee.go.kr/gg/file/readDownloadFile.do?fileId=337462&fileSeq=2) · [R12 전 수역 해제](https://www.mcee.go.kr/gg/file/readDownloadFile.do?fileId=338110&fileSeq=2)
 
+### 조류현황과 발령문을 함께 읽을 때
+
+2025년 금강청 조류현황(K02)에서 이번에 확보한 유효 채수일은 6월 2일~9월 22일에 한정된다. 그런데 [11월 26일 발령문](https://mcee.go.kr/gg/web/board/read.do?boardId=1825410&boardMasterId=237&menuId=2291)에는 11월 17일 추동 **13,499세포/mL**가 기록돼 있고, [12월 17일 발표](https://mcee.go.kr/gg/web/board/read.do?boardId=1829890&boardMasterId=237&menuId=2291)에는 추동의 해제 근거가 남아 있다. 확보한 표의 마지막 날짜를 녹조 종료일로 해석하면 가을 위험을 놓친다.
+
+[연차보고서와 현황표를 대조한 결과](../02_data_analysis/annual_review/review.md), 2017~2024년 지점·채수일 기준 1만 세포/mL 이상 비중은 현황표 71/700건(10.1%), 연차표 73/1,264건(5.8%)이었다. 겨울과 봄의 낮은 농도가 추가돼 분모가 달라졌다. 두 비율은 관측 표본의 구성에 관한 값이며, 대청호 전체의 연간 발생 확률로 쓸 수 없다. [판본과 공표일 처리](08_data_requirements.md)에서 두 자료의 용도를 구분했다.
+
 ### 같은 호수, 같은 날의 세 지점
 
 국립환경과학원 금강물환경센터의 2026년 8월 3일 조사와 12월 14일 조사 중 일부다. [R27 8월 3일 실측표](https://www.mcee.go.kr/gg/file/readDownloadFile.do?fileId=329768&fileSeq=1) · [R28 12월 3회차 실측표](https://www.mcee.go.kr/gg/file/readDownloadFile.do?fileId=339672&fileSeq=1) · [R09 문의·추동 발령](https://www.mcee.go.kr/gg/file/readDownloadFile.do?fileId=329532&fileSeq=1)
