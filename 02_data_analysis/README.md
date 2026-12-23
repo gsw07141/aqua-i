@@ -1,0 +1,112 @@
+# AQUA-I | 대청호 다음 주 녹조 위험을 평가하기 위한 데이터
+
+**[1주차 회의용 요약](reports/10_week1_summary.md)** · [그림 8개와 해석](reports/06_eda_report.md) · [데이터 목록](data/metadata/data_catalog.csv) · [공유 검토용 파일 목록](outputs/tables/file_inventory.csv)
+
+문의·추동·회남에서 매주 월요일 0시까지 공개된 자료로 다음 주 채수 농도 구간을 구분할 수 있는지 살펴본 작업이다. 취수·정수 준비를 위한 탐색 단계다. 단일 시료의 농도 구간과 행정기관의 경보 발효 이력을 별도로 다룬다.
+
+## 먼저 볼 결과
+
+- 2026년 12월 23일 기준 [원본 436개](data/metadata/download_manifest.csv), 237,094,980바이트. 국내외 후보 25종 중 범위 내 성공 17종, 금강청 조류현황 부분 성공 1종, 미저장 7종이다. 금강청 현황·발령문, 운영 매뉴얼, 기상청 관측, K-water 댐 장부가 중심이다. [자료별 크기와 미확보 사유](reports/02_data_collection.md)에 기간과 단위를 적었다.
+- [분포도](outputs/figures/03_distribution.png)에서 최초 공표 세포수 852건 중 131건이 1만 세포/mL 이상이었다. 그중 111건은 8~9월이었다. [공간 비교](outputs/maps/sites.png)는 유효 채수 건수로 나눈 비율이다.
+- [달력 1,716개 지점·주](outputs/tables/join_rates.csv) 중 유효 정답이 775개(45.16%), 직전 공개 세포수도 있는 행은 763개다. 미관측을 저농도로 채우지 않았다.
+- [2023~2024년 개발 평가](outputs/figures/06_baselines.png) 170건에서 지점 평균 macro-F1은 최근 구간 유지 0.606, 계절·지점 0.404, 최근값 추가 0.473이었다. [2022~2025년 순차 평가](outputs/tables/rolling_scores.csv)에서 최근 구간 유지는 고농도 신규 진입 13건 중 2건을 맞혔다. 다음 비교에서는 평균 점수와 신규 진입 적중·오탐을 함께 본다.
+
+## 실행 환경
+
+분석 폴더 안에서 Linux, Python 3.12.3, uv, CPU로 실행했다. 기존 팀 환경 설정은 없었다. 데이터 규모가 작고 표 추출과 검증이 주된 연산이라 GPU와 PyTorch는 쓰지 않았다. 한글 글꼴은 NanumGothic을 사용했다. Malgun Gothic, AppleGothic, Noto Sans CJK KR도 인식한다. Python에서 그래프가 깨지면 해당 글꼴이 시스템에 등록됐는지 확인한다.
+
+저장소 최상위에서 `cd 02_data_analysis`로 이동한 뒤 실행한다. 처음 설치할 때만 가상환경을 생성한다. [직접 의존성](requirements.txt)과 [검증한 전체 버전](requirements.lock)을 분리했다. 이미 준비된 서버에서는 활성화부터 시작한다.
+
+```bash
+uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install -r requirements.lock
+uv pip check
+python src/run.py
+python src/notebooks.py
+python src/verify.py
+```
+
+uv가 없는 환경에서는 Python 3.12의 `python -m venv .venv`와 활성화 후 `python -m pip install -r requirements.lock`을 사용할 수 있다. 검증에 assert를 사용하므로 Python 최적화 옵션은 끈다. 현재 기록된 해시와 행 수는 이 버전의 원본과 보고서에 대응한다.
+
+### 다시 받을 때와 다시 계산할 때
+
+[전체 실행](src/run.py)은 아래 1~7단계를 순서대로 호출하며 오류가 나면 멈춘다. 원본이 있으면 네트워크 다운로드를 건너뛰고 해시를 대조한다. 비어 있는 환경에서는 `data/metadata/download_manifest.csv`와 `bulletins.csv`를 함께 받아 두어야 한다. 기본 분석에는 키가 필요 없다. 원본은 건드리지 않고 이 폴더 안에서 파생표와 그래프를 다시 만든다.
+
+| 순서 | 단독 실행 명령 | 주된 결과 |
+|---|---|---|
+| 1 | `python src/download_data.py` | 목록에 고정된 HTTPS 파일 중 누락 파일만 검증 후 저장. 연결 실패 시 같은 명령으로 재개 |
+| 2 | `python src/validate_data.py` | 해시·형식·압축·표 구조, [품질표](data/metadata/data_quality.csv), [원표 사전](data/metadata/data_dictionary.csv), 보조 자료 부분표 |
+| 3 | `python src/preprocess.py` | 현황 판본, 채수, 단계 구간과 변경, 일별 기상·수문·재분석 표 |
+| 4 | `python src/merge_data.py` | 주간 입력·정답·통합표, [주간 변수 사전](data/metadata/weekly_dictionary.csv), 결합률 |
+| 5 | `python src/eda.py` | 분포, 연·월·계절·지점, 상관, 시차, 시간순 예비 평가 |
+| 6 | `python src/visualize.py` | 한글 PNG 8개, 3,300 × 1,920픽셀, 300dpi |
+| 7 | `python src/catalog.py` | 실제 프로파일에 연결한 후보·점수·출처 표 |
+| 8 | `python src/notebooks.py` | 기존 노트북 5개를 각자 새 커널에서 처음부터 실행해 출력 저장 |
+| 9 | `python src/verify.py` | 1주차 수치, 공개일·키, 노트북 출력, PNG, 링크, 제외 규칙, 공유 후보 텍스트 검산 및 파일 목록 생성 |
+
+단계 8~9는 별도로 실행한다. 로그는 `logs/pipeline.log`에 쌓인다. 최초 수집 실패 기록은 `logs/failed.csv`에 있다. 재수집 시각·새 해시는 로컬 `data/metadata/retrievals.local.csv`에 쓴다. 다운로드 제한이나 인증 요청이 뜨면 중지하고 [수집 상세](reports/02_data_collection.md)에서 공식 경로를 확인한다. 원본이 변경되면 표의 기간·값·헤더를 대조하고 동일 판본으로 간주할 근거를 확인한다. 포털 경로 변경·동적 엑셀 때문에 향후 바이트 동일성은 보장되지 않는다. 새 기준일의 데이터를 추가할 때는 이번 주 버전을 따로 보존한다.
+
+### 이번 실행의 확인 범위
+
+2026년 12월 23일 11시 15분 2초부터 54초까지(KST) 고정한 의존성 67개를 확인하고 보관 원본으로 분석과 노트북 실행, 최종 검사를 마쳤다. 436개 파일의 해시와 구조, 표본·공개일·매칭률, 시차 동률과 구간 경계, 노트북 5개의 코드 셀 16개, 그림 8개와 내부 링크 144개를 검사했다. 그림은 별도로 열어 한글·범례·잘림을 확인했다. 로컬 실행 기록은 `logs/reproduction.log`, `logs/notebooks.log`, `logs/verification.log`다.
+
+공유 검토 후보 81개와 로컬 전용 산출물 26개를 목록으로 분리했다. 원본, 로그, 환경, 캐시와 개인별 API 응답은 이 건수에서 제외했다. 정해 둔 민감정보 패턴에 일치하는 공유 후보 텍스트는 없었다. 목록은 현재 폴더의 제외 규칙을 적용한 결과다.
+
+### 선택 API
+
+[조류경보 K15](https://www.data.go.kr/data/15126738/openapi.do) · [수질 K16](https://www.data.go.kr/data/15081073/openapi.do) · [방류수 K17](https://www.data.go.kr/data/15099032/openapi.do) · [슬러지 K18](https://www.data.go.kr/data/15064529/fileData.do) · [ASOS](https://www.data.go.kr/data/15059093/openapi.do) · [댐 수문](https://www.data.go.kr/data/15099110/openapi.do)
+
+해당 서비스의 활용 승인을 받고 [환경변수 예시](.env.example)의 변수명에 일반 인증키(Decoding)를 셸에서 설정한다. 예시 파일은 자동으로 읽지 않는다. 아래는 Bash에서 입력을 노출하지 않는 방법이다. 발급 키로 실제 응답을 확인하지 못한 선택 경로이며 기본 분석과 분리돼 있다.
+
+```bash
+read -rs -p '공공데이터포털 일반 인증키 입력 ' DATA_GO_KR_KEY
+export DATA_GO_KR_KEY
+python src/optional_api.py K15 2024 8 3008G40
+python src/optional_api.py K16 2024 8 3008B40
+python src/optional_api.py K17 2024 8 3008110
+unset DATA_GO_KR_KEY
+```
+
+[선택 수집 코드](src/optional_api.py)의 인수는 서비스, 연도, 월, 지점 코드 순이다. K17은 연 단위라 월을 조회에 쓰지 않는다. K18은 확인한 시설코드가 필요하다. 기본 100행씩 최대 100쪽, 새 페이지 전 1초 간격, 일시 오류 재시도를 적용했다. 발급 조건과 남은 호출 한도를 먼저 확인한다. 기존 XML이 있으면 재검사하고 빈 결과와 인증 오류는 분석 원본에 넣지 않는다. 결과와 키를 제외한 기록은 `data/external`에 저장한다. 단위와 가용일을 확인한 후 별도로 결합해야 한다.
+
+## 폴더와 분석 파일
+
+| 위치 | 용도 |
+|---|---|
+| `data/raw` | 기관별 원본. 원본 436개 경로와 URL은 수집 목록에 별도 수록 |
+| `data/interim` | 전체 판본과 의심 행, 경보 이력, 일별 기상·수문, 검사 지역표, 검증용 예측값 |
+| `data/processed` | 첫 게시본 samples, 복원 상태 alerts_daily, 보조표 wamis_monthly·lake_study, 주간 CSV 3개 |
+| `data/external` | 선택 API 응답 위치. 이번 분석에는 인증 응답 없음 |
+| `data/metadata` | 후보·품질·열 사전, 수집 기록, 이용 조건, 지점 대응표 |
+| `src`, `notebooks` | 재실행 모듈과 설명용 노트북 |
+| `reports`, `outputs` | 한국어 보고서, figures 그래프·maps 위치도·tables 집계표 |
+| `logs`, `.cache`, `.venv` | 로컬 실행 기록, 캐시, 독립 환경 |
+
+모형에는 `data/processed/weekly_inputs.csv`(17열)의 허용 변수를 쓰고 `weekly_targets.csv`(10열)를 `site_id, issue_at` 두 열로 1대1 연결한다. 검산용 날짜와 파일명은 학습 열에서 제외한다. `weekly_integrated.csv`(67열)는 사후 집계와 정답도 포함한다. 결합·시점 규칙은 [통합 문서](reports/05_data_integration.md)를 따른다.
+
+**노트북 읽는 순서**
+
+[01 현황](notebooks/01_data_overview.ipynb) → [02 품질](notebooks/02_data_quality.ipynb) → [03 전처리](notebooks/03_preprocessing.ipynb) → [04 탐색](notebooks/04_eda.ipynb) → [05 통합 분석](notebooks/05_integrated_analysis.ipynb)
+
+**보고서 읽는 순서**
+
+[00 업무 근거](reports/00_project_understanding.md) · [01 조사](reports/01_data_research.md) · [02 수집](reports/02_data_collection.md) · [03 품질](reports/03_data_quality.md) · [04 전처리](reports/04_preprocessing.md) · [05 결합](reports/05_data_integration.md) · [06 탐색](reports/06_eda_report.md) · [07 주요 판단](reports/07_key_insights.md) · [08 한계](reports/08_data_limitations.md) · [09 후속 분석](reports/09_future_analysis.md) · [10 회의용 요약](reports/10_week1_summary.md)
+
+## GitHub 공유 범위와 출처
+
+1주차 데이터 분석 결과는 비공개 팀 저장소의 `junseong/week1-data` 브랜치에서 공유한다. 기본 브랜치는 `main`이다. 재현에 필요한 수집 목록과 코드는 이 폴더에 포함했다.
+
+| 공유 구분 | 파일 또는 조건 |
+|---|---|
+| 브랜치에 포함 | 코드, 의존성 2개, 빈 인증 변수 예시, 제외 규칙, 보고서, 집계와 그림만 출력한 노트북, 시각화, 선별한 통계표, 사전·수집 경로·해시와 출처 |
+| 원출처가 재사용을 허용하는 자료 | K01·05·08~14는 포털 표시상 제한 없음. I01~04는 출처·변형·허가 조건 표시 필요. 이번에는 원본·가공 행을 전부 로컬에 둔다. |
+| 별도 다운로드 | K02·03·04·06·07은 해당 원본의 재배포 조건이 불명확하다. 첨부에 개인 연락처나 제3자 자료가 섞일 수 있다. 재배포 금지 여부를 단정하지 않는다. |
+| 대용량 | K08 단일 파일 140,882,790바이트, I02 27,860,147바이트, I01 20,527,563바이트. 모두 재수집 방식 |
+| 로컬 전용 | 원본·중간·최종·선택 API, 지점 대응표, 관측 예시가 있는 열 프로파일·급변 행·강수 월합 검산표, 재수집 기록, 환경·키·로그·캐시 |
+
+[자료별 이용 조건과 출처](data/metadata/licenses.md)와 [제외 규칙](.gitignore)을 함께 확인한다. 검증 코드는 Git 패턴을 파일 경로에 대입하고 공유 후보의 텍스트에서 연락처·키 형식과 절대 홈 경로를 찾는다. 자료를 외부로 재배포하기 전에는 각 제공기관의 이용 조건을 다시 확인한다.
+
+## 해석 한계와 다음 실험
+
+관측이 빈 달과 게시 지연, 과거 상태의 무발령 가정, 관서와 수역의 거리, 자료별 공개 시각 차이가 남아 있다. 기상·댐·재분석 자료의 시점이 입증되지 않은 분석은 회고 비교다. 실제 주입률과 비용 자료는 없다. 2025년 순차 점수를 이미 확인했다. 2026년은 관측 사례를 검토했으며 모형 채점은 보류했다. 오탐 상한과 비교 표본을 먼저 고정하고 새 진입을 더 찾는지 검증한 뒤 후향 시험과 새 시즌 전향 검증을 구분한다.

@@ -1,0 +1,108 @@
+﻿path,scope
+.env.example,공유 검토 후보
+.gitignore,공유 검토 후보
+README.md,공유 검토 후보
+data/interim/alert_events.csv,로컬 전용
+data/interim/alert_periods.csv,로컬 전용
+data/interim/dam_daily.csv,로컬 전용
+data/interim/development_predictions.csv,로컬 전용
+data/interim/era_daily.csv,로컬 전용
+data/interim/odor_local.csv,로컬 전용
+data/interim/questionable.csv,로컬 전용
+data/interim/raw_odor_local.csv,로컬 전용
+data/interim/raw_toxins_local.csv,로컬 전용
+data/interim/reports_all.csv,로컬 전용
+data/interim/rolling_predictions.csv,로컬 전용
+data/interim/study_hourly.csv,로컬 전용
+data/interim/treated_toxins_local.csv,로컬 전용
+data/interim/wamis_local.csv,로컬 전용
+data/interim/weather_daily.csv,로컬 전용
+data/metadata/bulletins.csv,공유 검토 후보
+data/metadata/data_catalog.csv,공유 검토 후보
+data/metadata/data_dictionary.csv,공유 검토 후보
+data/metadata/data_quality.csv,공유 검토 후보
+data/metadata/download_manifest.csv,공유 검토 후보
+data/metadata/licenses.md,공유 검토 후보
+data/metadata/site_mapping.csv,로컬 전용
+data/metadata/weekly_dictionary.csv,공유 검토 후보
+data/processed/alerts_daily.csv,로컬 전용
+data/processed/lake_study.csv,로컬 전용
+data/processed/samples.csv,로컬 전용
+data/processed/wamis_monthly.csv,로컬 전용
+data/processed/weekly_inputs.csv,로컬 전용
+data/processed/weekly_integrated.csv,로컬 전용
+data/processed/weekly_targets.csv,로컬 전용
+notebooks/01_data_overview.ipynb,공유 검토 후보
+notebooks/02_data_quality.ipynb,공유 검토 후보
+notebooks/03_preprocessing.ipynb,공유 검토 후보
+notebooks/04_eda.ipynb,공유 검토 후보
+notebooks/05_integrated_analysis.ipynb,공유 검토 후보
+outputs/figures/01_year.png,공유 검토 후보
+outputs/figures/02_coverage.png,공유 검토 후보
+outputs/figures/03_distribution.png,공유 검토 후보
+outputs/figures/04_state.png,공유 검토 후보
+outputs/figures/05_correlation.png,공유 검토 후보
+outputs/figures/06_baselines.png,공유 검토 후보
+outputs/figures/07_calendar.png,공유 검토 후보
+outputs/maps/sites.png,공유 검토 후보
+outputs/tables/archive_sheets.csv,공유 검토 후보
+outputs/tables/availability.csv,공유 검토 후보
+outputs/tables/band_vs_state.csv,공유 검토 후보
+outputs/tables/baseline_scores.csv,공유 검토 후보
+outputs/tables/baseline_summary.csv,공유 검토 후보
+outputs/tables/bulletin_audit.csv,공유 검토 후보
+outputs/tables/by_month.csv,공유 검토 후보
+outputs/tables/by_season.csv,공유 검토 후보
+outputs/tables/by_site.csv,공유 검토 후보
+outputs/tables/by_year.csv,공유 검토 후보
+outputs/tables/column_profile.csv,로컬 전용
+outputs/tables/dev_confusion.csv,공유 검토 후보
+outputs/tables/file_inventory.csv,공유 검토 후보
+outputs/tables/hypothesis_checks.csv,공유 검토 후보
+outputs/tables/join_rates.csv,공유 검토 후보
+outputs/tables/jumps.csv,로컬 전용
+outputs/tables/lag_sensitivity.csv,공유 검토 후보
+outputs/tables/lead_counts.csv,공유 검토 후보
+outputs/tables/pair_n.csv,공유 검토 후보
+outputs/tables/pearson.csv,공유 검토 후보
+outputs/tables/rain_month_check.csv,로컬 전용
+outputs/tables/rolling_scores.csv,공유 검토 후보
+outputs/tables/sample_stats.csv,공유 검토 후보
+outputs/tables/sample_vs_stage.csv,공유 검토 후보
+outputs/tables/season_year.csv,공유 검토 후보
+outputs/tables/spearman.csv,공유 검토 후보
+outputs/tables/stage_days.csv,공유 검토 후보
+outputs/tables/stage_transitions.csv,공유 검토 후보
+outputs/tables/target_year.csv,공유 검토 후보
+outputs/tables/treatment_checks.csv,공유 검토 후보
+outputs/tables/upstream_sheets.csv,공유 검토 후보
+outputs/tables/weekly_stats.csv,공유 검토 후보
+reports/00_project_understanding.md,공유 검토 후보
+reports/01_data_research.md,공유 검토 후보
+reports/02_data_collection.md,공유 검토 후보
+reports/03_data_quality.md,공유 검토 후보
+reports/04_preprocessing.md,공유 검토 후보
+reports/05_data_integration.md,공유 검토 후보
+reports/06_eda_report.md,공유 검토 후보
+reports/07_key_insights.md,공유 검토 후보
+reports/08_data_limitations.md,공유 검토 후보
+reports/09_future_analysis.md,공유 검토 후보
+reports/10_week1_summary.md,공유 검토 후보
+requirements.lock,공유 검토 후보
+requirements.txt,공유 검토 후보
+src/alerts.py,공유 검토 후보
+src/auxiliary.py,공유 검토 후보
+src/catalog.py,공유 검토 후보
+src/download_data.py,공유 검토 후보
+src/eda.py,공유 검토 후보
+src/merge_data.py,공유 검토 후보
+src/notebooks.py,공유 검토 후보
+src/optional_api.py,공유 검토 후보
+src/preprocess.py,공유 검토 후보
+src/rolling.py,공유 검토 후보
+src/run.py,공유 검토 후보
+src/utils.py,공유 검토 후보
+src/validate_data.py,공유 검토 후보
+src/verify.py,공유 검토 후보
+src/visualize.py,공유 검토 후보
+src/weekly_dictionary.py,공유 검토 후보
