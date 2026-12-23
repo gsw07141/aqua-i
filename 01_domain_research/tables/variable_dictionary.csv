@@ -1,0 +1,95 @@
+﻿data_id,variable,definition,dtype,unit,source_field,role,validation,hypothesis_ids,priority,url,accessed_on
+D01,site_id,내부 표준 지점명,str,코드,D03 대응표,공통키,문의·추동·회남. 공공기관 코드와 혼동 금지,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,source_record_id,원본 판본·행 식별자,str,키,제공 키 또는 원본·행·버전 조합,공통추적,"D01~D10 각 자료에서 재현 가능한 식별자, 접근키 제외",H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,sample_date,실제 채수일,date,KST 일,채수일자 확인 필요,관측키,검사일·게시일로 대체 금지,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,sampled_at,실제 채수시각,datetime,KST,시각 제공 시,관측키,날짜만 있으면 시각 결측,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,available_at,해당 값과 판본을 처음 이용할 수 있었던 시각 또는 입증 가능한 보수적 상한,datetime,KST,원 공표 기록·당시 수신 로그,공통시간,입력은 issue_at 미만 필수. 미상은 결측,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,availability_basis,가용시각의 근거,category,분류,공표·수신 근거,공통시간,공표시각·확인상한·가정·미상. 가정과 미상은 운영 검증 제외,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,qc_flag,원시 품질·검출 구분과 채택 여부,str,코드,원문 및 품질검사,공통추적,불검출·미측정·오류·유효 0 구분,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,cells,해당 채수의 유해남조류 세포수,float,cells/mL,유해 남조류 세포수,실측,음수·단위 불명 제외. 4속 합 정의 확인,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,issue_at,예측 기준시각,datetime,KST,주간 달력,분석키,월요일 00시. site_id와 조합 고유,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,cells_last,기준 전에 이용 가능했던 가장 최근 유효 채수의 세포수,float,cells/mL,cells,입력,채수일 내림차순. 정정은 당시 공개 판본만,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,cells_age_days,마지막 채수부터 기준일까지의 달력 일수,int,일,issue_at의 날짜 − 최근 채수일,입력,비음수. cells_last 없으면 결측,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,season_sin,연중 시점의 사인값,float,무차원,sin(2π×연중 경과일/해당 연도 일수),입력,"1월 1일 경과일 0, 윤년 구분",H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,season_cos,연중 시점의 코사인값,float,무차원,cos(2π×연중 경과일/해당 연도 일수),입력,season_sin과 함께 사용,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,water_temp,경보 지점의 채수 수온,float,°C,수온,실측,"시료와 측정 깊이, 원단위 확인",H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,water_temp_last,경보 지점의 최근 공개 수온,float,°C,water_temp,입력,D06 대체 시 별도 실험으로 구분,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,chla_last,최근 공개 클로로필-a 농도,float,µg/L,클로로필-a,보조입력,mg/m³와 수치 동일. 질량농도 단위 확인,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,ph_last,최근 공개 수소이온농도지수,float,pH,pH,보조입력,원표와 계측 품질 확인,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,turbidity_last,최근 공개 탁도,float,NTU,탁도,보조입력,측정방법과 단위 일치 시만 사용,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,target_date,정답 기준일,date,KST 일,issue_at 달력일 + 7일,정답키,모델 입력 금지,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,target_sample_date,허용창에서 고른 실제 채수일,date,KST 일,sample_date,정답키,기준일 이후 5~9일 중 목표일에 가장 가깝고 동률이면 이른 날짜,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,target_cells,선정된 대표시료의 세포수,float,cells/mL,cells,정답,"미채수·대표값 불명은 결측, 입력 금지",H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,target_band,단일 채수의 연구용 세포수 구간,int,구간,target_cells,정답,"0은 1000 미만, 1은 1000 이상 10000 미만, 2는 10000 이상. 결측 유지",H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D01,target_available_at,정답으로 채택한 판본의 가용시각,datetime,KST,해당 정답의 available_at,정답검증,과거 학습 재현 시 재학습 시각보다 앞서야 함,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15126738/openapi.do,2026-12-23
+D02,effective_date,경보 사건 효력 발생일,date,KST 일,발령문 기준일,사건키,"등록일과 구분, 시각 없는 경우 당일 경계 판정 보류",H07,P1,https://www.water.or.kr/upload/board/2026/04/20260414110508_1.pdf#page=104,2026-12-23
+D02,effective_at,경보 사건 효력 발생시각,datetime,KST,발령문 기준시각,사건키,"날짜만 있으면 원 일자 별도 보존, 경계일 상태 판정 보류",H07,P1,https://www.water.or.kr/upload/board/2026/04/20260414110508_1.pdf#page=104,2026-12-23
+D02,event_type,공식 상태 변경 유형,category,종류,발령문,사건,신규·상향·하향·해제·정정 구분,H07,P1,https://www.water.or.kr/upload/board/2026/04/20260414110508_1.pdf#page=104,2026-12-23
+D02,state_after,사건 직후 공식 단계,category,단계,발령문,사건,"미발령·관심·경계·조류대발생, 미상 별도",H07,P1,https://www.water.or.kr/upload/board/2026/04/20260414110508_1.pdf#page=104,2026-12-23
+D02,rule_version,사건 당시 적용 제도와 시행일,str,식별자,시행령 해당 시행본,제도,개정일과 시행일 확인. 과거 소급 적용 금지,H07,P1,https://www.water.or.kr/upload/board/2026/04/20260414110508_1.pdf#page=104,2026-12-23
+D02,notice_url,상태 판단에 사용한 공지의 영구 주소 또는 문서번호,str,주소·번호,발령문 원본,추적,효력 시각·공개 시각 출처 분리,H07,P1,https://www.water.or.kr/upload/board/2026/04/20260414110508_1.pdf#page=104,2026-12-23
+D02,official_state,예측 기준 당시 알려진 공식 단계,category,단계,유효·공개된 사건 이력,H07 입력,초기 상태 또는 이력 공백은 결측,H07,P1,https://www.water.or.kr/upload/board/2026/04/20260414110508_1.pdf#page=104,2026-12-23
+D02,official_state_t7,정확히 7일 후 유효한 공식 단계,category,단계,사건 이력 사후 검증,H07 정답,같은 날 효력시각 모호하면 결측. D01 채수창 미적용,H07,P1,https://www.water.or.kr/upload/board/2026/04/20260414110508_1.pdf#page=104,2026-12-23
+D02,toxin_sample_date,독소 검사 시료 채수일,date,KST 일,별도 검사표 요청,제도 검증,측정 지점과 시료 종류 확인 후 연결,H07,P1,https://www.water.or.kr/upload/board/2026/04/20260414110508_1.pdf#page=104,2026-12-23
+D02,mc6_sum,마이크로시스틴 LR·YR·RR·LA·LY·LF 농도의 합,float,µg/L,6종 검사표 요청,제도 검증,해당 시행본과 검출한계 확인. 일부만 측정 시 합산 보류,H07,P1,https://www.water.or.kr/upload/board/2026/04/20260414110508_1.pdf#page=104,2026-12-23
+D03,source_system,자료원·관측망 구분,str,코드,자료원 명세,대응키,서로 다른 망의 같은 코드 충돌 방지,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15139439/openapi.do,2026-12-23
+D03,source_site_code,원자료 지점 또는 시설 식별자,str,코드,D01 ptNoList 조회 코드 등,대응키,"선행 0 유지, 예시값 사용 금지",H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15139439/openapi.do,2026-12-23
+D03,source_name,원 지점·시설 공식 표기,str,명칭,공식 목록,대응키,동명·이전·명칭 변경 확인,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15139439/openapi.do,2026-12-23
+D03,valid_from,대응 유효 시작일,date,KST 일,지점 이력,대응키,시작일 포함,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15139439/openapi.do,2026-12-23
+D03,valid_to,대응 유효 종료 경계,date,KST 일,지점 이력,대응키,"종료일 미포함, 계속 유효 확인 시만 개방",H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15139439/openapi.do,2026-12-23
+D03,link_type,공간적 대응 유형,category,구분,코드·좌표·수계·시설 검증,대응키,동일·인접·댐공통·시설연결·미확정. 미확정 제외,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15139439/openapi.do,2026-12-23
+D03,link_evidence,대응을 입증하는 공공 자료 식별자,str,주소·번호,공식 목록과 변경 이력,추적,유효기간별 확인 근거 보존,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15139439/openapi.do,2026-12-23
+D03,lat,원 지점 위도,float,십진도,위도 또는 latDgr 등,공간,"좌표계 변환 검증, 미제공 시 결측",H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15139439/openapi.do,2026-12-23
+D03,lon,원 지점 경도,float,십진도,경도 또는 lonDgr 등,공간,원점·좌표계 확인. 직선거리만으로 결합 금지,H01 H02 H03 H04 H05 H06 H07 H08,P0,https://www.data.go.kr/data/15139439/openapi.do,2026-12-23
+D04,station_id,ASOS 관측소 번호,str,코드,지점번호,기상키,"131·133·226 후보, 연도별 이력 대조",H02 H03 H04 H05 H06,P1,https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36,2026-12-23
+D04,weather_date,일 관측의 대상일,date,KST 일,일시,기상키,제공 시각과 구분,H02 H03 H04 H05 H06,P1,https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36,2026-12-23
+D04,valid_days,집계창 안에서 이용 가능한 고유 관측일 수,int,일,품질·가용시각 통과일 집계,공통추적,D04·D05 항목별 0~7일 별도 보관. 합계와 평균은 7일 필수,H02 H03 H04 H05 H06,P1,https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36,2026-12-23
+D04,rain_daily,일강수량,float,mm,일강수량,기상 원측정,무강수 표기 규약 확인 전 공란을 0으로 변환 금지,H02 H03 H04 H05 H06,P1,https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36,2026-12-23
+D04,air_temp_daily,일평균 기온,float,°C,평균기온,기상 원측정,"음수 허용, 결측 코드 분리",H02 H03 H04 H05 H06,P1,https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36,2026-12-23
+D04,wind_daily,일평균 풍속,float,m/s,평균풍속,기상 원측정,음수와 오류 구분,H02 H03 H04 H05 H06,P1,https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36,2026-12-23
+D04,solar_daily,일 누적 일사량,float,MJ/m²,합계 일사량,기상 원측정,"일조시간과 구분, 지점별 장비 유무 확인",H02 H03 H04 H05 H06,P1,https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36,2026-12-23
+D04,rain_7d,공동창 7일 누적 강수량,float,mm,rain_daily 합,입력,"D−8~D−2 유효 7일, 이하 창 동일",H02 H03 H04 H05 H06,P1,https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36,2026-12-23
+D04,rain_7d_prev,직전 7일 누적 강수량,float,mm,rain_daily 합,입력,D−15~D−9 유효 7일,H02 H03 H04 H05 H06,P1,https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36,2026-12-23
+D04,air_temp_7d,공동창 일평균 기온의 평균,float,°C,air_temp_daily 평균,입력,유효 7일,H02 H03 H04 H05 H06,P1,https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36,2026-12-23
+D04,wind_7d,공동창 일평균 풍속의 평균,float,m/s,wind_daily 평균,입력,유효 7일,H02 H03 H04 H05 H06,P1,https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36,2026-12-23
+D04,solar_7d,공동창 누적 일사량,float,MJ/m²,solar_daily 합,입력,"유효 7일, 미관측 지점은 제외",H02 H03 H04 H05 H06,P1,https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36,2026-12-23
+D05,dam_code,대청댐 코드,str,코드,damcode,댐키,댐 제원·코드 조회로 대조,H02 H03 H04 H05 H06,P1,https://www.data.go.kr/data/15099110/openapi.do,2026-12-23
+D05,hydro_date,일 수문 관측일,date,KST 일,obsryymtde,댐키,마감 시각 확인,H02 H03 H04 H05 H06,P1,https://www.data.go.kr/data/15099110/openapi.do,2026-12-23
+D05,inflow_daily,일 유입 유량,float,m³/s,inflowqy,수문 원측정,일 대표 방식 확인. 음수는 원출처 검토,H02 H03 H04 H05 H06,P1,https://www.data.go.kr/data/15099110/openapi.do,2026-12-23
+D05,outflow_daily,일 총방류 유량,float,m³/s,totdcwtrqy,수문 원측정,일 대표 방식 확인. 일 총체적과 구별,H02 H03 H04 H05 H06,P1,https://www.data.go.kr/data/15099110/openapi.do,2026-12-23
+D05,level_daily,댐 수위,float,EL.m,lowlevel,수문 원측정,표고 기준 확인,H02 H03 H04 H05 H06,P1,https://www.data.go.kr/data/15099110/openapi.do,2026-12-23
+D05,storage_ratio,저수율,float,%,rsvwtrt,보조입력,기준 저수용량과 공개 시점 확인,H02 H03 H04 H05 H06,P1,https://www.data.go.kr/data/15099110/openapi.do,2026-12-23
+D05,storage_volume,저수량,float,백만 m³ 후보,rsvwtqy,검토보류,"일 응답 정의와 개요 단위 충돌, 확인 전 계산 제외",H02 H03 H04 H05 H06,P1,https://www.data.go.kr/data/15099110/openapi.do,2026-12-23
+D05,inflow_7d,공동창 일 유입 유량의 평균,float,m³/s,inflow_daily 평균,입력,D−8~D−2 유효 7일,H02 H03 H04 H05 H06,P1,https://www.data.go.kr/data/15099110/openapi.do,2026-12-23
+D05,inflow_7d_prev,직전 창 일 유입 유량의 평균,float,m³/s,inflow_daily 평균,입력,D−15~D−9 유효 7일,H02 H03 H04 H05 H06,P1,https://www.data.go.kr/data/15099110/openapi.do,2026-12-23
+D05,outflow_7d,공동창 일 총방류 유량의 평균,float,m³/s,outflow_daily 평균,입력,유효 7일,H02 H03 H04 H05 H06,P1,https://www.data.go.kr/data/15099110/openapi.do,2026-12-23
+D05,level_last,공동창 종료일 수위,float,EL.m,level_daily,입력,D−2 공개값이 없으면 결측,H02 H03 H04 H05 H06,P1,https://www.data.go.kr/data/15099110/openapi.do,2026-12-23
+D06,wq_code,수질망 지점 코드,str,코드,ptNo,수질키,ptNm과 좌표를 D03에 대조,H03 H05 H06,P1,https://www.data.go.kr/data/15081073/openapi.do,2026-12-23
+D06,test_date,수질 검사일,date,KST 일,wmcymd,수질키,채수일·공개일 대체 금지,H03 H05 H06,P1,https://www.data.go.kr/data/15081073/openapi.do,2026-12-23
+D06,test_round,원 검사회차,str,회차,wmwk,수질키,지점·연월과 함께 보존,H03 H05 H06,P1,https://www.data.go.kr/data/15081073/openapi.do,2026-12-23
+D06,sample_layer,측정 수층 또는 수심 구분,str,층 또는 m,지점별 조사표 확인 필요,수질키,수층 불일치·불명은 동일지점 직접 대체 금지,H03 H05 H06,P1,https://www.data.go.kr/data/15081073/openapi.do,2026-12-23
+D06,tn,검사별 총질소 농도,float,mg/L,itemTn,실측,항목별 검출한계·단위 확인,H03 H05 H06,P1,https://www.data.go.kr/data/15081073/openapi.do,2026-12-23
+D06,tp,검사별 총인 농도,float,mg/L,itemTp,실측,항목별 검출한계·단위 확인,H03 H05 H06,P1,https://www.data.go.kr/data/15081073/openapi.do,2026-12-23
+D06,tn_last,최근 공개 총질소 농도,float,mg/L,itemTn,입력,음수와 정량한계 미만 구분,H03 H05 H06,P1,https://www.data.go.kr/data/15081073/openapi.do,2026-12-23
+D06,tp_last,최근 공개 총인 농도,float,mg/L,itemTp,입력,미량 값의 단위·정량한계 확인,H03 H05 H06,P1,https://www.data.go.kr/data/15081073/openapi.do,2026-12-23
+D06,do_last,최근 공개 용존산소 농도,float,mg/L,itemDoc,보조입력,포화도와 구분,H03 H05 H06,P1,https://www.data.go.kr/data/15081073/openapi.do,2026-12-23
+D06,water_temp_wq_last,수질망 최근 공개 수온,float,°C,itemTemp,보조입력,D01 water_temp_last와 구분,H03 H05 H06,P1,https://www.data.go.kr/data/15081073/openapi.do,2026-12-23
+D06,value_age_days,항목별 최신 유효값 경과일,int,일,기준일 − 해당 관측일,공통시간,항목별 별도 보존. D06은 검사일 기준 명시,H03 H05 H06,P1,https://www.data.go.kr/data/15081073/openapi.do,2026-12-23
+D07,forecast_site,원 발표 예보 지점,str,코드,발표본 요청,비교키,경보지점 대응 입증 필요,H08,P2,https://mcee.go.kr/home/web/board/read.do?boardCategoryId=&boardId=1861480&boardMasterId=939&decorator=&maxIndexPages=10&maxPageItems=10&menuId=10598&orgCd=&pagerOffset=90&searchKey=&searchValue=,2026-12-23
+D07,forecast_issued_at,국가 예보 원 발표시각,datetime,KST,발표본 요청,비교키,게시·수정 시각 구분. 날짜만 있으면 직접 비교 제외,H08,P2,https://mcee.go.kr/home/web/board/read.do?boardCategoryId=&boardId=1861480&boardMasterId=939&decorator=&maxIndexPages=10&maxPageItems=10&menuId=10598&orgCd=&pagerOffset=90&searchKey=&searchValue=,2026-12-23
+D07,forecast_cutoff,국가 예보 입력의 정보 마감시각,datetime,KST,제작 기준 요청,비교키,양쪽 정보 범위 동일성 확인,H08,P2,https://mcee.go.kr/home/web/board/read.do?boardCategoryId=&boardId=1861480&boardMasterId=939&decorator=&maxIndexPages=10&maxPageItems=10&menuId=10598&orgCd=&pagerOffset=90&searchKey=&searchValue=,2026-12-23
+D07,forecast_valid_date,예측 대상일,date,KST 일,발표본 요청,비교키,기간 최댓값과 특정일 예측 구분,H08,P2,https://mcee.go.kr/home/web/board/read.do?boardCategoryId=&boardId=1861480&boardMasterId=939&decorator=&maxIndexPages=10&maxPageItems=10&menuId=10598&orgCd=&pagerOffset=90&searchKey=&searchValue=,2026-12-23
+D07,forecast_grade,원본 예측 등급,str,등급,발표본 요청,비교전용,"0→하, 1→중, 2~4→상. 원본과 범례 일치 확인",H08,P2,https://mcee.go.kr/home/web/board/read.do?boardCategoryId=&boardId=1861480&boardMasterId=939&decorator=&maxIndexPages=10&maxPageItems=10&menuId=10598&orgCd=&pagerOffset=90&searchKey=&searchValue=,2026-12-23
+D08,odor_site_name,검사표에 적힌 지점명,str,명칭,조류경보_지점명,시설키,같은 수계만으로 정수장 코드 확정 금지,,P2,https://www.data.go.kr/data/15117560/fileData.do,2026-12-23
+D08,plant_id,검증한 시설 식별자,str,코드,정수장·취수장명 대응,시설키,"D08~D10 공통, 취수·정수 연결 별도 확인",,P2,https://www.data.go.kr/data/15117560/fileData.do,2026-12-23
+D08,water_stage,시료 채취 공정·수종,str,구분,자료명 및 시료 명세,시설키,공개 후보는 정수. 원수와 합치지 않음,,P2,https://www.data.go.kr/data/15117560/fileData.do,2026-12-23
+D08,odor_date,냄새물질 채수일,date,KST 일,조류경보_채수일자,시설키,발령일과 구분,,P2,https://www.data.go.kr/data/15117560/fileData.do,2026-12-23
+D08,geosmin,지오스민 농도,float,ng/L 목표,검사결과_지오스민,시나리오,원단위와 검출한계 확인 전 사용 보류,,P2,https://www.data.go.kr/data/15117560/fileData.do,2026-12-23
+D08,mib2,2-메틸이소보르네올 농도,float,ng/L 목표,검사결과_2-메틸이소보르네올(MIB),시나리오,0과 불검출 구분,,P2,https://www.data.go.kr/data/15117560/fileData.do,2026-12-23
+D09,process_date,정수 처리 기준일,date,KST 일,운영일지 요청,시설키,동일 처리라인 및 기간 확인,,P2,https://www.data.go.kr/data/15049844/fileData.do,2026-12-23
+D09,treated_volume,하루 실제 처리한 물의 부피,float,m³/일,운영일지 요청,시나리오,명목 시설용량으로 대체 금지,,P2,https://www.data.go.kr/data/15049844/fileData.do,2026-12-23
+D09,raw_turbidity,처리 전 원수 탁도,float,NTU,운영일지 요청,시나리오,호소 탁도와 구분,,P2,https://www.data.go.kr/data/15049844/fileData.do,2026-12-23
+D09,carbon_dose,분말활성탄 실투입 농도,float,mg/L,운영일지 요청,시나리오,제품 기준·유효성분 기준 명시,,P2,https://www.data.go.kr/data/15049844/fileData.do,2026-12-23
+D09,coagulant_dose,응집제 실투입 농도,float,mg/L,운영일지 요청,시나리오,약품명과 성분 기준 별도 확인,,P2,https://www.data.go.kr/data/15049844/fileData.do,2026-12-23
+D10,report_period,슬러지 실적 집계기간,str,연월 희망,처리실적 원표 확인 필요,시설키,보고기간 원 단위 유지,,P2,https://www.data.go.kr/data/15064529/fileData.do,2026-12-23
+D10,sludge_mass,처리한 슬러지 질량,float,t/보고기간 목표,처리실적 원표 확인 필요,시나리오,"습중량·건중량, 처리·발생 구분",,P2,https://www.data.go.kr/data/15064529/fileData.do,2026-12-23

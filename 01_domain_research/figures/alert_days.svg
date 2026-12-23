@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="506" viewBox="0 0 1000 506" role="img" aria-labelledby="title desc">
+<title id="title">대청호 지점별 연간 조류경보 발령일 수</title><desc id="desc">2017년부터 2024년까지 문의, 추동, 회남의 관심과 경계 일수. 2024년에는 문의의 경계 일수가 가장 길고 추동의 전체 발령일 수가 가장 많았다.</desc>
+<rect width="1000" height="506" fill="#fff"/>
+<g font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, NanumGothic, sans-serif" fill="#18314c">
+<text x="34" y="45" font-size="26" font-weight="bold">대청호에서 경보가 이어진 날</text>
+<text x="34" y="76" font-size="16" >각 지점의 연간 발령일 수  ·  2017~2024년</text>
+<rect x="695" y="43" width="22" height="13" fill="#16857e"/>
+<text x="724" y="56" font-size="16" >관심</text>
+<rect x="788" y="43" width="22" height="13" fill="#d17326"/>
+<text x="817" y="56" font-size="16" >경계</text>
+<text x="877" y="56" font-size="16" >합계(일)</text>
+<rect x="30" y="92" width="940" height="1" fill="#c6d4e0"/>
+<text x="113" y="124" font-size="18" font-weight="bold">문의</text>
+<rect x="113" y="141" width="1" height="286" fill="#d4dfe8"/>
+<text x="113" y="139" font-size="11" text-anchor="middle" fill="#54677b">0</text>
+<rect x="213" y="141" width="1" height="286" fill="#d4dfe8"/>
+<text x="213" y="139" font-size="11" text-anchor="middle" fill="#54677b">50</text>
+<rect x="313" y="141" width="1" height="286" fill="#d4dfe8"/>
+<text x="313" y="139" font-size="11" text-anchor="middle" fill="#54677b">100</text>
+<text x="34" y="169" font-size="16" >2017</text>
+<rect x="113" y="154" width="128" height="18" fill="#16857e"/>
+<rect x="241" y="154" width="0" height="18" fill="#d17326"/>
+<text x="247" y="169" font-size="15" font-weight="bold">64</text>
+<text x="34" y="204" font-size="16" >2018</text>
+<rect x="113" y="189" width="154" height="18" fill="#16857e"/>
+<rect x="267" y="189" width="0" height="18" fill="#d17326"/>
+<text x="273" y="204" font-size="15" font-weight="bold">77</text>
+<text x="34" y="239" font-size="16" >2019</text>
+<rect x="113" y="224" width="26" height="18" fill="#16857e"/>
+<rect x="139" y="224" width="0" height="18" fill="#d17326"/>
+<text x="145" y="239" font-size="15" font-weight="bold">13</text>
+<text x="34" y="274" font-size="16" >2020</text>
+<rect x="113" y="259" width="142" height="18" fill="#16857e"/>
+<rect x="255" y="259" width="22" height="18" fill="#d17326"/>
+<text x="283" y="274" font-size="15" font-weight="bold">82</text>
+<text x="34" y="309" font-size="16" >2021</text>
+<rect x="113" y="294" width="138" height="18" fill="#16857e"/>
+<rect x="251" y="294" width="0" height="18" fill="#d17326"/>
+<text x="257" y="309" font-size="15" font-weight="bold">69</text>
+<text x="34" y="344" font-size="16" >2022</text>
+<rect x="113" y="329" width="28" height="18" fill="#16857e"/>
+<rect x="141" y="329" width="0" height="18" fill="#d17326"/>
+<text x="147" y="344" font-size="15" font-weight="bold">14</text>
+<text x="34" y="379" font-size="16" >2023</text>
+<rect x="113" y="364" width="156" height="18" fill="#16857e"/>
+<rect x="269" y="364" width="68" height="18" fill="#d17326"/>
+<text x="343" y="379" font-size="15" font-weight="bold">112</text>
+<text x="34" y="414" font-size="16" >2024</text>
+<rect x="113" y="399" width="62" height="18" fill="#16857e"/>
+<rect x="175" y="399" width="134" height="18" fill="#d17326"/>
+<text x="315" y="414" font-size="15" font-weight="bold">98</text>
+<text x="403" y="124" font-size="18" font-weight="bold">추동</text>
+<rect x="403" y="141" width="1" height="286" fill="#d4dfe8"/>
+<text x="403" y="139" font-size="11" text-anchor="middle" fill="#54677b">0</text>
+<rect x="503" y="141" width="1" height="286" fill="#d4dfe8"/>
+<text x="503" y="139" font-size="11" text-anchor="middle" fill="#54677b">50</text>
+<rect x="603" y="141" width="1" height="286" fill="#d4dfe8"/>
+<text x="603" y="139" font-size="11" text-anchor="middle" fill="#54677b">100</text>
+<rect x="403" y="154" width="182" height="18" fill="#16857e"/>
+<rect x="585" y="154" width="0" height="18" fill="#d17326"/>
+<text x="591" y="169" font-size="15" font-weight="bold">91</text>
+<rect x="403" y="189" width="126" height="18" fill="#16857e"/>
+<rect x="529" y="189" width="0" height="18" fill="#d17326"/>
+<text x="535" y="204" font-size="15" font-weight="bold">63</text>
+<rect x="403" y="224" width="166" height="18" fill="#16857e"/>
+<rect x="569" y="224" width="0" height="18" fill="#d17326"/>
+<text x="575" y="239" font-size="15" font-weight="bold">83</text>
+<rect x="403" y="259" width="124" height="18" fill="#16857e"/>
+<rect x="527" y="259" width="0" height="18" fill="#d17326"/>
+<text x="533" y="274" font-size="15" font-weight="bold">62</text>
+<rect x="403" y="294" width="44" height="18" fill="#16857e"/>
+<rect x="447" y="294" width="0" height="18" fill="#d17326"/>
+<text x="453" y="309" font-size="15" font-weight="bold">22</text>
+<rect x="403" y="329" width="42" height="18" fill="#16857e"/>
+<rect x="445" y="329" width="0" height="18" fill="#d17326"/>
+<text x="451" y="344" font-size="15" font-weight="bold">21</text>
+<rect x="403" y="364" width="172" height="18" fill="#16857e"/>
+<rect x="575" y="364" width="24" height="18" fill="#d17326"/>
+<text x="605" y="379" font-size="15" font-weight="bold">98</text>
+<rect x="403" y="399" width="140" height="18" fill="#16857e"/>
+<rect x="543" y="399" width="70" height="18" fill="#d17326"/>
+<text x="619" y="414" font-size="15" font-weight="bold">105</text>
+<text x="693" y="124" font-size="18" font-weight="bold">회남</text>
+<rect x="693" y="141" width="1" height="286" fill="#d4dfe8"/>
+<text x="693" y="139" font-size="11" text-anchor="middle" fill="#54677b">0</text>
+<rect x="793" y="141" width="1" height="286" fill="#d4dfe8"/>
+<text x="793" y="139" font-size="11" text-anchor="middle" fill="#54677b">50</text>
+<rect x="893" y="141" width="1" height="286" fill="#d4dfe8"/>
+<text x="893" y="139" font-size="11" text-anchor="middle" fill="#54677b">100</text>
+<rect x="693" y="154" width="98" height="18" fill="#16857e"/>
+<rect x="791" y="154" width="70" height="18" fill="#d17326"/>
+<text x="867" y="169" font-size="15" font-weight="bold">84</text>
+<rect x="693" y="189" width="120" height="18" fill="#16857e"/>
+<rect x="813" y="189" width="18" height="18" fill="#d17326"/>
+<text x="837" y="204" font-size="15" font-weight="bold">69</text>
+<rect x="693" y="224" width="84" height="18" fill="#16857e"/>
+<rect x="777" y="224" width="0" height="18" fill="#d17326"/>
+<text x="783" y="239" font-size="15" font-weight="bold">42</text>
+<rect x="693" y="259" width="166" height="18" fill="#16857e"/>
+<rect x="859" y="259" width="0" height="18" fill="#d17326"/>
+<text x="865" y="274" font-size="15" font-weight="bold">83</text>
+<rect x="693" y="294" width="0" height="18" fill="#16857e"/>
+<rect x="693" y="294" width="0" height="18" fill="#d17326"/>
+<text x="699" y="309" font-size="15" font-weight="bold">0</text>
+<rect x="693" y="329" width="84" height="18" fill="#16857e"/>
+<rect x="777" y="329" width="0" height="18" fill="#d17326"/>
+<text x="783" y="344" font-size="15" font-weight="bold">42</text>
+<rect x="693" y="364" width="112" height="18" fill="#16857e"/>
+<rect x="805" y="364" width="0" height="18" fill="#d17326"/>
+<text x="811" y="379" font-size="15" font-weight="bold">56</text>
+<rect x="693" y="399" width="86" height="18" fill="#16857e"/>
+<rect x="779" y="399" width="82" height="18" fill="#d17326"/>
+<text x="867" y="414" font-size="15" font-weight="bold">84</text>
+<rect x="30" y="441" width="940" height="1" fill="#c6d4e0"/>
+<text x="34" y="467" font-size="14" >자료  ·  조류경보제 운영 매뉴얼(2025. 8.), PDF 17·20쪽.  수역별 발령 기간에서 해제일을 제외했다.</text>
+<text x="34" y="488" font-size="14" >한 날에 여러 지점에서 동시에 발령될 수 있어 지점별 합계를 더하면 호수 전체 기간과 달라진다.</text>
+</g></svg>
