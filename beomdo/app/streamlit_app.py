@@ -1,4 +1,7 @@
-"""AQUA-I · 3-Tab Interactive Streamlit Prototype for Daecheong Reservoir 7-Day Bloom Warning.
+"""AQUA-I · 3-Tab Interactive Streamlit Prototype (Cloud & Local Portable Edition).
+
+Works out-of-the-box on Streamlit Cloud, Windows, macOS, and Linux using the bundled
+~145 KB demo dataset in `beomdo/app/data/` (no 8TB HDD mount required).
 
 Run locally:
     streamlit run beomdo/app/streamlit_app.py
@@ -13,6 +16,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 APP_DIR = Path(__file__).resolve().parent
+APP_DATA = APP_DIR / "data"
 BEOMDO_ROOT = APP_DIR.parent
 TABLES = BEOMDO_ROOT / "outputs" / "tables"
 MEDIA = BEOMDO_ROOT / "outputs" / "media"
@@ -22,11 +26,19 @@ SITES = ["회남", "문의", "추동"]
 SITE_META = {
     "회남": {"en": "Hoenam (Upstream Hotspot)", "color": "#DC2626", "role": "상류 조기 발화점"},
     "문의": {"en": "Munui (Midstream)", "color": "#D97706", "role": "중류 확산 전이구간"},
-    "추동": {"en": "Chudong (Daejeon Intake)", "color": "#0891B2", "role": "하류 대전 취수탑 (일 평균 49.4만 톤)"},
+    "추동": {"en": "Chudong (Daejeon Intake)", "color": "#0891B2", "role": "하류 대전 취수탑 (일 49.4만 톤)"},
 }
 
 BAND_NAME = {0: "미발생 (<1,000)", 1: "관심 (1,000~9,999)", 2: "경계 (≥10,000)"}
 BAND_COLOR = {0: "#0D9488", 1: "#D97706", 2: "#DC2626"}
+
+DEMO_PRESETS = {
+    "직접 날짜 선택": None,
+    "🔥 2025-09-01 | 추동(취수탑) 신규 경계 조기 포착 (B0 놓침)": "2025-09-01",
+    "🔥 2025-09-08 | 문의 신규 경계 조기 포착 (B0 놓침)": "2025-09-08",
+    "🔥 2023-08-28 | 추동 38,812 cells/mL 급등 포착": "2023-08-28",
+    "⚡ 2024-07-29 | 장마 세척 직후 100배 폭발 리바운드 사례": "2024-07-29",
+}
 
 
 st.set_page_config(
@@ -36,17 +48,26 @@ st.set_page_config(
 )
 
 
+def _resolve(primary: Path, fallback: Path) -> Path | None:
+    if primary.exists():
+        return primary
+    if fallback.exists():
+        return fallback
+    return None
+
+
 @st.cache_data
 def load_data():
-    oof_path = CACHE_8TB / "oof_predictions_2022_2025.csv"
-    shap_path = CACHE_8TB / "oof_shap_high_2022_2025.csv"
-    oof = pd.read_csv(oof_path, parse_dates=["issue_at", "target_sample_date"]) if oof_path.exists() else None
-    shap_df = pd.read_csv(shap_path, parse_dates=["issue_at"]) if shap_path.exists() else None
+    oof_p = _resolve(APP_DATA / "oof_demo_2022_2025.csv", CACHE_8TB / "oof_predictions_2022_2025.csv")
+    shap_p = _resolve(APP_DATA / "shap_demo_2022_2025.csv", CACHE_8TB / "oof_shap_high_2022_2025.csv")
+    oof = pd.read_csv(oof_p, parse_dates=["issue_at", "target_sample_date"]) if oof_p else None
+    shap_df = pd.read_csv(shap_p, parse_dates=["issue_at"]) if shap_p else None
     bench = pd.read_csv(TABLES / "model_benchmark.csv")
+    dl_cmp = pd.read_csv(TABLES / "full_model_comparison_gbdt_vs_dl.csv") if (TABLES / "full_model_comparison_gbdt_vs_dl.csv").exists() else None
+    reg_cmp = pd.read_csv(TABLES / "auxiliary_regression_benchmark.csv") if (TABLES / "auxiliary_regression_benchmark.csv").exists() else None
     shap_imp = pd.read_csv(TABLES / "shap_importance_by_site.csv")
     cases = pd.read_csv(TABLES / "new_onset_case_studies.csv")
-    risk = pd.read_csv(TABLES / "spatial_conditional_risk.csv")
-    return oof, shap_df, bench, shap_imp, cases, risk
+    return oof, shap_df, bench, dl_cmp, reg_cmp, shap_imp, cases
 
 
 def interp_pac_mg_l(geosmin_ng_l: float) -> float:
@@ -63,15 +84,15 @@ def interp_pac_mg_l(geosmin_ng_l: float) -> float:
 
 
 def main():
-    oof, shap_df, bench, shap_imp, cases, risk = load_data()
+    oof, shap_df, bench, dl_cmp, reg_cmp, shap_imp, cases = load_data()
 
     st.markdown(
         """
         <div style="background:linear-gradient(125deg,#0F2942 0%,#0E4D64 60%,#0D9488 100%);
-                    padding:20px 26px;border-radius:14px;color:white;margin-bottom:18px;">
+                    padding:18px 24px;border-radius:14px;color:white;margin-bottom:16px;">
           <h2 style="margin:0;color:white;">💧 AQUA-I · 대청호 유해남조류 7일 선행예측 & 정수 대응 시스템</h2>
-          <p style="margin:6px 0 0 0;color:#E2E8F0;font-size:0.95rem;">
-            2026 지속가능공학 미니프로젝트 경진대회 · Leak-Free Expanding CV + TreeSHAP + 물환경보전법 별표 3·4 연계 (2026 Blind Holdout 보존)
+          <p style="margin:6px 0 0 0;color:#E2E8F0;font-size:0.93rem;">
+            2026 지속가능공학 미니프로젝트 경진대회 · Leak-Free Expanding CV + Top-15 취사선택(치명미탐 0건) + TreeSHAP + 물환경보전법 별표 3·4
           </p>
         </div>
         """,
@@ -90,15 +111,25 @@ def main():
     with tab1:
         st.subheader("대청호 3개 공식 지점 주간 예측 스냅샷 (2022–2025 비누수 순차검증)")
         if oof is None:
-            st.warning("로컬 OOF 캐시가 없어 요약 테이블 모드로 표시합니다. `python beomdo/src/run_all.py` 실행 후 전체 주간 탐색이 가능합니다.")
+            st.warning("데모 OOF 데이터가 없습니다. `python beomdo/src/run_all.py` 실행 후 이용하세요.")
             st.dataframe(cases, width="stretch")
         else:
             all_dates = sorted(oof["issue_at"].dt.strftime("%Y-%m-%d").unique(), reverse=True)
-            # Default to a dramatic real new-onset catch date!
-            default_idx = all_dates.index("2025-09-01") if "2025-09-01" in all_dates else 0
-            c_sel, c_tau = st.columns([2, 1])
-            sel_date = c_sel.selectbox("발행 기준 월요일 선택 (2022–2025 OOF)", all_dates, index=default_idx)
-            tau_hi = c_tau.slider("경계(≥1만) 운영 임계값 τ", 0.10, 0.55, 0.18, 0.02)
+            c_pre, c_sel, c_mod, c_tau = st.columns([1.6, 1.0, 1.2, 0.9])
+            preset_key = c_pre.selectbox("시연용 대표 사건 바로가기", list(DEMO_PRESETS.keys()), index=1)
+            preset_date = DEMO_PRESETS[preset_key]
+            default_idx = all_dates.index(preset_date) if preset_date in all_dates else 0
+            sel_date = c_sel.selectbox("발행 기준 월요일", all_dates, index=default_idx)
+
+            has_top15 = "prob_Top15_2" in oof.columns
+            model_choice = c_mod.radio(
+                "예측 엔진 선택",
+                ["Top-15 취사선택 (치명미탐 0건)", "Core38 균형형 (최고 F1)"] if has_top15 else ["Core38 균형형"],
+                horizontal=False,
+            )
+            use_top15 = has_top15 and model_choice.startswith("Top-15")
+            default_tau = 0.14 if use_top15 else 0.18
+            tau_hi = c_tau.slider("경계 임계값 τ", 0.10, 0.55, default_tau, 0.02)
 
             wk = oof[oof["issue_at"].dt.strftime("%Y-%m-%d") == sel_date].set_index("site_id")
             cols = st.columns(3)
@@ -110,8 +141,8 @@ def main():
                         st.info("해당 주 채수 정답 미관측 (공백)")
                         continue
                     row = wk.loc[site]
-                    p_hi = float(row["prob_ENS_2"])
-                    p_wp = float(row["prob_ENS_watch_plus"])
+                    p_hi = float(row["prob_Top15_2"] if use_top15 else row["prob_ENS_2"])
+                    p_wp = float(row["prob_Top15_watch_plus"] if use_top15 else row["prob_ENS_watch_plus"])
                     pred_b = 2 if p_hi >= tau_hi else (1 if p_wp >= 0.42 else 0)
                     act_b = int(row["target_band"])
                     age = float(row["cells_age_days"]) if pd.notna(row["cells_age_days"]) else 99.0
@@ -124,25 +155,41 @@ def main():
                     st.metric("경계(≥1만) 예측 확률", f"{100*p_hi:.1f}%", delta=f"직전 채수 {int(row['cells_last']):,} cells/mL")
                     st.write(f"- **다음 주 실측**: `{int(row['target_cells']):,}` cells/mL (**{BAND_NAME[act_b]}**)")
                     st.write(f"- **기준선(B0 최근값 유지)**: {BAND_NAME[int(row['B0_Persistence'])]}")
-                    st.write(f"- **최근 수온 / 7일 기온**: {row['water_temp_last']:.1f}°C / {row['air_temp_7d']:.1f}°C")
+                    wt_str = f"{row['water_temp_last']:.1f}°C" if pd.notna(row["water_temp_last"]) else "N/A"
+                    at_str = f"{row['air_temp_7d']:.1f}°C" if pd.notna(row["air_temp_7d"]) else "N/A"
+                    st.write(f"- **최근 수온 / 7일 기온**: {wt_str} / {at_str}")
                     if age > 14:
                         st.error(f"⚠️ 채수 공백 가드레일: 최종 채수 후 {int(age)}일 경과 (>14일) — 긴급 추가 채수 권고")
                     else:
                         st.success(f"✓ 데이터 신선도 정상 (최종 채수 후 {int(age)}일 경과)")
 
+            mp4_file = MEDIA / "daecheong_10yr_timelapse.mp4"
+            if mp4_file.exists():
+                with st.expander("🎬 10년 대청호 녹조 시공간 확산 타임랩스 영상 보기 (2017–2026)", expanded=False):
+                    st.video(str(mp4_file))
+
             st.divider()
-            st.markdown("#### 전체 모델 비교: 기준선 · 딥러닝(LSTM/GRU/1D-CNN) · 트리 앙상블(Top-15 취사선택)")
-            dl_path = TABLES / "full_model_comparison_gbdt_vs_dl.csv"
-            if dl_path.exists():
-                dl_df = pd.read_csv(dl_path)
-                b_show = dl_df[dl_df["split"] == "Rolling_2022_2025"][
-                    ["family", "model", "pooled_macro_f1", "high_recall", "high_FPR", "new_high_onset_hit", "new_high_onset_n", "high_as_low_miss", "high_AP", "high_AUROC"]
-                ]
-            else:
-                b_show = bench[bench["split"].isin(["Dev_2022_2024", "Rolling_2022_2025"])][
-                    ["split", "model", "pooled_macro_f1", "high_recall", "high_FPR", "new_high_onset_hit", "new_high_onset_n", "high_as_low_miss", "high_AP"]
-                ]
-            st.dataframe(b_show, width="stretch", hide_index=True)
+            c_tbl1, c_tbl2 = st.columns([1.35, 1.0])
+            with c_tbl1:
+                st.markdown("#### 전체 모델 비교: 기준선 · 딥러닝(4주) · 트리 앙상블 (2022–2025)")
+                if dl_cmp is not None:
+                    b_show = dl_cmp[dl_cmp["split"] == "Rolling_2022_2025"][
+                        ["family", "model", "pooled_macro_f1", "high_recall", "high_FPR", "new_high_onset_hit", "new_high_onset_n", "high_as_low_miss", "high_AUROC"]
+                    ]
+                else:
+                    b_show = bench[bench["split"] == "Rolling_2022_2025"][
+                        ["model", "pooled_macro_f1", "high_recall", "high_FPR", "new_high_onset_hit", "new_high_onset_n", "high_as_low_miss"]
+                    ]
+                st.dataframe(b_show, width="stretch", hide_index=True)
+
+            with c_tbl2:
+                st.markdown("#### 보조 7일 회귀 성능 (`log(세포수)` · `Chl-a`)")
+                if reg_cmp is not None:
+                    r_show = reg_cmp[
+                        reg_cmp["scope"].isin(["All_Sites_2022_2025", "Chudong_추동_2022_2025"])
+                        & reg_cmp["model"].isin(["B0_Persistence", "AQUA_I_Ensemble"])
+                    ][["target", "scope", "model", "RMSE", "R2", "Spearman_r"]]
+                    st.dataframe(r_show, width="stretch", hide_index=True)
 
     # ---------------- TAB 2: TreeSHAP Explainability ----------------
     with tab2:
@@ -167,7 +214,7 @@ def main():
 
         with c2:
             st.markdown("#### 개별 사건별 SHAP 워터폴 (왜 다음 주 경계를 경고했는가?)")
-            if shap_df is not None and oof is not None:
+            if shap_df is not None:
                 case_labels = [
                     f"{r['issue_at']} | {r['site_id']} ({int(r['cells_last']):,} → {int(r['target_cells']):,}) [P={r['M3_prob_high']:.2f}]"
                     for _, r in cases.iterrows()
@@ -179,7 +226,7 @@ def main():
                     & (shap_df["issue_at"].dt.strftime("%Y-%m-%d") == str(c_row["issue_at"]))
                 ]
                 if len(match):
-                    feat_cols = list(shap_imp["feature"])
+                    feat_cols = [f for f in shap_imp["feature"] if f in match.columns]
                     label_map = dict(zip(shap_imp["feature"], shap_imp["label_ko"]))
                     sv = match.iloc[0][feat_cols].astype(float)
                     top_sv = sv.reindex(sv.abs().sort_values(ascending=False).head(8).index).iloc[::-1]
@@ -203,7 +250,8 @@ def main():
 
         st.info(
             "💡 **상류→하류 전파 실측 근거**: 회남(상류) ≥10,000 도달 시 다음 주 추동(대전 취수탑)의 신규 고농도 진입 확률은 "
-            "**24.0% (6/25)** 로 평시 **0.5% (1/198)** 대비 **×47.5배** 증가합니다."
+            "**24.0% (6/25)** 로 평시 **0.5% (1/198)** 대비 **×47.5배** 증가합니다. "
+            "TreeSHAP에서도 `상류-자지점 농도차`의 중요도가 회남(0.018) → 문의(0.051) → 추동(0.059)으로 3.3배 상승합니다."
         )
 
     # ---------------- TAB 3: Legal Water Treatment Decision Guide ----------------

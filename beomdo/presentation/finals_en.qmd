@@ -6,30 +6,16 @@ date: "2027-01-19"
 format:
   revealjs:
     theme: simple
+    css: slides.css
     slide-number: true
     transition: fade
     width: 1280
     height: 720
+    margin: 0.06
     embed-resources: true
     center: false
     footer: "AQUA-I · SDG 6 (Clean Water) & SDG 13 (Climate Action) · Hanbat National University"
 ---
-
-```{=html}
-<style>
-  .reveal h1, .reveal h2, .reveal h3 { color: #0F2942; font-weight: 800; }
-  .reveal .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
-  .reveal .kpi { background: #F8FAFC; border: 1px solid #CBD5E1; border-top: 5px solid #0891B2; border-radius: 12px; padding: 18px; text-align: left; }
-  .reveal .kpi.red { border-top-color: #DC2626; }
-  .reveal .kpi.teal { border-top-color: #0D9488; }
-  .reveal .kpi .big { font-size: 1.75em; font-weight: 900; color: #0F2942; margin: 6px 0; }
-  .reveal .kpi .sub { font-size: 0.58em; color: #475569; line-height: 1.35; }
-  .reveal table { font-size: 0.62em; margin-top: 12px; }
-  .reveal th { background: #0F2942 !important; color: white !important; }
-  .reveal .callout-box { background: #F0F9FF; border-left: 5px solid #0891B2; padding: 14px 18px; border-radius: 0 10px 10px 0; font-size: 0.72em; margin-top: 14px; }
-  .reveal .small-note { font-size: 0.52em; color: #64748B; margin-top: 10px; }
-</style>
-```
 
 ## 1. Regional Crisis & UN SDGs Alignment {background-color="#F8FAFC"}
 
@@ -47,9 +33,9 @@ format:
 <div class="sub">Extreme monsoons wash in nutrients, followed by heatwaves & tropical nights triggering sudden toxic blooms (≥10,000 cells/mL).</div>
 :::
 ::: {.kpi .teal}
-**Why Not Just National AI?**
+**Beyond National AI Forecast**
 <div class="big">3 Core Gaps</div>
-<div class="sub">NIER launched 7-day forecasts in May 2026, yet operators still lack: (1) <b>New-onset sensitivity</b>, (2) <b>TreeSHAP explanations</b>, (3) <b>Statutory treatment action mapping</b>.</div>
+<div class="sub">NIER launched 7-day forecasts in May 2026, yet operators still need: (1) <b>New-onset sensitivity</b>, (2) <b>TreeSHAP reasons</b>, (3) <b>Statutory action mapping</b>.</div>
 :::
 :::
 
@@ -59,11 +45,11 @@ Good morning judges. Daecheong Reservoir supplies nearly half a million tons of 
 
 ---
 
-## 2. 10-Year Spatio-Temporal Dynamics (2017–2026)
+## 2. 10-Year Reservoir Bloom Dynamics (2017–2026)
 
-Watch how monsoon flushing (blue bars) resets blooms before post-rain heatwaves ignite **Hoenam (Upstream)** and sweep downstream toward **Chudong (Daejeon Intake)**.
+Monsoon flushing (blue bars) resets blooms before heatwaves ignite **Hoenam (Upstream)** and propagate toward **Chudong (Daejeon Intake)**.
 
-<video controls loop playsinline style="width:86%; border-radius:10px; display:block; margin: 0 auto; box-shadow: 0 6px 20px rgba(15,23,42,0.18);">
+<video controls loop playsinline style="height:470px; max-width:92%; border-radius:10px; display:block; margin: 10px auto 0 auto; box-shadow: 0 6px 20px rgba(15,23,42,0.16);">
   <source src="../outputs/media/daecheong_10yr_timelapse.mp4" type="video/mp4">
 </video>
 
@@ -75,7 +61,7 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 
 ## 3. System Architecture & Zero-Leakage Discipline
 
-![](../outputs/figures/fig1_mechanism_architecture.png){width=98%}
+![](../outputs/figures/fig1_mechanism_architecture.png)
 
 ::: {.callout-box}
 **Strict Temporal Integrity**: Every feature uses only records published strictly before Monday 00:00 KST (`available_at < issue_at`), with a 2-day weather/dam safety lag (`D-8..D-2`). **All 2026 observations remain strictly frozen as a blind retrospective holdout.**
@@ -85,7 +71,7 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 
 ## 4. Discovery #1 · Upstream-to-Downstream Cascade (×47.5 Risk)
 
-![](../outputs/figures/fig2_spatial_propagation.png){width=96%}
+![](../outputs/figures/fig2_spatial_propagation.png)
 
 - **Hoenam is Daecheong's early-warning canary**: When Hoenam is already ≥10,000 cells/mL, next-week new onset probability at **Chudong intake** jumps from **0.5% (1/198) → 24.0% (6/25)** (**Risk Ratio ×47.5**).
 - **Directional proof**: Watch-level (≥1,000) amplification is **×17.0 downstream** (Hoenam→Chudong) vs only **×1.65 upstream** (Chudong→Hoenam).
@@ -94,24 +80,24 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 
 ## 5. Discovery #2 · Multi-Source Pruning & GBDT vs Deep Learning
 
-![](../outputs/figures/fig4_dl_vs_gbdt_and_regression.png){width=98%}
+![](../outputs/figures/fig4_dl_vs_gbdt_and_regression.png)
 
-- **Top-15 Feature Pruning (from 57 multi-source vars)** cuts catastrophic misses (`≥10k predicted as <1k`) to **ZERO across 4 full years (2022–2025)** and boosts new high-onset hits **5× over Persistence (10/13 vs 2/13)**!
-- **Why GBDT beats LSTM/GRU**: Under sparse ~500-row data with irregular winter gaps, 1D-CNN outperforms RNNs (confirming Kim et al., 2024), while physics-engineered GBDT ensembles dominate overall.
+- **Top-15 Pruning (from 57 multi-source features)** cuts fatal misses (`≥10k → <1k`) to **ZERO across 4 years (2022–2025)** and catches **5× more new ≥10k onsets than Persistence (10/13 vs 2/13)**.
+- **GBDT vs Neural Nets**: Under sparse ~500-row irregular-gap monitoring, 1D-CNN outperforms LSTM/GRU (confirming Kim et al., 2024), while physics-engineered GBDT ensembles dominate overall.
 - **Auxiliary Regression**: 7-day `log(cells)` at **Chudong intake reaches R² = 0.747** (vs Persistence 0.294, Spearman r = 0.898).
 
 ---
 
 ## 6. Discovery #3 · Explainable AI (TreeSHAP) & Nocturnal Physics
 
-![](../outputs/figures/fig3_onset_model_shap.png){width=98%}
+![](../outputs/figures/fig3_onset_model_shap.png)
 
-- **Automatic spatial learning**: TreeSHAP importance of `upstream_gap` scales naturally from **0.018 (Hoenam)** → **0.051 (Munui)** → **0.059 (Chudong intake, 3.3×)**!
-- **Limnological insight**: Site-specific **nighttime minimum temperature** (`om_temperature_2m_min_7d`) outranked daytime maxima — tropical nights suppress nocturnal vertical mixing and sustain cyanobacterial stratification.
+- **Automatic spatial learning**: TreeSHAP importance of `upstream_gap` scales naturally from **0.018 (Hoenam)** → **0.051 (Munui)** → **0.059 (Chudong intake, 3.3×)**.
+- **Limnological discovery**: Site-specific **nighttime minimum temperature** (`om_temperature_2m_min_7d`) outranked daytime maxima — tropical nights suppress nocturnal vertical mixing and sustain stratification.
 
 ---
 
-## 7. Actionable Decision Guide & Live Prototype
+## 7. Statutory Water-Treatment Decision Guide
 
 | Operational Tier | AQUA-I Trigger | Statutory Mandate (Enforcement Decree Annex 4) | Literature PAC Scenario (Kim & Choi, 2015*) |
 |---|---|---|---|
@@ -137,7 +123,7 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 ::: {.kpi}
 **Full Open Artifacts**
 <div class="big">100% Reproducible</div>
-<div class="sub">Public GitHub (`gsw07141/aqua-i`), 3-tab Streamlit app, interactive Quarto web brief, and 436-file SHA-256 verified pipeline.</div>
+<div class="sub">Public GitHub (`gsw07141/aqua-i`), portable 3-tab Streamlit app, interactive Quarto web brief, and 436-file SHA-256 verified pipeline.</div>
 :::
 ::: {.kpi .red}
 **Next Milestones**
@@ -146,6 +132,6 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 :::
 :::
 
-<div style="text-align:center; margin-top: 26px; font-size: 1.05em; font-weight: 800; color: #0F2942;">
-  Thank You! — Questions & Live Demo Ready (AQUA-I)
+<div style="text-align:center; margin-top: 32px; font-size: 1.05em; font-weight: 800; color: #0F2942;">
+  Thank You! — Questions & Live Streamlit Demo Ready (AQUA-I)
 </div>
