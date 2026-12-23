@@ -1,0 +1,9 @@
+﻿target,scope,feature_set,n,RMSE,MAE,R2,Spearman_r
+log1p_cells,All_Sites_2022_2025,No_K16_Top15,296,2.0805,1.5865,0.6202,0.8288
+log1p_cells,Chudong_추동_2022_2025,No_K16_Top15,99,1.5949,1.2044,0.7497,0.8987
+chla_mg_m3,All_Sites_2022_2025,No_K16_Top15,296,7.4659,4.4454,0.135,0.5546
+chla_mg_m3,Chudong_추동_2022_2025,No_K16_Top15,99,6.3221,4.4874,0.1288,0.5224
+log1p_cells,All_Sites_2022_2025,With_K16_Nutrients,296,2.1207,1.6553,0.6054,0.8339
+log1p_cells,Chudong_추동_2022_2025,With_K16_Nutrients,99,1.6302,1.246,0.7386,0.8956
+chla_mg_m3,All_Sites_2022_2025,With_K16_Nutrients,296,7.4024,4.4689,0.1496,0.5315
+chla_mg_m3,Chudong_추동_2022_2025,With_K16_Nutrients,99,6.0273,4.3332,0.2082,0.5462

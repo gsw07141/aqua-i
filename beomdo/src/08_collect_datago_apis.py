@@ -135,6 +135,17 @@ def fetch_k16_water_quality(key: str, start_year: int, end_year: int):
         print(f"Saved K16 tidy CSV: {out_csv} shape={df.shape}")
 
 
+def safe_get(url: str, params: dict, timeout: int = 25, retries: int = 3):
+    for attempt in range(retries):
+        try:
+            return requests.get(url, params=params, timeout=timeout)
+        except requests.RequestException:
+            if attempt == retries - 1:
+                return None
+            time.sleep(1.5 * (attempt + 1))
+    return None
+
+
 def fetch_k15_algae(key: str, start_year: int, end_year: int):
     """Fetch NIER official algal alert observations for Hoenam, Chudong, Munui."""
     route, key_field = ENDPOINTS["K15"]
@@ -158,8 +169,8 @@ def fetch_k15_algae(key: str, start_year: int, end_year: int):
                         "resultType": "XML",
                         key_field: key,
                     }
-                    r = requests.get(API_BASE + route, params=params, timeout=25)
-                    if r.status_code != 200 or key.encode() in r.content:
+                    r = safe_get(API_BASE + route, params=params, timeout=25)
+                    if r is None or r.status_code != 200 or key.encode() in r.content:
                         continue
                     content = r.content
                     cache_xml.write_bytes(content)

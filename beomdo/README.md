@@ -18,6 +18,7 @@
 | **④ TreeSHAP 지점별 물리 자동 학습** | `상류-자지점 농도차`의 \|SHAP\| 기여도: 회남 **0.018** → 문의 **0.051 (2.8×)** → 추동 **0.059 (3.3×)** | 모델이 스스로 하류 취수탑일수록 상류 농도차에 민감하다는 육수학 구조를 학습 |
 | **⑤ 다중소스 확장 + Top-15 취사선택** | 8TB 레이크에 **대청댐 18열 수문(대전 실취수량 일 49.4만 톤·수위변동·수문방류)** + **Open-Meteo 3지점 실측좌표(13,104행)** + **NASA POWER 위성(4,368행)** 결합 → 57개 중 **Top-15 선별** 시 **2022–2025 신규 ≥1만 진입 `10/13 (5× B0)` · 4년 연속 치명미탐 `0건`** 달성 | **야간 최저기온(`om_temperature_2m_min_7d`)** 이 낮 최고기온보다 상위 채택 → 야간 수직혼합 억제로 성층 유지되는 육수학 메커니즘 실증 |
 | **⑥ 딥러닝(LSTM·GRU·1D-CNN) 비교 & 보조 회귀** | 4주 시계열 1D-CNN(신규 5/13·치명미탐 0) > LSTM(2/13)·GRU(1/13), 전체적으로는 물리 GBDT 우세 · **추동 취수탑 7일 `log(세포수)` 회귀 `R² = 0.747` (B0 0.294 대비 2.5×, Spearman 0.898)** | 소표본·겨울 공백 환경에서의 모델 선택 근거 & 수치 회귀 뒷받침 확보 |
+| **⑦ 공식 NIER 수질DB(`K16` 3,530건) & K-water 슬러지(`K18` 1,211건)** | 실측 수직 열성층(`k16_strat_dt`, 회남 여름 14.0°C)이 **74개 중 중요도 4위** · `Master_Top20_WithK16` **F1 0.746 · AUROC 0.957 · 오탐률 4.44% (기준선 대비 42%↓)** · 추동 `Chl-a` R² **+62%** · 대청수계 여름 슬러지 **천안 +49.2% / 청주 +67.3%** 실측 | 육수학 실측 검증 + **UN SDG 12(슬러지 저감)** 정량 근거 완성 |
 
 ---
 
@@ -25,15 +26,14 @@
 
 | 산출물 | 경로 | 활용 용도 |
 |---|---|---|
-| **3탭 Streamlit 시연 프로토타입** | [`app/streamlit_app.py`](app/streamlit_app.py) | `streamlit run beomdo/app/streamlit_app.py` (AppTest 3탭 검증 완료) |
-| **인터랙티브 Quarto 리포트** | [`report/index.html`](report/index.html) ([`.qmd` 소스](report/index.qmd)) | 단일 파일 자립형 HTML — 영상·Plotly·SHAP·정수장 시뮬레이터·DL/회귀 비교 포함 (GitHub Pages 자동 배포 워크플로 포함) |
-| **본선 영어 발표 슬라이드 & Q&A 10선** | [`presentation/finals_en.html`](presentation/finals_en.html) · [`qa_defense_en.md`](presentation/qa_defense_en.md) | 2027.01.19~20 영어 본선용 RevealJS 슬라이드(20초 영상 내장) + 30% 배점 Q&A 방어 시트 |
+| **3탭 Streamlit 시연 프로토타입** | [`app/streamlit_app.py`](app/streamlit_app.py) | `streamlit run beomdo/app/streamlit_app.py` (145KB 휴대형 데모 번들 내장 · Cloud/팀원 PC 즉시 실행) |
+| **인터랙티브 Quarto 리포트** | [`report/index.html`](report/index.html) ([`.qmd` 소스](report/index.qmd)) | 단일 파일 자립형 HTML — 영상·Plotly·SHAP·K16/슬러지·정수장 시뮬레이터·DL/회귀 비교 포함 |
+| **본선 영어 발표 슬라이드 & Q&A 10선** | [`presentation/finals_en.html`](presentation/finals_en.html) · [`qa_defense_en.md`](presentation/qa_defense_en.md) | 2027.01.19~20 영어 본선용 RevealJS 슬라이드(20초 영상 & 피규어 5종 내장) + 30% 배점 Q&A 방어 시트 |
 | **KCI 형식 논문 초안** | [`paper/aqua_i_kci_draft.md`](paper/aqua_i_kci_draft.md) | 국문/영문 초록, 서론~결론, 선행연구 13편 매핑, 실측 표 완성본 |
 | **10년 녹조 타임랩스 영상** | [`outputs/media/daecheong_10yr_timelapse.mp4`](outputs/media/daecheong_10yr_timelapse.mp4) ([GIF](outputs/media/daecheong_10yr_timelapse.gif)) | 발표 슬라이드 삽입용 HD MP4 |
-| **논문·발표용 고해상도 피규어 4종** | [`fig1`](outputs/figures/fig1_mechanism_architecture.png) · [`fig2`](outputs/figures/fig2_spatial_propagation.png) · [`fig3`](outputs/figures/fig3_onset_model_shap.png) · [`fig4`](outputs/figures/fig4_dl_vs_gbdt_and_regression.png) | 아키텍처 · 시공간 전파 · SHAP 프론티어 · 딥러닝/보조회귀 비교 |
-| **포털 실행 체크리스트** | [`docs/01_action_requests_for_beomdo.md`](docs/01_action_requests_for_beomdo.md) | `data.go.kr` 5종 링크 · `open.go.kr` 2건 문안 · 단톡방 복붙 공지 |
+| **논문·발표용 고해상도 피규어 5종** | [`fig1`](outputs/figures/fig1_mechanism_architecture.png) · [`fig2`](outputs/figures/fig2_spatial_propagation.png) · [`fig3`](outputs/figures/fig3_onset_model_shap.png) · [`fig4`](outputs/figures/fig4_dl_vs_gbdt_and_regression.png) · [`fig5`](outputs/figures/fig5_k16_stratification_and_sludge.png) | 아키텍처 · 시공간 전파 · SHAP · 딥러닝/회귀 · K16 실측성층 & 15년 슬러지 |
 | **대회 분석·역할·Quarto 배포 가이드** | [`docs/00_competition_and_role.md`](docs/00_competition_and_role.md) | 2026(동계) 한밭대 지속가능공학 미니프로젝트 경진대회 공략표 |
-| **정량 결과 & 피처 취사선택표** | [`outputs/tables/`](outputs/tables/) | 전파 배율, DL vs GBDT 비교, 보조 회귀, 다중소스 취사선택, SHAP CSV |
+| **정량 결과 & 피처 취사선택표** | [`outputs/tables/`](outputs/tables/) | 전파 배율, DL vs GBDT 비교, 보조 회귀, K16/다중소스 취사선택, 15년 슬러지 요약, SHAP CSV |
 
 ### 피규어 미리보기
 
@@ -41,6 +41,7 @@
 ![시공간 전파 분석](outputs/figures/fig2_spatial_propagation.png)
 ![모델 벤치마크 및 TreeSHAP](outputs/figures/fig3_onset_model_shap.png)
 ![딥러닝 비교 및 보조 회귀](outputs/figures/fig4_dl_vs_gbdt_and_regression.png)
+![K16 수직 성층 및 15년 슬러지 급증](outputs/figures/fig5_k16_stratification_and_sludge.png)
 
 ---
 

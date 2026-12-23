@@ -97,7 +97,17 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 
 ---
 
-## 7. Statutory Water-Treatment Decision Guide
+## 7. Discovery #4 · Real Depth Stratification (K16) & Sludge Surge (SDG 12)
+
+![](../outputs/figures/fig5_k16_stratification_and_sludge.png)
+
+- **Measured Vertical Stratification (`ΔT = T_surf − T_deep`, 3,530 NIER K16 records)** jumped straight to **#4 / 74 features** (Hoenam summer median **14.0°C**, Chudong deep hypoxia **3.6 mg/L DO**, lowest N:P = **53**).
+- **K16 Integration (`Master_Top20_WithK16`)**: Sets new best **AUROC 0.957 & Macro-F1 0.746** while cutting **False Alarm Rate by 42% (7.66% → 4.44%)**, and boosts Chudong 7-day `Chl-a` R² by **+62% (0.129 → 0.208)**.
+- **Real SDG 12 Evidence (1,211 K-water sludge records, 2012–2026)**: Bloom-season sludge cake surges **+49.2% at Cheonan (480 → 716 t/mo)** and **+67.3% at Cheongju (295 → 494 t/mo)**.
+
+---
+
+## 8. Statutory Water-Treatment Decision Guide
 
 | Operational Tier | AQUA-I Trigger | Statutory Mandate (Enforcement Decree Annex 4) | Literature PAC Scenario (Kim & Choi, 2015*) |
 |---|---|---|---|
@@ -112,7 +122,7 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 
 ---
 
-## 8. Summary, SDG Impact & Reproducible Deliverables
+## 9. Summary, SDG Impact & Reproducible Deliverables
 
 ::: {.kpi-row}
 ::: {.kpi .teal}
