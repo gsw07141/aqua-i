@@ -1,8 +1,45 @@
-# AQUA-I | 대청호 다음 주 녹조 위험을 평가하기 위한 데이터
+# AQUA-I | 대청호의 1주 뒤 조류경보와 고농도 진입 예측
 
-**[1주차 회의용 요약](reports/10_week1_summary.md)** · [그림 8개와 해석](reports/06_eda_report.md) · [데이터 목록](data/metadata/data_catalog.csv) · [기관별 다운로드 안내](reports/02_data_collection.md) · [공유 검토용 파일 목록](outputs/tables/file_inventory.csv)
+**[2주차 모델 비교와 재현 방법](week2/README.md)** · [1주차 연차보고서 대조](annual_review/review.md) · **[1주차 회의용 요약](reports/10_week1_summary.md)** · [그림 8개와 해석](reports/06_eda_report.md) · [데이터 목록](data/metadata/data_catalog.csv) · [기관별 다운로드 안내](reports/02_data_collection.md) · [공유 검토용 파일 목록](outputs/tables/file_inventory.csv)
 
-문의·추동·회남에서 매주 월요일 0시까지 공개된 자료로 다음 주 채수 농도 구간을 구분할 수 있는지 살펴본 작업이다. 취수·정수 준비를 위한 탐색 단계다. 단일 시료의 농도 구간과 행정기관의 경보 발효 이력을 별도로 다룬다.
+**매주 월요일, 다음 주에 대청호 어느 수역의 경보가 올라갈까?** 문의·추동·회남 세 지점의 과거 자료를 합쳐 일주일 뒤 공식 경보 단계와 실제 채수 농도를 각각 예측했다. 1주차에 수집한 자료로 2주차 통합 모델을 비교했다.
+
+## 2주차 결과를 그림으로 보기
+
+2022~2025년을 한 해씩 평가했다. 매번 그해가 시작되기 전 자료로 훈련했다. 과거 경보는 복원한 이력이라 당시의 공표 시각이 모두 확인된 것은 아니다. 2026년은 학습과 성능 평가에서 제외했다.
+
+### 1. 지금 단계를 그대로 예측하면 무엇을 놓칠까
+
+![공식 경보 3단계 예측에서 방법별 지점 평균 macro-F1, 상향 적중 수와 오탐 수](week2/results/stage.svg)
+
+[공식 경보 624건](week2/results/scores.csv) 중 582건은 일주일 뒤에도 단계가 같았다. 현재 단계를 유지하는 방법이 평균 점수는 높았지만 실제 상향은 하나도 찾지 못했다. 수온을 포함한 XGBoost는 상향 21건 중 10건을 맞혔고 10건을 잘못 경고했다. [오탐 중 7건은 회남](week2/results/by_site.csv)에서 발생했다.
+
+### 2. 경보 상향만 따로 예측하면 얼마나 달라질까
+
+![상향 여부만 학습한 모형의 연도별 적중 비율과 전체 오탐 횟수](week2/results/up.svg)
+
+상향 여부만 다시 학습한 아래 두 모델은 같은 624건에서 서로 다른 결과를 냈다. 분류 문턱은 0.5로 고정했다.
+
+| 상향 전용 모델 | 미발령 → 관심 | 관심 → 경계 이상 | 미탐 | 오탐 |
+|---|---:|---:|---:|---:|
+| XGBoost | 8/12건 | **0/9건** | 13건 | 0건 |
+| 가중 LightGBM | 9/12건 | **6/9건** | 6건 | 23건 |
+
+[현재 단계별 집계](week2/results/sensitivity.csv)에서 XGBoost는 경계 진입을 전부 놓쳤다. 훈련에서 드문 사례에 더 큰 비중을 준 LightGBM은 경계 진입 6건을 찾았지만 오탐이 늘었다. 다음 실험에서는 경계 진입을 놓치는 경우와 추가 점검이 필요한 오탐을 따로 세고, 현장에서 감당할 수 있는 점검 횟수를 기준으로 비교한다.
+
+### 3. 상향 예측에 어떤 관측이 중요했나
+
+![상향 전용 XGBoost의 주요 변수 6개와 연도별 평균 절대 SHAP 값](week2/results/shap.svg)
+
+[SHAP 분석](week2/results/shap_summary.csv)에서 현재 경계 이상인 50건을 제외한 574건을 살폈다. XGBoost의 예측 점수에 가장 크게 기여한 변수는 최근에 공개된 세포수였다. 2023년에는 수온의 기여도가 세포수보다 컸다. 그림의 숫자는 예측 점수에 미친 영향의 크기이며, 농도를 얼마나 바꿀 수 있는지 알려주는 수치는 아니다.
+
+### 4. 실제 세포수가 1만 세포/mL를 넘는 주는 찾았나
+
+![실측 농도 구간 모델의 지점 평균 macro-F1과 고농도 신규 진입 적중 및 오탐](week2/results/cells.svg)
+
+[금강청 현황표로 평가한 296건](week2/results/scores.csv)에서 가중 XGBoost는 직전 구간 유지보다 고농도 신규 진입을 2건 더 맞혔고 고농도 오탐은 19건에서 8건으로 줄었다. 다만 적중한 신규 진입 4건 중 3건은 2025년에 몰렸다. [2022~2024년만 보면](week2/results/by_year.csv) 가중 XGBoost가 1/9건, 직전 구간 유지가 2/9건을 맞혔다. 다른 연도에도 같은 개선이 이어질지는 아직 알 수 없다.
+
+[실험 조건과 전체 해석](week2/README.md) · [연도별 훈련·평가 구간](week2/results/folds.csv) · [지점별 혼동행렬](week2/results/confusion.csv) · [성능 차이의 불확실성](week2/results/paired_intervals.csv)
 
 ## 1주차 결과를 그림으로 보기
 
@@ -124,6 +161,13 @@ python src/verify.py
 python annual_review/run.py
 ```
 
+**2주차 모형과 그림을 재현하려면** 위 분석을 마친 같은 폴더에서 아래 명령을 실행한다. [두 라이브러리](week2/requirements.txt)는 캐시에 설치한다. [실험별 설정과 산출물](week2/README.md)
+
+```bash
+uv pip install --python .venv/bin/python --target .cache/week2-libs --no-deps -r week2/requirements.txt
+PYTHONPATH="$PWD/.cache/week2-libs" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python week2/run.py
+```
+
 주간 통합표는 `data/processed/weekly_integrated.csv`에 생성된다. 1주차 기준 1,716행 × 67열이다. 모델 개발 시에는 같은 폴더의 `weekly_inputs.csv`와 `weekly_targets.csv`를 지점과 발행 시각으로 연결한다. [67개 열의 정의와 용도](data/metadata/weekly_dictionary.csv)에서 정답과 검산 열을 확인할 수 있다.
 
 ## 연차자료를 보완하기 전의 결과
@@ -163,7 +207,7 @@ uv가 없는 환경에서는 Python 3.12의 `python -m venv .venv`와 활성화 
 
 2026년 12월 23일 11시 15분 2초부터 54초까지(KST) 고정한 의존성 67개를 확인하고 보관 원본으로 분석과 노트북 실행, 최종 검사를 마쳤다. 436개 파일의 해시와 구조, 표본·공개일·매칭률, 시차 동률과 구간 경계, 노트북 5개의 코드 셀 16개, 그림 8개와 내부 링크 144개를 검사했다. 그림은 별도로 열어 한글·범례·잘림을 확인했다. 로컬 실행 기록은 `logs/reproduction.log`, `logs/notebooks.log`, `logs/verification.log`다.
 
-초기 공유 후보 81개에 연차 보완 자료 12개를 추가했다. 로컬 전용 산출물 26개는 초기 분석 기준이다. 원본, 로그, 환경, 캐시와 개인별 API 응답은 이 건수에서 제외했다. 정해 둔 민감정보 패턴에 일치하는 공유 후보 텍스트는 없었다. 목록은 현재 폴더의 제외 규칙을 적용한 결과다.
+초기 공유 후보 81개에 연차 보완 자료 12개, 2주차 분석 코드·설명·집계·그림 19개를 추가했다. 로컬 전용 산출물 26개는 초기 분석 기준이다. 원본, 로그, 환경, 캐시와 개인별 API 응답은 이 건수에서 제외했다. 정해 둔 민감정보 패턴에 일치하는 공유 후보 텍스트는 없었다. 목록은 현재 폴더의 제외 규칙을 적용한 결과다.
 
 ### 선택 API
 
