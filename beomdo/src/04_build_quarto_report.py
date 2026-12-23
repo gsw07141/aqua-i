@@ -340,15 +340,16 @@ def build_qmd():
     ].copy()
     cases_clean.columns = ["지점", "발행주", "직전세포수", "다음주실측", "수온(°C)", "B0예측", "AQUA-I확률", "AQUA-I예측", "Top-3 TreeSHAP 근거"]
 
-    # Encode MP4 video cleanly as relative path (and copy figs/media into report/assets for self-contained Quarto embed!)
+    # Copy IJCAI/Nature publication-grade PNGs into report/assets for self-contained Quarto embed
     assets_dir = REPORT_DIR / "assets"
     assets_dir.mkdir(exist_ok=True)
+    pub_dir = OUT_FIGS.parent / "figures_pub"
     for f in (
-        OUT_FIGS / "fig1_mechanism_architecture.png",
-        OUT_FIGS / "fig2_spatial_propagation.png",
-        OUT_FIGS / "fig3_onset_model_shap.png",
-        OUT_FIGS / "fig4_dl_vs_gbdt_and_regression.png",
-        OUT_FIGS / "fig5_k16_stratification_and_sludge.png",
+        pub_dir / "fig1_overview.png",
+        pub_dir / "fig2_spatial.png",
+        pub_dir / "fig3_models_shap.png",
+        pub_dir / "fig4_regression.png",
+        pub_dir / "fig5_biogeochem_sludge.png",
     ):
         if f.exists():
             (assets_dir / f.name).write_bytes(f.read_bytes())
@@ -593,11 +594,11 @@ format:
 
 대청호는 **회남(상류) → 문의(중류) → 추동(하류·대전 취수시설)** 으로 이어지는 수리적 연속체입니다. 데이터를 정밀 분해한 결과, 세 지점은 단순히 같은 호수의 복제본이 아니라 **명확한 비대칭 발화·전파 구조**를 보입니다.
 
-![](assets/fig1_mechanism_architecture.png){{width=100%}}
+![](assets/fig1_overview.png){{width=100%}}
 
 ### 상류→하류 1주 선행 전파 실측 근거
 
-![](assets/fig2_spatial_propagation.png){{width=100%}}
+![](assets/fig2_spatial.png){{width=100%}}
 
 ::: {{.panel-tabset}}
 
@@ -627,7 +628,7 @@ format:
 
 모든 모델은 `junseong/week1-data`의 엄격한 비누수 규칙(`train.issue_at + 9d < eval_year` 및 `target_available_at < eval_year`)을 그대로 준수하며, **실시간 운영 가능 변수(현장+기상청+대청댐)** 만 사용했습니다. **2026년은 최종 블라인드 홀드아웃으로 완전 미접촉 상태**를 유지합니다.
 
-![](assets/fig3_onset_model_shap.png){{width=100%}}
+![](assets/fig3_models_shap.png){{width=100%}}
 
 ### 인터랙티브 임계값 프론티어 & 지점별 TreeSHAP 탐색기
 
@@ -658,7 +659,7 @@ format:
 
 동일한 비누수 순차검증 조건에서 **4주 시계열 딥러닝 3종(LSTM·GRU·1D-CNN)** 과 **Open-Meteo·NASA POWER·대청댐 18열 수문을 결합한 Top-15 취사선택 앙상블**, 그리고 **보조 7일 회귀(`log(세포수)` · `Chl-a`)** 를 종합 비교했습니다.
 
-![](assets/fig4_dl_vs_gbdt_and_regression.png){{width=100%}}
+![](assets/fig4_regression.png){{width=100%}}
 
 ::: {{.panel-tabset}}
 
@@ -691,7 +692,7 @@ format:
 
 공공데이터포털 **국립환경과학원 수질 DB(`K16`, 2016–2026 수심별 3,530건)** 와 **K-water 대청수계 광역정수장 슬러지(`K18`, 2012–2026 1,211건)** 를 추가 확보해 인과적 시점 지연(채수 후 7일 공표 버퍼)으로 통합했습니다.
 
-![](assets/fig5_k16_stratification_and_sludge.png){{width=100%}}
+![](assets/fig5_biogeochem_sludge.png){{width=100%}}
 
 ::: {{.panel-tabset}}
 

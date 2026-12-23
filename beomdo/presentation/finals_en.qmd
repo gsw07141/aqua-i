@@ -61,7 +61,7 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 
 ## 3. System Architecture & Zero-Leakage Discipline
 
-![](../outputs/figures/fig1_mechanism_architecture.png)
+![](../outputs/figures_pub/fig1_overview.png)
 
 ::: {.callout-box}
 **Strict Temporal Integrity**: Every feature uses only records published strictly before Monday 00:00 KST (`available_at < issue_at`), with a 2-day weather/dam safety lag (`D-8..D-2`). **All 2026 observations remain strictly frozen as a blind retrospective holdout.**
@@ -71,35 +71,34 @@ Here is a 20-second time-lapse built from 436 official public records over 10 ye
 
 ## 4. Discovery #1 · Upstream-to-Downstream Cascade (×47.5 Risk)
 
-![](../outputs/figures/fig2_spatial_propagation.png)
+![](../outputs/figures_pub/fig2_spatial.png)
 
 - **Hoenam is Daecheong's early-warning canary**: When Hoenam is already ≥10,000 cells/mL, next-week new onset probability at **Chudong intake** jumps from **0.5% (1/198) → 24.0% (6/25)** (**Risk Ratio ×47.5**).
 - **Directional proof**: Watch-level (≥1,000) amplification is **×17.0 downstream** (Hoenam→Chudong) vs only **×1.65 upstream** (Chudong→Hoenam).
 
 ---
 
-## 5. Discovery #2 · Multi-Source Pruning & GBDT vs Deep Learning
+## 5. Discovery #2 · GBDT vs. Deep Learning & Explainable AI (TreeSHAP)
 
-![](../outputs/figures/fig4_dl_vs_gbdt_and_regression.png)
+![](../outputs/figures_pub/fig3_models_shap.png)
 
-- **Top-15 Pruning (from 57 multi-source features)** cuts fatal misses (`≥10k → <1k`) to **ZERO across 4 years (2022–2025)** and catches **5× more new ≥10k onsets than Persistence (10/13 vs 2/13)**.
-- **GBDT vs Neural Nets**: Under sparse ~500-row irregular-gap monitoring, 1D-CNN outperforms LSTM/GRU (confirming Kim et al., 2024), while physics-engineered GBDT ensembles dominate overall.
-- **Auxiliary Regression**: 7-day `log(cells)` at **Chudong intake reaches R² = 0.747** (vs Persistence 0.294, Spearman r = 0.898).
+- **Top-15 Pruning (from 57 multi-source vars)** cuts fatal misses (`≥10k → <1k`) to **ZERO across 4 years (2022–2025)** and catches **5× more new ≥10k onsets than Persistence (10/13 vs 2/13)**; **1D-CNN** leads neural baselines (5/13, 0 fatal).
+- **Automatic spatial learning**: TreeSHAP importance of `upstream_gap` scales naturally from **0.018 (Hoenam)** → **0.051 (Munui)** → **0.059 (Chudong intake, 3.3×)**; nocturnal minimum temp outranks daytime maxima.
 
 ---
 
-## 6. Discovery #3 · Explainable AI (TreeSHAP) & Nocturnal Physics
+## 6. Discovery #3 · Auxiliary 7-Day Regression & Nutrient Gain
 
-![](../outputs/figures/fig3_onset_model_shap.png)
+![](../outputs/figures_pub/fig4_regression.png)
 
-- **Automatic spatial learning**: TreeSHAP importance of `upstream_gap` scales naturally from **0.018 (Hoenam)** → **0.051 (Munui)** → **0.059 (Chudong intake, 3.3×)**.
-- **Limnological discovery**: Site-specific **nighttime minimum temperature** (`om_temperature_2m_min_7d`) outranked daytime maxima — tropical nights suppress nocturnal vertical mixing and sustain stratification.
+- **7-day cyanobacteria regression (`log(1+cells)`)**: Reaches **R² = 0.747, Spearman ρ = 0.898 at Chudong intake** (2.5× higher R² than Persistence 0.294).
+- **Nutrient gain on 7-day Chl-a**: Adding official NIER depth-resolved nutrients cuts Chudong RMSE from **8.33 (Persistence) → 6.32 → 6.03 mg/m³** and boosts R² by **+62% (0.129 → 0.208)**.
 
 ---
 
 ## 7. Discovery #4 · Real Depth Stratification (K16) & Sludge Surge (SDG 12)
 
-![](../outputs/figures/fig5_k16_stratification_and_sludge.png)
+![](../outputs/figures_pub/fig5_biogeochem_sludge.png)
 
 - **Measured Vertical Stratification (`ΔT = T_surf − T_deep`, 3,530 NIER K16 records)** jumped straight to **#4 / 74 features** (Hoenam summer median **14.0°C**, Chudong deep hypoxia **3.6 mg/L DO**, lowest N:P = **53**).
 - **K16 Integration (`Master_Top20_WithK16`)**: Sets new best **AUROC 0.957 & Macro-F1 0.746** while cutting **False Alarm Rate by 42% (7.66% → 4.44%)**, and boosts Chudong 7-day `Chl-a` R² by **+62% (0.129 → 0.208)**.

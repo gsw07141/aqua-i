@@ -31,17 +31,17 @@
 | **본선 영어 발표 슬라이드 & Q&A 10선** | [`presentation/finals_en.html`](presentation/finals_en.html) · [`qa_defense_en.md`](presentation/qa_defense_en.md) | 2027.01.19~20 영어 본선용 RevealJS 슬라이드(20초 영상 & 피규어 5종 내장) + 30% 배점 Q&A 방어 시트 |
 | **KCI 형식 논문 초안** | [`paper/aqua_i_kci_draft.md`](paper/aqua_i_kci_draft.md) | 국문/영문 초록, 서론~결론, 선행연구 13편 매핑, 실측 표 완성본 |
 | **10년 녹조 타임랩스 영상** | [`outputs/media/daecheong_10yr_timelapse.mp4`](outputs/media/daecheong_10yr_timelapse.mp4) ([GIF](outputs/media/daecheong_10yr_timelapse.gif)) | 발표 슬라이드 삽입용 HD MP4 |
-| **논문·발표용 고해상도 피규어 5종** | [`fig1`](outputs/figures/fig1_mechanism_architecture.png) · [`fig2`](outputs/figures/fig2_spatial_propagation.png) · [`fig3`](outputs/figures/fig3_onset_model_shap.png) · [`fig4`](outputs/figures/fig4_dl_vs_gbdt_and_regression.png) · [`fig5`](outputs/figures/fig5_k16_stratification_and_sludge.png) | 아키텍처 · 시공간 전파 · SHAP · 딥러닝/회귀 · K16 실측성층 & 15년 슬러지 |
+| **논문·발표용 IJCAI급 피규어 5종 (PDF+PNG)** | [`fig1`](outputs/figures_pub/fig1_overview.png) · [`fig2`](outputs/figures_pub/fig2_spatial.png) · [`fig3`](outputs/figures_pub/fig3_models_shap.png) · [`fig4`](outputs/figures_pub/fig4_regression.png) · [`fig5`](outputs/figures_pub/fig5_biogeochem_sludge.png) | IJCAI 2027 논문 표준(STIX 세리프·7.0in 실측폭·벡터 PDF) — 기존 초안은 `outputs/figures/`에 보존 |
 | **대회 분석·역할·Quarto 배포 가이드** | [`docs/00_competition_and_role.md`](docs/00_competition_and_role.md) | 2026(동계) 한밭대 지속가능공학 미니프로젝트 경진대회 공략표 |
 | **정량 결과 & 피처 취사선택표** | [`outputs/tables/`](outputs/tables/) | 전파 배율, DL vs GBDT 비교, 보조 회귀, K16/다중소스 취사선택, 15년 슬러지 요약, SHAP CSV |
 
-### 피규어 미리보기
+### IJCAI/Nature 스타일 논문 피규어 미리보기 (Vector PDF + 300 DPI PNG)
 
-![물리 메커니즘 및 아키텍처](outputs/figures/fig1_mechanism_architecture.png)
-![시공간 전파 분석](outputs/figures/fig2_spatial_propagation.png)
-![모델 벤치마크 및 TreeSHAP](outputs/figures/fig3_onset_model_shap.png)
-![딥러닝 비교 및 보조 회귀](outputs/figures/fig4_dl_vs_gbdt_and_regression.png)
-![K16 수직 성층 및 15년 슬러지 급증](outputs/figures/fig5_k16_stratification_and_sludge.png)
+![Fig 1: Leak-free setup, Hoenam risk jump, onset vs FPR](outputs/figures_pub/fig1_overview.png)
+![Fig 2: Lag-1 spatial correlation & directional asymmetry](outputs/figures_pub/fig2_spatial.png)
+![Fig 3: Dev frontier, GBDT vs DL models, site SHAP](outputs/figures_pub/fig3_models_shap.png)
+![Fig 4: 7-day cyanobacteria & Chudong Chl-a regression](outputs/figures_pub/fig4_regression.png)
+![Fig 5: Measured vertical stratification, bottom DO, 15-yr sludge](outputs/figures_pub/fig5_biogeochem_sludge.png)
 
 ---
 
