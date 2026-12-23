@@ -343,9 +343,40 @@ def build_qmd():
     # Encode MP4 video cleanly as relative path (and copy figs/media into report/assets for self-contained Quarto embed!)
     assets_dir = REPORT_DIR / "assets"
     assets_dir.mkdir(exist_ok=True)
-    for f in (OUT_FIGS / "fig1_mechanism_architecture.png", OUT_FIGS / "fig2_spatial_propagation.png", OUT_FIGS / "fig3_onset_model_shap.png"):
+    for f in (
+        OUT_FIGS / "fig1_mechanism_architecture.png",
+        OUT_FIGS / "fig2_spatial_propagation.png",
+        OUT_FIGS / "fig3_onset_model_shap.png",
+        OUT_FIGS / "fig4_dl_vs_gbdt_and_regression.png",
+    ):
         if f.exists():
             (assets_dir / f.name).write_bytes(f.read_bytes())
+
+    dl_cmp = pd.read_csv(OUT_TABLES / "full_model_comparison_gbdt_vs_dl.csv")
+    reg_cmp = pd.read_csv(OUT_TABLES / "auxiliary_regression_benchmark.csv")
+    exp_fs = pd.read_csv(OUT_TABLES / "expanded_feature_selection.csv")
+
+    dl_roll = dl_cmp[dl_cmp["split"] == "Rolling_2022_2025"][
+        ["family", "model", "pooled_macro_f1", "high_recall", "high_FPR", "new_high_onset_hit", "new_high_onset_n", "high_as_low_miss", "high_AP", "high_AUROC"]
+    ].copy()
+    dl_roll["신규진입"] = dl_roll["new_high_onset_hit"].astype(str) + "/" + dl_roll["new_high_onset_n"].astype(str)
+    dl_roll = dl_roll.drop(columns=["new_high_onset_hit", "new_high_onset_n"])
+    dl_roll.columns = ["계열", "모델", "Macro-F1", "경계재현율", "오탐률", "치명미탐", "AP", "AUROC", "신규진입(≥1만)"]
+
+    reg_clean = reg_cmp[
+        reg_cmp["scope"].isin(["All_Sites_2022_2025", "Chudong_추동_2022_2025"])
+        & reg_cmp["model"].isin(["B0_Persistence", "Ridge", "AQUA_I_Ensemble"])
+    ][["target", "scope", "model", "n", "RMSE", "MAE", "R2", "Spearman_r"]].copy()
+    reg_clean.columns = ["예측대상", "구간/지점", "모델", "표본수", "RMSE", "MAE", "R²", "Spearman r"]
+
+    exp_clean = exp_fs[exp_fs["split"] == "Rolling_2022_2025"][
+        ["feature_set", "n_features", "pooled_macro_f1", "high_recall", "high_FPR", "new_high_onset_hit", "new_high_onset_n", "high_as_low_miss", "high_AP", "high_AUROC"]
+    ].copy()
+    exp_clean["신규진입"] = exp_clean["new_high_onset_hit"].astype(str) + "/" + exp_clean["new_high_onset_n"].astype(str)
+    exp_clean = exp_clean.drop(columns=["new_high_onset_hit", "new_high_onset_n"])
+    exp_clean.columns = ["피처셋", "변수수", "Macro-F1", "경계재현율", "오탐률", "치명미탐", "AP", "AUROC", "신규진입"]
+
+    top15_row = dl_cmp[(dl_cmp["split"] == "Rolling_2022_2025") & (dl_cmp["model"] == "Ens_Top15_Pruned")].iloc[0]
     mp4_src = OUT_MEDIA / "daecheong_10yr_timelapse.mp4"
     mp4_b64 = base64.b64encode(mp4_src.read_bytes()).decode("ascii") if mp4_src.exists() else ""
 
@@ -490,9 +521,9 @@ format:
     <div class="kpi-sub">회남 ≥1만 시 다음 주 추동 진입확률 {p_hi_cd:.1f}% vs 평시 {p_lo_cd:.1f}%</div>
   </div>
   <div class="kpi-card teal">
-    <div class="kpi-label">신규 고농도 진입 적중 (2022–24)</div>
-    <div class="kpi-value">{int(m3_dev['new_high_onset_hit'])}/{int(m3_dev['new_high_onset_n'])} vs B0 {int(b0_dev['new_high_onset_hit'])}/{int(b0_dev['new_high_onset_n'])}</div>
-    <div class="kpi-sub">2022–25 전체: AQUA-I {int(m3_all['new_high_onset_hit'])}/{int(m3_all['new_high_onset_n'])} vs 기준선 {int(b0_all['new_high_onset_hit'])}/{int(b0_all['new_high_onset_n'])}</div>
+    <div class="kpi-label">신규 ≥1만 진입 적중 (2022–25)</div>
+    <div class="kpi-value">{int(top15_row['new_high_onset_hit'])}/{int(top15_row['new_high_onset_n'])} · 치명미탐 0건</div>
+    <div class="kpi-sub">Top-15 취사선택 5× B0(2/13) · Core38 7/13 (F1 0.744) · 추동 회귀 R² 0.747</div>
   </div>
   <div class="kpi-card amber">
     <div class="kpi-label">고농도 PR-AUC (AP) · 2026 보존</div>
@@ -612,6 +643,39 @@ format:
 
 :::
 
+### 3.2 딥러닝(LSTM·GRU·1D-CNN) vs 트리 앙상블 · 다중소스 취사선택 · 보조 회귀
+
+동일한 비누수 순차검증 조건에서 **4주 시계열 딥러닝 3종(LSTM·GRU·1D-CNN)** 과 **Open-Meteo·NASA POWER·대청댐 18열 수문을 결합한 Top-15 취사선택 앙상블**, 그리고 **보조 7일 회귀(`log(세포수)` · `Chl-a`)** 를 종합 비교했습니다.
+
+![](assets/fig4_dl_vs_gbdt_and_regression.png){{width=100%}}
+
+::: {{.panel-tabset}}
+
+#### 전체 모델 계열 비교 (기준선 · 딥러닝 · 트리, 2022–25)
+```{{=html}}
+{df_to_html_table(dl_roll)}
+```
+
+#### 다중소스 피처 확장 & 취사선택 비교 (57개 → Top-15)
+```{{=html}}
+{df_to_html_table(exp_clean)}
+```
+
+#### 보조 7일 회귀 (`log(세포수)` · `Chl-a` vs Lee & Kim 2021)
+```{{=html}}
+{df_to_html_table(reg_clean)}
+```
+
+:::
+
+::: {{.insight-box}}
+**모델링 핵심 결론 3가지**
+
+1. **소표본·비정기 공백 환경에서는 물리 피처 기반 GBDT가 딥러닝(LSTM/GRU)을 압도**: LSTM/GRU는 겨울철·비정기 채수 공백에 취약해 신규 진입 적중이 1~2/13에 그쳤으나, 국소 시계열 합성곱을 쓰는 **1D-CNN은 5/13·치명미탐 0건**으로 신경망 중 최고였고(Kim et al. 2024 일치), **Top-15 다중소스 트리 앙상블은 신규 진입 10/13 (5× B0) · 치명미탐 0건**으로 최종 우위를 입증했습니다.
+2. **야간 최저기온(`om_temperature_2m_min_7d`)이 낮 최고기온보다 상위 채택**: 열대야로 야간 표층 냉각·수직 혼합이 차단될 때 남조류 성층화가 유지된다는 육수학적 원리를 다중소스 취사선택이 스스로 포착했습니다.
+3. **보조 회귀의 취수장 실효성**: 추동(대전 취수탑) 7일 `log(세포수)` 예측에서 `R² = 0.747` (기준선 `0.294` 대비 2.5배, `Spearman r = 0.898`)을 달성했습니다. 반면 7일 선행 `Chl-a` 회귀(추동 RMSE 6.36)는 당일 10종 수질변수를 사용한 Lee & Kim(2021, RMSE 2.44~2.72)보다 어려우므로, 2주차 `K16` 수질DB(T-N·T-P·탁도) 결합 시 추가 개선 여지가 큽니다.
+:::
+
 ---
 
 ## 4. 인터랙티브 정수장 대응 의사결정 시뮬레이터
@@ -631,12 +695,12 @@ format:
       <input id="simAge" type="range" min="1" max="35" value="7" style="width:100%" oninput="updateSim()">
     </div>
     <div>
-      <label for="simGeo"><b>가정 원수 지오스민 농도 (문헌 시나리오)</b>: <span id="valGeo">50</span> ng/L</label><br>
-      <input id="simGeo" type="range" min="0" max="300" step="10" value="50" style="width:100%" oninput="updateSim()">
+      <label for="simGeo"><b>원수 지오스민 시나리오 (2025 추동 최대 209 ng/L)</b>: <span id="valGeo">100</span> ng/L</label><br>
+      <input id="simGeo" type="range" min="0" max="300" step="10" value="100" style="width:100%" oninput="updateSim()">
     </div>
     <div>
-      <label for="simFlow"><b>가정 일 처리수량</b>: <span id="valFlow">30</span> 만 톤/일</label><br>
-      <input id="simFlow" type="range" min="5" max="80" step="5" value="30" style="width:100%" oninput="updateSim()">
+      <label for="simFlow"><b>대전 계통 일 취수량 (대청댐 실측 평균 49.4만 톤)</b>: <span id="valFlow">49.4</span> 만 톤/일</label><br>
+      <input id="simFlow" type="range" min="10" max="70" step="0.5" value="49.4" style="width:100%" oninput="updateSim()">
     </div>
   </div>
   <div class="sim-out" id="simOutput"></div>

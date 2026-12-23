@@ -131,10 +131,17 @@ def main():
                         st.success(f"✓ 데이터 신선도 정상 (최종 채수 후 {int(age)}일 경과)")
 
             st.divider()
-            st.markdown("#### 핵심 성과 요약 (신규 고농도 ≥10,000 진입 탐지)")
-            b_show = bench[bench["split"].isin(["Dev_2022_2024", "Rolling_2022_2025"])][
-                ["split", "model", "pooled_macro_f1", "high_recall", "high_FPR", "new_high_onset_hit", "new_high_onset_n", "high_as_low_miss", "high_AP"]
-            ]
+            st.markdown("#### 전체 모델 비교: 기준선 · 딥러닝(LSTM/GRU/1D-CNN) · 트리 앙상블(Top-15 취사선택)")
+            dl_path = TABLES / "full_model_comparison_gbdt_vs_dl.csv"
+            if dl_path.exists():
+                dl_df = pd.read_csv(dl_path)
+                b_show = dl_df[dl_df["split"] == "Rolling_2022_2025"][
+                    ["family", "model", "pooled_macro_f1", "high_recall", "high_FPR", "new_high_onset_hit", "new_high_onset_n", "high_as_low_miss", "high_AP", "high_AUROC"]
+                ]
+            else:
+                b_show = bench[bench["split"].isin(["Dev_2022_2024", "Rolling_2022_2025"])][
+                    ["split", "model", "pooled_macro_f1", "high_recall", "high_FPR", "new_high_onset_hit", "new_high_onset_n", "high_as_low_miss", "high_AP"]
+                ]
             st.dataframe(b_show, width="stretch", hide_index=True)
 
     # ---------------- TAB 2: TreeSHAP Explainability ----------------

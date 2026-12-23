@@ -1,0 +1,151 @@
+---
+title: "AQUA-I"
+subtitle: "Explainable 7-Day Cyanobacterial Bloom Forecasting & Statutory Water-Treatment Guidance for Daecheong Reservoir"
+author: "Team AQUA-I · Hanbat National University Sustainable Engineering Mini-Project Competition"
+date: "2027-01-19"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    transition: fade
+    width: 1280
+    height: 720
+    embed-resources: true
+    center: false
+    footer: "AQUA-I · SDG 6 (Clean Water) & SDG 13 (Climate Action) · Hanbat National University"
+---
+
+```{=html}
+<style>
+  .reveal h1, .reveal h2, .reveal h3 { color: #0F2942; font-weight: 800; }
+  .reveal .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+  .reveal .kpi { background: #F8FAFC; border: 1px solid #CBD5E1; border-top: 5px solid #0891B2; border-radius: 12px; padding: 18px; text-align: left; }
+  .reveal .kpi.red { border-top-color: #DC2626; }
+  .reveal .kpi.teal { border-top-color: #0D9488; }
+  .reveal .kpi .big { font-size: 1.75em; font-weight: 900; color: #0F2942; margin: 6px 0; }
+  .reveal .kpi .sub { font-size: 0.58em; color: #475569; line-height: 1.35; }
+  .reveal table { font-size: 0.62em; margin-top: 12px; }
+  .reveal th { background: #0F2942 !important; color: white !important; }
+  .reveal .callout-box { background: #F0F9FF; border-left: 5px solid #0891B2; padding: 14px 18px; border-radius: 0 10px 10px 0; font-size: 0.72em; margin-top: 14px; }
+  .reveal .small-note { font-size: 0.52em; color: #64748B; margin-top: 10px; }
+</style>
+```
+
+## 1. Regional Crisis & UN SDGs Alignment {background-color="#F8FAFC"}
+
+**Daecheong Reservoir supplies drinking water to 4M+ Daejeon–Chungcheong residents** (Daejeon intake average: **494,000 tons/day**).
+
+::: {.kpi-row}
+::: {.kpi .red}
+**SDG 6 · Clean Water**
+<div class="big">209 ng/L</div>
+<div class="sub">Peak 2025 raw-water Geosmin at Chudong intake (10× drinking odor standard); 14/75 Microcystin-LR detections → 0/154 after treatment.</div>
+:::
+::: {.kpi}
+**SDG 13 · Climate Action**
+<div class="big">85% in Aug–Sep</div>
+<div class="sub">Extreme monsoons wash in nutrients, followed by heatwaves & tropical nights triggering sudden toxic blooms (≥10,000 cells/mL).</div>
+:::
+::: {.kpi .teal}
+**Why Not Just National AI?**
+<div class="big">3 Core Gaps</div>
+<div class="sub">NIER launched 7-day forecasts in May 2026, yet operators still lack: (1) <b>New-onset sensitivity</b>, (2) <b>TreeSHAP explanations</b>, (3) <b>Statutory treatment action mapping</b>.</div>
+:::
+:::
+
+::: {.notes}
+Good morning judges. Daecheong Reservoir supplies nearly half a million tons of drinking water every day to Daejeon alone. While Korea launched a national 7-day AI bloom forecast in 2026, operators still struggle with sudden new high-concentration onsets, black-box outputs, and actionable treatment decisions.
+:::
+
+---
+
+## 2. 10-Year Spatio-Temporal Dynamics (2017–2026)
+
+Watch how monsoon flushing (blue bars) resets blooms before post-rain heatwaves ignite **Hoenam (Upstream)** and sweep downstream toward **Chudong (Daejeon Intake)**.
+
+<video controls loop playsinline style="width:86%; border-radius:10px; display:block; margin: 0 auto; box-shadow: 0 6px 20px rgba(15,23,42,0.18);">
+  <source src="../outputs/media/daecheong_10yr_timelapse.mp4" type="video/mp4">
+</video>
+
+::: {.notes}
+Here is a 20-second time-lapse built from 436 official public records over 10 years. Notice two repeating physical patterns: heavy dam inflows wash out blooms, and right after floods recede under intense heat, blooms erupt upstream at Hoenam before reaching Daejeon's Chudong water intake.
+:::
+
+---
+
+## 3. System Architecture & Zero-Leakage Discipline
+
+![](../outputs/figures/fig1_mechanism_architecture.png){width=98%}
+
+::: {.callout-box}
+**Strict Temporal Integrity**: Every feature uses only records published strictly before Monday 00:00 KST (`available_at < issue_at`), with a 2-day weather/dam safety lag (`D-8..D-2`). **All 2026 observations remain strictly frozen as a blind retrospective holdout.**
+:::
+
+---
+
+## 4. Discovery #1 · Upstream-to-Downstream Cascade (×47.5 Risk)
+
+![](../outputs/figures/fig2_spatial_propagation.png){width=96%}
+
+- **Hoenam is Daecheong's early-warning canary**: When Hoenam is already ≥10,000 cells/mL, next-week new onset probability at **Chudong intake** jumps from **0.5% (1/198) → 24.0% (6/25)** (**Risk Ratio ×47.5**).
+- **Directional proof**: Watch-level (≥1,000) amplification is **×17.0 downstream** (Hoenam→Chudong) vs only **×1.65 upstream** (Chudong→Hoenam).
+
+---
+
+## 5. Discovery #2 · Multi-Source Pruning & GBDT vs Deep Learning
+
+![](../outputs/figures/fig4_dl_vs_gbdt_and_regression.png){width=98%}
+
+- **Top-15 Feature Pruning (from 57 multi-source vars)** cuts catastrophic misses (`≥10k predicted as <1k`) to **ZERO across 4 full years (2022–2025)** and boosts new high-onset hits **5× over Persistence (10/13 vs 2/13)**!
+- **Why GBDT beats LSTM/GRU**: Under sparse ~500-row data with irregular winter gaps, 1D-CNN outperforms RNNs (confirming Kim et al., 2024), while physics-engineered GBDT ensembles dominate overall.
+- **Auxiliary Regression**: 7-day `log(cells)` at **Chudong intake reaches R² = 0.747** (vs Persistence 0.294, Spearman r = 0.898).
+
+---
+
+## 6. Discovery #3 · Explainable AI (TreeSHAP) & Nocturnal Physics
+
+![](../outputs/figures/fig3_onset_model_shap.png){width=98%}
+
+- **Automatic spatial learning**: TreeSHAP importance of `upstream_gap` scales naturally from **0.018 (Hoenam)** → **0.051 (Munui)** → **0.059 (Chudong intake, 3.3×)**!
+- **Limnological insight**: Site-specific **nighttime minimum temperature** (`om_temperature_2m_min_7d`) outranked daytime maxima — tropical nights suppress nocturnal vertical mixing and sustain cyanobacterial stratification.
+
+---
+
+## 7. Actionable Decision Guide & Live Prototype
+
+| Operational Tier | AQUA-I Trigger | Statutory Mandate (Enforcement Decree Annex 4) | Literature PAC Scenario (Kim & Choi, 2015*) |
+|---|---|---|---|
+| **Normal** | $P(\ge 10\text{k}) < 0.10$ | Routine monitoring, standard treatment | Baseline operation |
+| **Watch Alert** | $P(\ge 1\text{k}) \ge 0.42$ | **≥1×/week sampling**, inspect PAC dosing equipment | Prepare PAC inventory (2–16 mg/L) |
+| **Warning Alert** | $P(\ge 10\text{k}) \ge \tau$ | **≥2×/week sampling**, Microcystin/Geosmin assay, **PAC + Ozone** | 16–29 mg/L (~7.9–14.3 t/day @ 494k t/d)* |
+| **Data-Gap Guardrail** | `sample_age > 14d` | **Abstain / Flag uncertainty** → prioritize immediate field sampling | Prevent stale-data false confidence |
+
+::: {.small-note}
+*Transparency Note: Actual utility dosing logs are non-public national infrastructure data (formal FOIA requests initiated to Daejeon Waterworks & K-water). PAC rates use Kim & Choi (2015, R²=0.96, Han River reference) and pilot coagulant savings (-34.1%, Oh et al. 2026) strictly as literature scenarios.*
+:::
+
+---
+
+## 8. Summary, SDG Impact & Reproducible Deliverables
+
+::: {.kpi-row}
+::: {.kpi .teal}
+**5× New-Onset Detection**
+<div class="big">10 / 13 · 0 Fatal</div>
+<div class="sub">Top-15 multi-source ensemble catches 5× more sudden ≥10k blooms than persistence with zero catastrophic misses (2022–2025).</div>
+:::
+::: {.kpi}
+**Full Open Artifacts**
+<div class="big">100% Reproducible</div>
+<div class="sub">Public GitHub (`gsw07141/aqua-i`), 3-tab Streamlit app, interactive Quarto web brief, and 436-file SHA-256 verified pipeline.</div>
+:::
+::: {.kpi .red}
+**Next Milestones**
+<div class="big">2026 Blind Test</div>
+<div class="sub">Integrate NIER K16 nutrient API (T-N, T-P, turbidity), run single locked 2026 holdout test, and calibrate dosing with FOIA utility data.</div>
+:::
+:::
+
+<div style="text-align:center; margin-top: 26px; font-size: 1.05em; font-weight: 800; color: #0F2942;">
+  Thank You! — Questions & Live Demo Ready (AQUA-I)
+</div>

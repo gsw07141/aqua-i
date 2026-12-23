@@ -2,6 +2,8 @@
 report/index_files/
 report/.quarto/
 report/assets/
+presentation/finals_en_files/
+presentation/.quarto/
 __pycache__/
 *.pyc
 .DS_Store
