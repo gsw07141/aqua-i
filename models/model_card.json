@@ -1,0 +1,40 @@
+{
+ "main_model": "XGBoost",
+ "selected_by": "2023~2025 시간 순서 검증 macro-F1",
+ "features": [
+  "log_cells_last",
+  "cells_age_days",
+  "cells_change_1w",
+  "last_stage",
+  "chla_last",
+  "water_temp_last",
+  "air_temp_7d",
+  "log_cells_hoenam",
+  "lake_max_log_cells",
+  "season_sin",
+  "season_cos",
+  "site_회남",
+  "site_문의",
+  "site_추동"
+ ],
+ "stage_names": {
+  "0": "미발생",
+  "1": "관심",
+  "2": "경계 이상"
+ },
+ "label": "다음 주 채수 농도 구간 (별표 3의 세포수 경계값 1천·1만)",
+ "trained_rows": 296,
+ "eval_years": [
+  2023,
+  2024,
+  2025
+ ],
+ "macro_F1": {
+  "기준선(지난 값 유지)": 0.599,
+  "XGBoost": 0.6189,
+  "LightGBM": 0.5962,
+  "LSTM": 0.5794,
+  "GRU": 0.5648
+ },
+ "seed": 42
+}
