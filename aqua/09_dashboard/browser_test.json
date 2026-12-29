@@ -1,0 +1,1286 @@
+{
+  "summary": {
+    "weeks": 49,
+    "rows": 147,
+    "desktop_mobile_checks": 56,
+    "layouts": 132,
+    "viewport_count": 11,
+    "js_errors": 0,
+    "overflow": 0,
+    "external_requests": 0,
+    "local_http": true,
+    "web_bytes": 1134370,
+    "pdf": {
+      "pages": 3,
+      "min_gap_px": 18.9,
+      "bytes": 1405515
+    },
+    "a11y_screens": 26,
+    "notice_verification": {
+      "source_boards": 18,
+      "press_documents": 4,
+      "rises": 5,
+      "effective_hours": [
+        18.0
+      ]
+    }
+  },
+  "tests": {
+    "chrome": "145.0.7632.109",
+    "checks": [
+      "offline_snapshot",
+      "every_issue_and_outcome",
+      "runtime_actions",
+      "initial_cards",
+      "linked_hover",
+      "issue_only",
+      "explanation",
+      "all_shap_tabs",
+      "observed_result",
+      "false_alarm_case",
+      "all_map_modes",
+      "zoom",
+      "pan",
+      "map_reset",
+      "expanded_map_to_detail",
+      "kpi_to_list",
+      "band_filter",
+      "sort_count",
+      "week_csv",
+      "empty_filter",
+      "forward_week",
+      "calendar_49",
+      "earliest_week",
+      "abstain_when_stale",
+      "abstain_explanation",
+      "missing_not_zero",
+      "last_week",
+      "keyboard_search_miss",
+      "site_code_search",
+      "trends_tooltip",
+      "trend_csv",
+      "keyboard_chart_detail",
+      "point_detail",
+      "dark_persist",
+      "sidebar_collapse",
+      "event_review",
+      "five_tasks",
+      "candidate_ranks",
+      "coverage_and_rank",
+      "overlap_55",
+      "overlap_28",
+      "scores_csv",
+      "unconfirmed_disabled",
+      "draft_persist",
+      "draft_overwrite_guard",
+      "incomplete_guard",
+      "editing_clears_consent",
+      "local_history",
+      "history_csv_literal",
+      "history_txt",
+      "history_filter",
+      "deferred_record",
+      "source_license",
+      "storage_fallback",
+      "mobile_dock",
+      "touch_detail"
+    ],
+    "offline": true,
+    "requests": [],
+    "errors": [],
+    "layouts": [
+      {
+        "width": 320,
+        "height": 700,
+        "view": "dashboard",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "view": "site",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "view": "why",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "view": "after",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "view": "calendar",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "view": "trend",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "view": "validation",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "view": "models",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "view": "stats",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "view": "workload",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "view": "write",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "view": "history",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "view": "dashboard",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "view": "site",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "view": "why",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "view": "after",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "view": "calendar",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "view": "trend",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "view": "validation",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "view": "models",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "view": "stats",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "view": "workload",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "view": "write",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "view": "history",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "view": "dashboard",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "view": "site",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "view": "why",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "view": "after",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "view": "calendar",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "view": "trend",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "view": "validation",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "view": "models",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "view": "stats",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "view": "workload",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "view": "write",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "view": "history",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 430,
+        "height": 920,
+        "view": "dashboard",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 430,
+        "height": 920,
+        "view": "site",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 430,
+        "height": 920,
+        "view": "why",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 430,
+        "height": 920,
+        "view": "after",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 430,
+        "height": 920,
+        "view": "calendar",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 430,
+        "height": 920,
+        "view": "trend",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 430,
+        "height": 920,
+        "view": "validation",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 430,
+        "height": 920,
+        "view": "models",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 430,
+        "height": 920,
+        "view": "stats",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 430,
+        "height": 920,
+        "view": "workload",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 430,
+        "height": 920,
+        "view": "write",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 430,
+        "height": 920,
+        "view": "history",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "view": "dashboard",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "view": "site",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "view": "why",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "view": "after",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "view": "calendar",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "view": "trend",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "view": "validation",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "view": "models",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "view": "stats",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "view": "workload",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "view": "write",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "view": "history",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 820,
+        "height": 1090,
+        "view": "dashboard",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 820,
+        "height": 1090,
+        "view": "site",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 820,
+        "height": 1090,
+        "view": "why",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 820,
+        "height": 1090,
+        "view": "after",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 820,
+        "height": 1090,
+        "view": "calendar",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 820,
+        "height": 1090,
+        "view": "trend",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 820,
+        "height": 1090,
+        "view": "validation",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 820,
+        "height": 1090,
+        "view": "models",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 820,
+        "height": 1090,
+        "view": "stats",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 820,
+        "height": 1090,
+        "view": "workload",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 820,
+        "height": 1090,
+        "view": "write",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 820,
+        "height": 1090,
+        "view": "history",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 980,
+        "height": 720,
+        "view": "dashboard",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 980,
+        "height": 720,
+        "view": "site",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 980,
+        "height": 720,
+        "view": "why",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 980,
+        "height": 720,
+        "view": "after",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 980,
+        "height": 720,
+        "view": "calendar",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 980,
+        "height": 720,
+        "view": "trend",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 980,
+        "height": 720,
+        "view": "validation",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 980,
+        "height": 720,
+        "view": "models",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 980,
+        "height": 720,
+        "view": "stats",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 980,
+        "height": 720,
+        "view": "workload",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 980,
+        "height": 720,
+        "view": "write",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 980,
+        "height": 720,
+        "view": "history",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "view": "dashboard",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "view": "site",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "view": "why",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "view": "after",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "view": "calendar",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "view": "trend",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "view": "validation",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "view": "models",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "view": "stats",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "view": "workload",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "view": "write",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "view": "history",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "view": "dashboard",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "view": "site",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "view": "why",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "view": "after",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "view": "calendar",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "view": "trend",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "view": "validation",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "view": "models",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "view": "stats",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "view": "workload",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "view": "write",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "view": "history",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1440,
+        "height": 960,
+        "view": "dashboard",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1440,
+        "height": 960,
+        "view": "site",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1440,
+        "height": 960,
+        "view": "why",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1440,
+        "height": 960,
+        "view": "after",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1440,
+        "height": 960,
+        "view": "calendar",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1440,
+        "height": 960,
+        "view": "trend",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1440,
+        "height": 960,
+        "view": "validation",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1440,
+        "height": 960,
+        "view": "models",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1440,
+        "height": 960,
+        "view": "stats",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1440,
+        "height": 960,
+        "view": "workload",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1440,
+        "height": 960,
+        "view": "write",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1440,
+        "height": 960,
+        "view": "history",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "view": "dashboard",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "view": "site",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "view": "why",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "view": "after",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "view": "calendar",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "view": "trend",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "view": "validation",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "view": "models",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "view": "stats",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "view": "workload",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "view": "write",
+        "excess": 0,
+        "bad": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "view": "history",
+        "excess": 0,
+        "bad": []
+      }
+    ]
+  },
+  "accessibility": [
+    {
+      "screen": "overview",
+      "width": 1440,
+      "version": "4.11.1",
+      "passes": 24,
+      "review": 2,
+      "review_rules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "screen": "issue",
+      "width": 1440,
+      "version": "4.11.1",
+      "passes": 20,
+      "review": 0,
+      "review_rules": [],
+      "violations": []
+    },
+    {
+      "screen": "why",
+      "width": 1440,
+      "version": "4.11.1",
+      "passes": 16,
+      "review": 0,
+      "review_rules": [],
+      "violations": []
+    },
+    {
+      "screen": "after",
+      "width": 1440,
+      "version": "4.11.1",
+      "passes": 18,
+      "review": 1,
+      "review_rules": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "screen": "search",
+      "width": 1440,
+      "version": "4.11.1",
+      "passes": 20,
+      "review": 1,
+      "review_rules": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "screen": "trend",
+      "width": 1440,
+      "version": "4.11.1",
+      "passes": 25,
+      "review": 1,
+      "review_rules": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "screen": "validation",
+      "width": 1440,
+      "version": "4.11.1",
+      "passes": 23,
+      "review": 0,
+      "review_rules": [],
+      "violations": []
+    },
+    {
+      "screen": "models",
+      "width": 1440,
+      "version": "4.11.1",
+      "passes": 18,
+      "review": 1,
+      "review_rules": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "screen": "stats",
+      "width": 1440,
+      "version": "4.11.1",
+      "passes": 19,
+      "review": 0,
+      "review_rules": [],
+      "violations": []
+    },
+    {
+      "screen": "workload",
+      "width": 1440,
+      "version": "4.11.1",
+      "passes": 18,
+      "review": 0,
+      "review_rules": [],
+      "violations": []
+    },
+    {
+      "screen": "write",
+      "width": 1440,
+      "version": "4.11.1",
+      "passes": 25,
+      "review": 0,
+      "review_rules": [],
+      "violations": []
+    },
+    {
+      "screen": "history",
+      "width": 1440,
+      "version": "4.11.1",
+      "passes": 18,
+      "review": 0,
+      "review_rules": [],
+      "violations": []
+    },
+    {
+      "screen": "dark",
+      "width": 1440,
+      "version": "4.11.1",
+      "passes": 24,
+      "review": 2,
+      "review_rules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "screen": "overview",
+      "width": 390,
+      "version": "4.11.1",
+      "passes": 24,
+      "review": 2,
+      "review_rules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "screen": "issue",
+      "width": 390,
+      "version": "4.11.1",
+      "passes": 20,
+      "review": 0,
+      "review_rules": [],
+      "violations": []
+    },
+    {
+      "screen": "why",
+      "width": 390,
+      "version": "4.11.1",
+      "passes": 17,
+      "review": 0,
+      "review_rules": [],
+      "violations": []
+    },
+    {
+      "screen": "after",
+      "width": 390,
+      "version": "4.11.1",
+      "passes": 19,
+      "review": 0,
+      "review_rules": [],
+      "violations": []
+    },
+    {
+      "screen": "search",
+      "width": 390,
+      "version": "4.11.1",
+      "passes": 20,
+      "review": 1,
+      "review_rules": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "screen": "trend",
+      "width": 390,
+      "version": "4.11.1",
+      "passes": 25,
+      "review": 1,
+      "review_rules": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "screen": "validation",
+      "width": 390,
+      "version": "4.11.1",
+      "passes": 23,
+      "review": 1,
+      "review_rules": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "screen": "models",
+      "width": 390,
+      "version": "4.11.1",
+      "passes": 19,
+      "review": 0,
+      "review_rules": [],
+      "violations": []
+    },
+    {
+      "screen": "stats",
+      "width": 390,
+      "version": "4.11.1",
+      "passes": 19,
+      "review": 0,
+      "review_rules": [],
+      "violations": []
+    },
+    {
+      "screen": "workload",
+      "width": 390,
+      "version": "4.11.1",
+      "passes": 18,
+      "review": 1,
+      "review_rules": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "screen": "write",
+      "width": 390,
+      "version": "4.11.1",
+      "passes": 25,
+      "review": 1,
+      "review_rules": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "screen": "history",
+      "width": 390,
+      "version": "4.11.1",
+      "passes": 18,
+      "review": 1,
+      "review_rules": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "screen": "dark",
+      "width": 390,
+      "version": "4.11.1",
+      "passes": 24,
+      "review": 2,
+      "review_rules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ],
+      "violations": []
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+.chart-key,
+.site-strip,
+.journal-actions,
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.chart-key {
+  margin: 15px 0 13px;
+}
+.chart-key button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  font-size: 0.87rem;
+  color: var(--ink);
+  border-radius: 8px;
+}
+.chart-key button[aria-pressed='true'] {
+  font-weight: 700;
+  background: var(--soft);
+}
+.chart-key button:hover {
+  background: var(--tint);
+}
+.chart-key i,
+#tip i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+#plot {
+  width: 100%;
+  position: relative;
+  min-height: 215px;
+}
+.chart-svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.chart-svg text {
+  fill: var(--muted);
+  font-size: 11.8px;
+  font-weight: 550;
+}
+.chart-svg line {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.chart-svg .cut {
+  stroke: #f6a757;
+  stroke-dasharray: 5 4;
+}
+.chart-svg .point {
+  cursor: pointer;
+}
+.chart-svg .point:focus-visible,
+.chart-svg .point:hover {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+#cursor {
+  stroke: var(--muted);
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+#tip {
+  position: absolute;
+  pointer-events: none;
+  top: 12px;
+  padding: 12px 14px;
+  width: 175px;
+  border-radius: 11px;
+  box-shadow: 0 7px 20px #19274821;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.8rem;
+}
+#tip p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.79rem;
+}
+#tip p:first-of-type {
+  margin-top: 6px;
+}
+#tip i {
+  margin-right: 5px;
+}
+.site-strip {
+  padding-block: 17px;
+}
+.site-strip p {
+  margin-top: 5px;
+}
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin: 19px 0 12px;
+}
+.metric-grid > div {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  font-size: 0.9rem;
+  color: var(--ink);
+  border-radius: 13px;
+  background: var(--soft);
+  padding: 16px 18px;
+}
+.metric-grid > div:nth-child(3) {
+  background: var(--tint);
+  color: var(--blue-ink);
+}
+.metric-grid strong {
+  font-size: 1.72rem;
+  line-height: 1.35;
+  font-weight: 750;
+  color: var(--text);
+}
+.metric-grid > div:first-child strong {
+  font-size: 1.3rem;
+  line-height: 1.8;
+}
+.metric-grid > div:nth-child(3) strong {
+  color: var(--blue-ink);
+}
+.metric-grid small {
+  font-size: 0.788rem;
+  overflow-wrap: anywhere;
+}
+.compare-grid,
+.journal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
+  gap: var(--gap);
+}
+.matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-block: 14px;
+}
+.matrix > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--label);
+  font-size: 0.88rem;
+  background: color-mix(in srgb, var(--tone) 10%, var(--surface));
+  padding: 15px 18px;
+  border-radius: 10px;
+}
+.matrix b {
+  font-size: 1.53rem;
+  line-height: 1.4;
+}
+.verify-table :is(th, td) {
+  padding: 10px 9px;
+  text-align: center;
+}
+.compare-grid .banner,
+.compare-grid .caption:not(.push),
+.methods p,
+.methods .tools,
+.event-card p,
+.journal-grid .banner,
+.history-page .center {
+  margin-top: 12px;
+}
+.methods p {
+  font-size: 0.92rem;
+}
+.stack {
+  display: grid;
+  gap: var(--gap);
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.journal {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.checks {
+  display: grid;
+  gap: 12px;
+  margin-block: 16px;
+}
+.checks label,
+.confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--ink);
+  font-size: 0.898rem;
+  line-height: 1.6;
+  cursor: pointer;
+}
+input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  accent-color: var(--blue);
+  margin: 2px 0;
+}
+#note-fields {
+  display: grid;
+  gap: 12px;
+  margin-top: 2px;
+}
+#note-fields .row:first-child {
+  gap: 20px;
+  margin: 5px 0 3px;
+}
+#note-fields :is(label:not(.confirmation), b) {
+  font-size: 0.915rem;
+  font-weight: 635;
+}
+#note-fields .select select {
+  font-size: 0.87rem;
+}
+textarea {
+  width: 100%;
+  background: var(--soft);
+  border: 1px solid var(--edge);
+  padding: 12px 15px;
+  border-radius: 11px;
+  resize: vertical;
+  line-height: 1.58;
+  font-weight: 495;
+  font-size: 0.898rem;
+}
+textarea::placeholder {
+  color: var(--muted);
+}
+.journal-actions {
+  justify-content: flex-end;
+  margin-top: auto;
+  gap: 9px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.journal > p:last-child {
+  text-align: right;
+}
+.entry-list {
+  margin-top: 15px;
+}
+.entry {
+  width: 100%;
+  min-height: 70px;
+  text-align: left;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.entry .row {
+  min-width: 214px;
+}
+.entry .row span:not(.badge) {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.entry p {
+  flex: 1;
+  min-width: 60px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.entry:hover {
+  background: var(--hover);
+}
+.record-tasks {
+  margin: 17px 0;
+}
+.record-tasks p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.record-tasks .ico {
+  color: var(--blue);
+}
+.record-view h3 {
+  margin: 17px 0 8px;
+}

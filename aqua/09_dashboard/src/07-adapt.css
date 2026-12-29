@@ -1,0 +1,842 @@
+@media (min-width: 1650px) {
+  :root {
+    font-size: 17px;
+  }
+  .map-window {
+    min-height: clamp(390px, 22vw, 480px);
+  }
+  .prio-list button {
+    min-height: 59px;
+  }
+  .overview {
+    grid-template-rows: 1fr 1fr;
+  }
+  .donut-body {
+    margin-top: 23px;
+  }
+}
+@media (max-width: 1280px) {
+  :root {
+    --margin: 22px;
+    --gap: 16px;
+    --card-space: 18px;
+  }
+  .map-legend {
+    gap: 7px 12px;
+  }
+  .overview {
+    grid-template-columns: minmax(0, 1.37fr) minmax(348px, 1fr);
+  }
+  .donut-body {
+    gap: 3%;
+  }
+  .donut-key {
+    width: 58%;
+  }
+  .donut-key button {
+    font-size: 0.81rem;
+    gap: 7px;
+  }
+  .donut-key button small {
+    font-size: 0.78rem;
+    width: 34px;
+  }
+  .stat {
+    padding: 16px;
+  }
+  .stat-value {
+    font-size: 2.12rem;
+  }
+  .stat-value small {
+    font-size: 0.88rem;
+  }
+  .stat-title {
+    font-size: 0.93rem;
+  }
+  .gauge,
+  .mini-lake,
+  .sparkbars {
+    width: 24%;
+    right: 6%;
+  }
+  .heading p {
+    font-size: 0.855rem;
+  }
+  .metric-grid > div {
+    padding: 14px;
+  }
+  .map-panel .segment button {
+    padding-inline: 9px;
+  }
+  th,
+  td {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 1160px) {
+  :root {
+    font-size: 15px;
+    --gap: 14px;
+    --margin: 19px;
+    --card-space: 16px;
+  }
+  h1 {
+    font-size: 1.65rem;
+  }
+  .rail {
+    padding-inline: 13px;
+  }
+  .heading p {
+    max-width: 445px;
+  }
+  .heading p .sep {
+    padding-inline: 4px;
+  }
+  .heading p .sep:before {
+    content: ' ';
+  }
+  .heading .date-box #week {
+    padding: 0 7px;
+  }
+  .heading-tools {
+    gap: 6px;
+  }
+  .map-panel .segment button {
+    padding-inline: 7px;
+  }
+  .map-panel .segment {
+    margin-left: 0;
+  }
+  .map-panel .card-title {
+    justify-content: space-between;
+  }
+  .map-window {
+    min-height: 315px;
+  }
+  .overview {
+    grid-template-columns: minmax(0, 1fr) minmax(302px, 0.76fr);
+  }
+  .donut-key button {
+    padding-inline: 2px;
+  }
+  .prio-list button {
+    min-height: 45px;
+  }
+  .stat {
+    padding: 14px;
+  }
+  .stat-value {
+    font-size: 2.03rem;
+  }
+  .stat-title {
+    font-size: 0.91rem;
+    gap: 6px;
+  }
+  .stat-note {
+    font-size: 0.76rem;
+  }
+  .gauge,
+  .mini-lake,
+  .sparkbars {
+    width: 22%;
+    right: 5%;
+    top: 54%;
+  }
+  .metric-grid {
+    gap: 9px;
+  }
+  .metric-grid strong {
+    font-size: 1.55rem;
+  }
+  .metric-grid > div:first-child strong {
+    font-size: 1.2rem;
+  }
+  .compare-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+  .matrix > div {
+    padding: 13px 10px;
+  }
+  .verify-table :is(th, td) {
+    padding: 9px 7px;
+  }
+}
+@media (min-width: 971px) and (max-width: 1070px) {
+  .stat:nth-child(2) .gauge {
+    width: 32px;
+  }
+  .stat-value small {
+    margin-left: 5px;
+    font-size: 0.834rem;
+  }
+  .map-panel .card-title .segment {
+    margin-right: auto;
+  }
+  .heading p {
+    max-width: 375px;
+  }
+  body:not(.fold) .overview .map-panel {
+    gap: 11px;
+  }
+  .overview .map-legend {
+    gap: 5px 10px;
+  }
+  .overview .map-legend span {
+    font-size: 0.72rem;
+  }
+}
+@media (max-width: 970px) {
+  :root {
+    --margin: 20px;
+    --gap: 16px;
+    --card-space: 19px;
+  }
+  .rail,
+  .fold .rail {
+    width: 244px;
+    display: none;
+    padding: 19px 16px;
+  }
+  .rail.opened {
+    display: flex;
+  }
+  .rail-head [data-act='fold'] {
+    display: none;
+  }
+  .rail-head [data-act='menu'] {
+    display: inline-flex;
+  }
+  .scrim {
+    position: fixed;
+    inset: 0;
+    background: #07172970;
+    z-index: 9;
+    touch-action: none;
+  }
+  .mobile-bar {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    padding: 10px var(--margin);
+  }
+  .mobile-bar .brand {
+    font-size: 1.29rem;
+    gap: 7px;
+  }
+  .mobile-bar .art-logo {
+    width: 27px;
+    height: 31px;
+  }
+  .mobile-bar .ib {
+    color: var(--ink);
+  }
+  .dock {
+    z-index: 7;
+    position: fixed;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    inset: auto 0 0 0;
+    background: var(--surface);
+    border-top: 1px solid var(--edge);
+    padding: 0 4px max(4px, env(safe-area-inset-bottom));
+    box-shadow: 0 -3px 18px #0e254906;
+  }
+  .dock .nav-item {
+    height: 60px;
+    margin: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 7px 2px 3px;
+    border-radius: 0;
+    font-size: 0.777rem;
+    color: var(--muted);
+    border-top: 3px solid transparent;
+  }
+  .dock .nav-item[aria-current] {
+    border-top-color: var(--blue);
+    background: linear-gradient(180deg, var(--tint), transparent);
+    color: var(--blue-ink);
+  }
+  main {
+    margin-left: 0;
+    padding: 20px var(--margin) calc(94px + env(safe-area-inset-bottom));
+  }
+  .heading {
+    margin-bottom: 18px;
+  }
+  .heading p {
+    max-width: 440px;
+  }
+  .table-card {
+    scroll-margin: 75px;
+  }
+  #toast {
+    bottom: calc(85px + env(safe-area-inset-bottom));
+  }
+  .map-panel .card-title {
+    gap: 8px;
+  }
+  .donut-key button {
+    padding-block: 8px;
+  }
+}
+@media (max-width: 830px) {
+  :root {
+    --margin: 16px;
+    --gap: 14px;
+    --card-space: 16px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat {
+    padding: 15px 18px;
+    gap: 5px;
+  }
+  .gauge,
+  .mini-lake,
+  .sparkbars {
+    width: 27%;
+    right: 7%;
+    top: 49%;
+  }
+  .overview {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  .overview .map-panel {
+    grid-column: 1/3;
+    grid-row: auto;
+  }
+  .map-window {
+    min-height: 360px;
+  }
+  .overview .map-panel .segment {
+    margin-left: auto;
+  }
+  .heading-name {
+    gap: 8px;
+  }
+  .heading p {
+    max-width: 320px;
+  }
+  .heading-tools > .ib {
+    display: none;
+  }
+  .donut-body {
+    min-height: 134px;
+  }
+  .stat-title {
+    font-size: 0.93rem;
+  }
+  .stat-note {
+    font-size: 0.819rem;
+  }
+  .site-strip .tools,
+  .chart-card .tools,
+  .history-page .tools,
+  .verify-card .segment {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .metric-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .compare-grid,
+  .journal-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .table-card .tools {
+    gap: 6px;
+  }
+  .table-card .controls {
+    flex-wrap: wrap;
+  }
+  .table-card .tools .select select {
+    min-width: 0;
+    padding: 0 27px 0 8px;
+  }
+  .verify-card .segment button {
+    flex: 1;
+    padding-inline: 6px;
+  }
+  .card-title .segment {
+    margin-inline: 0;
+  }
+  footer {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+@media (max-width: 680px) {
+  :root {
+    --margin: 14px;
+    --gap: 13px;
+    --card-space: 16px;
+    --radius: 15px;
+  }
+  h1 {
+    font-size: 1.56rem;
+  }
+  main {
+    padding-top: 18px;
+  }
+  .heading {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+  .heading p {
+    max-width: none;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    margin-top: 5px;
+  }
+  .heading-tools:empty {
+    display: none;
+  }
+  .heading-tools {
+    gap: 8px;
+  }
+  .heading-tools > .ib {
+    display: inline-flex;
+    width: 39px;
+    height: 39px;
+  }
+  .date-box {
+    width: 100%;
+    height: 40px;
+    justify-content: space-between;
+  }
+  .date-box #week {
+    flex: 1;
+    justify-content: center;
+  }
+  .date-box .ib {
+    width: 37px;
+  }
+  .heading:not(:has(.date-box)) .heading-tools {
+    display: none;
+  }
+  .overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .overview .map-panel {
+    grid-column: auto;
+  }
+  .map-panel .card-title {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .map-panel .segment,
+  .case .modal-body > .segment {
+    width: 100%;
+    margin: 0;
+  }
+  .map-panel .segment button,
+  .case .modal-body > .segment button {
+    flex: 1;
+    font-size: 0.862rem;
+    line-height: 1.7;
+  }
+  .map-window {
+    min-height: 323px;
+  }
+  .map-panel {
+    gap: 12px;
+  }
+  .attribution {
+    font-size: 0.57rem;
+    padding: 3px 5px;
+  }
+  .scale {
+    left: 8px;
+    bottom: 8px;
+  }
+  .map-legend {
+    font-size: 0.74rem;
+    gap: 6px 12px;
+  }
+  .map-legend span {
+    gap: 4px;
+  }
+  .map-tools {
+    right: 9px;
+    top: 9px;
+  }
+  .map-tools .ib {
+    height: 31px;
+    width: 31px;
+  }
+  .map-tools .ico {
+    width: 16px;
+  }
+  .station span {
+    padding: 6px 8px;
+    gap: 5px;
+  }
+  .station i {
+    width: 18px;
+    height: 18px;
+    border-width: 3px;
+  }
+  .donut-key button {
+    font-size: 0.891rem;
+    padding: 8px 6px;
+  }
+  .donut-body {
+    gap: 6%;
+  }
+  .prio-list button {
+    min-height: 48px;
+  }
+  .table-card .tools {
+    justify-content: flex-start;
+    width: 100%;
+    margin: 4px 0;
+  }
+  .table-card .tools .select {
+    flex: 1;
+  }
+  .table-card .btn {
+    padding-inline: 11px;
+  }
+  .table-frame:has(.records) {
+    margin-top: 10px;
+  }
+  .records,
+  .records tbody {
+    display: block;
+  }
+  .records thead {
+    display: none;
+  }
+  .records tr {
+    padding: 14px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 15px;
+    border-top: 1px solid var(--line);
+  }
+  .records td {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: space-between;
+    border: none;
+    padding: 0;
+    font-size: 0.838rem;
+    min-height: 25px;
+    white-space: normal;
+  }
+  .records td:not(:first-child):before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 520;
+  }
+  .records td:first-child {
+    grid-column: 1/3;
+  }
+  .records td:first-child .text-link {
+    font-size: 1rem;
+    color: var(--blue-ink);
+  }
+  .records td:first-child .ico {
+    display: block;
+  }
+  .records:not(.trend-table) td:last-child {
+    display: none;
+  }
+  .records td .badge {
+    font-size: 0.74rem;
+    padding: 3px 6px;
+  }
+  .trend-table td:last-child {
+    grid-column: 1/3;
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 5px;
+    padding-inline: 4px;
+  }
+  .entry .row {
+    font-size: 0.875rem;
+    min-width: 0;
+    gap: 7px;
+  }
+  .entry p,
+  .entry small {
+    grid-column: 1/3;
+  }
+  .entry .ico {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .metric-grid > div {
+    padding: 12px;
+  }
+  .metric-grid > div:first-child strong {
+    font-size: 1.08rem;
+    line-height: 1.85;
+  }
+  .metric-grid > div span {
+    font-size: 0.81rem;
+  }
+  .metric-grid > div small {
+    font-size: 0.755rem;
+  }
+  .verify-card .segment {
+    flex-wrap: wrap;
+  }
+  .verify-card .segment button {
+    font-size: 0.765rem;
+    padding: 6px;
+  }
+  .verify-table :is(th, td) {
+    font-size: 0.79rem;
+    padding: 10px 4px;
+  }
+  .chart-key {
+    gap: 5px;
+  }
+  .chart-key button {
+    padding: 6px;
+    gap: 4px;
+    font-size: 0.8rem;
+  }
+  .chart-key .caption {
+    font-size: 0.745rem;
+  }
+  .chart-card .tools {
+    gap: 5px;
+  }
+  .chart-card .segment button {
+    font-size: 0.775rem;
+    padding-inline: 7px;
+  }
+  .site-strip .tools {
+    gap: 7px;
+  }
+  .site-strip .segment {
+    width: 100%;
+  }
+  .site-strip .segment button {
+    flex: 1;
+  }
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .modal-head {
+    padding: 13px 15px;
+  }
+  .modal-head h2 {
+    font-size: 1.15rem;
+  }
+  .modal-body {
+    padding: 16px;
+  }
+  dialog {
+    border-radius: 17px;
+    max-width: calc(100vw - 18px);
+    max-height: 92dvh;
+  }
+  .case .modal-body {
+    padding-top: 9px;
+  }
+  .detail-grid > section {
+    padding: 13px;
+  }
+  .calendar-grid {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .month {
+    padding-block: 4px;
+  }
+  .guide-list .pair {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .detail-content .segment button {
+    padding-inline: 9px;
+  }
+  .bar-line {
+    grid-template-columns: 9px 78px 1fr 41px;
+    font-size: 0.8rem;
+  }
+  .impact-row {
+    font-size: 0.78rem;
+    grid-template-columns: 94px 1fr 49px;
+    gap: 7px;
+  }
+  .impact-axis {
+    margin: 4px 57px 0 101px;
+  }
+  .modal-actions .btn {
+    padding-inline: 11px;
+  }
+  .score-formula > div {
+    font-size: 0.74rem;
+  }
+  .score-formula b {
+    font-size: 1.07rem;
+  }
+  .pair {
+    font-size: 0.865rem;
+  }
+  .banner {
+    padding: 12px;
+  }
+  .demo-line {
+    gap: 8px;
+  }
+  .demo-line b {
+    width: 80%;
+  }
+  .stat {
+    padding: 14px;
+    gap: 4px;
+  }
+  .stat-title {
+    font-size: 0.89rem;
+    gap: 6px;
+  }
+  .stat-title svg {
+    width: 17px;
+  }
+  .stat-value {
+    font-size: 1.96rem;
+  }
+  .stat-value small {
+    font-size: 0.79rem;
+    margin-left: 4px;
+  }
+  .stat-note {
+    font-size: 0.773rem;
+    gap: 5px;
+  }
+  .gauge,
+  .sparkbars,
+  .mini-lake {
+    width: 24%;
+    top: 51%;
+  }
+  .gauge b {
+    font-size: clamp(0.6rem, 19cqi, 0.72rem);
+  }
+  .mini-lake {
+    height: 54%;
+  }
+  .sparkbars {
+    height: 50px;
+  }
+  .delta {
+    font-size: 0.694rem;
+  }
+}
+@media (max-width: 440px) {
+  .records tr {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .records td:first-child,
+  .trend-table td:last-child {
+    grid-column: auto;
+  }
+  .records td {
+    font-size: 0.9rem;
+    min-height: 27px;
+  }
+  .records td:not(:first-child):before {
+    font-size: 0.81rem;
+  }
+  .map-legend {
+    gap: 5px 9px;
+  }
+  .map-window {
+    min-height: 305px;
+  }
+  .heading p {
+    font-size: 0.812rem;
+  }
+  .heading h1 {
+    font-size: 1.45rem;
+  }
+  .station span {
+    font-size: 0.798rem;
+    padding: 6px;
+  }
+  .station em {
+    font-size: 0.71rem;
+  }
+  .chart-key .caption {
+    width: 100%;
+  }
+}
+@media (max-width: 365px) {
+  :root {
+    --card-space: 12px;
+    --margin: 10px;
+    --gap: 10px;
+  }
+  .stat {
+    padding: 11px;
+  }
+  .stat-value {
+    font-size: 1.81rem;
+  }
+  .stat-title {
+    font-size: 0.83rem;
+  }
+  .gauge {
+    width: 21%;
+    right: 4%;
+  }
+  .gauge b {
+    font-size: 0.544rem;
+  }
+  .donut-body {
+    gap: 3%;
+  }
+  .donut-key button {
+    font-size: 0.8rem;
+    padding-inline: 0;
+  }
+  .heading h1 {
+    font-size: 1.31rem;
+  }
+  .heading-name .badge {
+    font-size: 0.69rem;
+  }
+  .detail-content .segment button {
+    padding-inline: 6px;
+  }
+  .table-card .tools .btn {
+    padding-inline: 7px;
+    font-size: 0.77rem;
+  }
+  .table-card .tools select {
+    font-size: 0.77rem;
+  }
+  .modal-actions .btn {
+    flex: 1;
+    font-size: 0.786rem;
+  }
+  .map-tools .ib {
+    width: 26px;
+    height: 28px;
+  }
+  .scale {
+    display: none;
+  }
+}

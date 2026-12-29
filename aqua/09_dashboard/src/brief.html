@@ -1,0 +1,128 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>AQUA-I | 대청호 주간 점검과 예측 검증</title>
+<style>
+@font-face{font-family:AR;src:url(data:font/woff2;base64,@@FONT@@) format("woff2");font-weight:100 900}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html{background:#e6ebf4;print-color-adjust:exact;-webkit-print-color-adjust:exact;color:#17253d;
+font:500 15px/1.57 AR,'NanumGothic',sans-serif;letter-spacing:-.02em;word-break:keep-all;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p,figure,ol,ul{margin:0}
+article{width:210mm;height:296.9mm;background:white;position:relative;padding:12mm 14.5mm 14mm;break-after:page}
+article:last-child{break-after:auto}
+header,footer,.feature,.topline{display:flex;align-items:center;justify-content:space-between}
+header{padding-bottom:12px;margin-bottom:26px;border-bottom:1.5px solid #3c65e9;color:#345fe9;font-size:13.5px;font-weight:680}
+.logo{font-size:21px;font-weight:830;letter-spacing:-.05em}
+.logo em{font-style:normal;color:#17253d}
+header span:first-child{display:flex;align-items:center;gap:8px}
+svg{vertical-align:middle}
+footer{border-top:1px solid #d5dfed;font-size:11.4px;font-weight:570;color:#596c86;position:absolute;left:14.5mm;right:14.5mm;bottom:10mm;padding-top:9px}
+footer b{font-size:12px;color:#335acf}
+h1{font-size:33px;letter-spacing:-.045em;line-height:1.26;font-weight:785}
+h1 em{color:#315ee3;font-style:normal}
+h2{font-size:19px;font-weight:740;letter-spacing:-.035em;line-height:1.4;margin:23px 0 9px}
+h3{font-size:16px;font-weight:710;margin-bottom:4px}
+p{color:#3b4d68}
+b{font-weight:705}
+.lead{font-size:16px;color:#425674;margin:13px 0 19px;line-height:1.65}
+.note{font-size:12.35px;line-height:1.6;color:#566a85;margin-top:8px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:21px}
+.feature{padding:14px 17px;flex-direction:column;align-items:flex-start;gap:4px;background:#f2f6ff;border-radius:13px}
+.feature span{font-size:13px;color:#405d8f;font-weight:630}
+.feature small{font-size:12px;color:#475e80}
+.feature b{font-size:27.5px;line-height:1.3;color:#2d5ce0}
+.feature.warn{background:#fff3ef}
+.feature.warn b{color:#c34535}
+.feature.warn span,.feature.warn small{color:#824234}
+figure{margin-top:21px}
+figure img{width:100%;border:1px solid #e2e9f2;border-radius:11px;display:block}
+figcaption{margin-top:7px;font-size:11.9px;color:#566a85}
+.alert{padding:15px 19px;margin:19px 0 0;border-radius:12px;background:#eff5ff}
+.alert b{color:#254cb8}
+.alert p{font-size:14.5px;margin-top:3px}
+.alert.orange{background:#fff4ec}
+.alert.orange b{color:#ac4c17}
+table{width:100%;border-collapse:collapse;font-size:13.55px;text-align:right}
+th{background:#eff3f9;color:#40516a;font-weight:665}
+td{color:#344961;border-bottom:1px solid #dfe6f1}
+th,td{padding:9px 10px}
+td:first-child,th:first-child{text-align:left}
+td:first-child{font-weight:660}
+.results td:nth-child(2),.results th:nth-child(2){text-align:left}
+.results td:nth-child(4){color:#224fc9;font-weight:700}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.duo section{padding:14px 16px;background:#f5f7fb;border-radius:12px}
+.duo p{font-size:13.4px;line-height:1.6}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:18px}
+.lanes>div{background:#f0f5fd;border-radius:12px;padding:13px 16px}
+.lanes strong{color:#2f59cb;display:block;font-size:15.4px;margin-bottom:3px}
+.lanes p{font-size:13.4px}
+li{margin:6px 0}
+.run{display:grid;grid-template-columns:110px 1fr;gap:13px;padding:14px 0;border-top:1px solid #e2e8f1}
+.run b{color:#2856d2}
+.run p{font-size:14.15px}
+.run h3{margin:0 0 3px;font-size:15.4px}
+.big{font-size:25px;line-height:1.35;margin-top:18px}
+a{color:#2252d2;text-decoration:none}
+ul{padding-left:19px;color:#384e6a}
+.source{font-size:12.1px;line-height:1.7;color:#546b87;margin-top:16px}
+article:nth-child(2) h2{margin:15px 0 6px}
+article:nth-child(2) :is(td,th){padding:5px 9px;line-height:1.45}
+article:nth-child(2) .source{margin-top:12px}
+article:nth-child(2) .lanes{margin-top:14px}
+article:nth-child(2) .lanes>div, .duo section{padding:11px 13px}
+article:nth-child(2) .lead{margin-bottom:14px}
+</style></head>
+<body><article><header>@@LOGO@@<span>연구 요약 &nbsp; / &nbsp; 대청호 3개 지점</span></header>
+<main>
+<h1>이번 주 대청호에서<br><em>어느 지점</em>을 먼저 확인할까?</h1>
+<p class="lead">문의·추동·회남의 공식 단계와 다음 채수 결과를 따로 예측했다. 현재 단계를 유지하는 방식은 대부분의 주에 들어맞았다. 변화를 놓치지 않으려면 별도의 상향 신호와 원문 대조가 필요했다.</p>
+<div class="features">
+<div class="feature"><span>상향 적중 / 실제 상향</span><b>4 / 5건</b><small>2026년 재현율 80.0%</small></div>
+<div class="feature warn"><span>오탐 / 실제 비상향</span><b>14 / 142건</b><small>오탐률 9.9% · 개발 한도 5%</small></div>
+<div class="feature"><span>발행에서 실제 발효까지</span><b>18시간</b><small>상향 5건 모두 월요일 당일</small></div>
+</div>
+<figure><img alt="8월 3일 대청호 세 지점 대시보드" src="data:image/png;base64,@@IMAGE@@">
+<figcaption>시연 화면 · 2026.08.03 00시 KST에 사용 가능한 자료로 재구성했다. 실시간 경보 서비스와 구분해야 한다.</figcaption></figure>
+<div class="alert"><b>점검 후보 28건 중 기존 발령과 겹치지 않는 경우는 3건이었다.</b>
+<p>상향 또는 고농도 신호가 뜬 지점·주 28건 중 25건은 이미 관심이나 경계였다. 기존 발령 확인을 유지하고 추가 신호는 담당자가 원문과 대조할 때 사용한다. 자동 통보는 보류한다.</p></div>
+<p class="source">계산 기준 · 2026.01.05~12.07 월요일 49주 × 3지점 = 147건. 같은 지점·주의 신호는 중복을 제거했다.<br>자료 · 금강유역환경청 조류 현황표·발령문, 조류경보제 운영 매뉴얼, 07 검증표·08 점검 업무량 표.<br>지도 · OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors, ODbL 1.0.</p>
+</main><footer><span>AQUA-I &nbsp; / &nbsp; 대청호 주간 점검 · 2026년 후향 평가</span><b>01 &nbsp; / &nbsp; 03</b></footer></article>
+
+<article><header>@@LOGO@@<span>비교 방법 &nbsp; / &nbsp; 검증 결과</span></header><main>
+<h1>단계 예측과 <em>상향 탐지</em>를 나눈 이유</h1>
+<p class="lead">현재 단계 유지는 147건 중 136건을 맞혔지만 상향 5건을 모두 놓쳤다. 향후 단계와 추가 점검 필요성을 따로 평가한 이유다.</p>
+<div class="lanes">
+<div><strong>01 &nbsp; 시점 복원</strong><p>월요일 00시 전에 게시된 시료만 허용했다. 발령 이력은 전날 말 기준이다.</p></div>
+<div><strong>02 &nbsp; 후보 비교</strong><p>2017년부터 누적 학습해 2022~2025년을 해마다 검증했다.</p></div>
+<div><strong>03 &nbsp; 고정 평가</strong><p>167개 조합에서 설정을 고른 뒤 2026년을 한 번 평가했다.</p></div></div>
+<h2>2026년 과제별 결과</h2>
+<table class="results"><thead><tr><th>과제</th><th>선정 방식</th><th>주 지표</th><th>선정</th><th>유지 기준</th><th>표본</th></tr></thead><tbody>@@SCORES@@</tbody></table>
+<p class="note">F1은 등급과 지점에 같은 가중치를 둔 평균이다. F2는 재현율에 더 큰 비중을 둔다. MAE는 평균 절대 오차로 작을수록 좋다. 세포수는 ln(1+세포/mL), 클로로필-a는 mg/m³다. 발행 5~9일 뒤 채수 정답이 있는 경우만 실측 평가에 썼다.</p>
+<h2>사건을 놓친 경우와 잘못 알린 경우</h2>
+<table><thead><tr><th>평가 대상</th><th>적중</th><th>미탐</th><th>오탐</th><th>비사건 적중</th><th>정밀도</th><th>오탐률</th></tr></thead><tbody>
+<tr><td>공식 단계 상향</td><td>4</td><td>1</td><td>14</td><td>128</td><td>22.2%</td><td>9.9%</td></tr>
+<tr><td>실측 1만 세포/mL 이상</td><td>13</td><td>8</td><td>6</td><td>45</td><td>68.4%</td><td>11.8%</td></tr>
+</tbody></table>
+<p class="note">정밀도 분모는 신호를 낸 수, 오탐률 분모는 실제 비사건 수다. 고농도 오탐률도 개발 한도 8%를 넘었다. 실측 구간의 F1 차이는 +0.100이었다. 8주씩 재표집한 1,500회 중 913회만 모든 등급이 있었다. 차이의 2.5~97.5백분위는 −0.143~+0.231이었다.</p>
+<h2>한 번 더 확인한 두 가지</h2>
+<div class="duo"><section><h3>최근 관측만 남기면 나아질까?</h3><p>최근 관측 60건에도 상향 오탐 14건이 모두 남았다. 보류 87건에 실측 고농도 5건이 있어 공백 관리가 필요하다.</p></section>
+<section><h3>수온이 높으면 항상 증가할까?</h3><p>개발 이력의 공통 567건에서 수온과 다음 세포수의 순위상관은 0.585였다. 지점·연도·월 보정 후 0.124로 낮아졌다. 인과관계는 확인되지 않았다.</p></section></div>
+<p class="source">자료 · 04 순위상관표 및 06~07 모델·기준선 비교표. 초기 자료 점검에서 2026년 분포 일부를 확인했다.<br>연도 경계는 뺐다. 과거 공표 시각이 불완전해 당시 단계를 알고 있었다고 가정했다.</p>
+</main><footer><span>AQUA-I &nbsp; / &nbsp; 점수는 보정된 발생 확률과 구분한다.</span><b>02 &nbsp; / &nbsp; 03</b></footer></article>
+
+<article><header>@@LOGO@@<span>현장 시연 &nbsp; / &nbsp; 질문 대응</span></header><main>
+<h1>대시보드 <em>3분 시연</em> 순서</h1>
+<p class="lead">압축을 풀고 index.html을 브라우저에서 연다. 인터넷 없이 사용할 수 있다. 원문 링크를 방문할 때만 네트워크가 필요하다. 아래 시간은 권장 진행안이다.</p>
+<div class="run"><b>0:00 ~ 0:35</b><div><h3>8월 3일 문의에서 두 예측을 구별한다.</h3><p>지도에서 문의를 누른다. 공개 세포수 2,861세포/mL와 7월 27일 채수, 7월 30일 게시를 확인한다. 공식 단계는 미발령 유지로 예측했지만 별도 상향 신호가 떴다.</p></div></div>
+<div class="run"><b>0:35 ~ 1:05</b><div><h3>예측 근거를 열고 사후 결과를 대조한다.</h3><p>학습 배경 0.058과 변수 기여 합계 0.879를 더한 상향 점수는 0.937이다. 사후 결과에서 당일 18시 관심 발효를 확인한다. 7일 전 경고로 소개하지 않는다.</p></div></div>
+<div class="run"><b>1:05 ~ 1:50</b><div><h3>같은 지점에서 오탐과 미탐을 모두 보여준다.</h3><p>날짜 선택창의 사례로 이동한다. 9월 21일 문의는 관심이 유지됐지만 상향을 예측했다. 10월 12일에는 상향 점수가 낮았는데 경계가 발효됐다.</p></div></div>
+<div class="run"><b>1:50 ~ 2:25</b><div><h3>1월 5일 추동에서 자료 공백을 처리한다.</h3><p>최근 관측이 없어 예측을 보류한다. 점검표 작성에서 보류 사유를 입력한 뒤 초안을 만들고 검토 확인란을 선택한다. 이력에 저장한 문안을 TXT로 내려받는다.</p></div></div>
+<div class="run"><b>2:25 ~ 3:00</b><div><h3>검증 화면에서 추가 점검 건수를 설명한다.</h3><p>예측 검증의 점검 업무량을 연다. 기존 발령 확인을 포함하면 55건, 두 신호만 보면 28건이다. 두 조건에서 미발령 중 추가 후보는 3건으로 같다.</p></div></div>
+<div class="alert orange"><b>심사 질문 · 왜 자동화하지 않았나요?</b>
+<p>관심 단계일 때 비상향 24건 중 14건에서 잘못 신호를 냈습니다. 새 기간에 검토 부담과 발효까지 확보한 시간을 기록해야 합니다. 공식 조치에는 기관의 최신 공지와 시설별 기준이 우선입니다.</p></div>
+<h2>다음 실증에 필요한 자료</h2>
+<ul><li>시료의 최초 공개와 정정 기록, 발령 공표·발효 시각, 누락 사유를 함께 보존한다.</li>
+<li>시설별 유량·원수 탁도·처리 결과·비용 자료가 확보될 때까지 약품 주입량, 비용 및 탄소 절감량을 산출하지 않는다.</li></ul>
+<p class="source">자료 · 07 오류 및 설명값, 08 점검 사례·업무량 표. 메모에는 개인정보를 적지 않는다.<br>
+<a href="https://mcee.go.kr/gg/web/board/list.do?boardMasterId=715&amp;menuId=10141">금강청 현황표</a> &nbsp; / &nbsp; <a href="https://mcee.go.kr/gg/web/board/list.do?boardMasterId=237&amp;menuId=2290">공식 공지</a> &nbsp; / &nbsp; <a href="https://www.water.or.kr/upload/board/2026/04/20260416110044_1.pdf">조류경보제 운영 매뉴얼</a></p>
+</main><footer><span>AQUA-I &nbsp; / &nbsp; 저장한 점검표는 같은 브라우저와 주소에서 확인할 수 있다.</span><b>03 &nbsp; / &nbsp; 03</b></footer></article></body></html>

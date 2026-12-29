@@ -1,0 +1,346 @@
+.map-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  grid-row: 1/3;
+}
+.map-window {
+  flex: 1;
+  min-height: 345px;
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  background: #eff1f0;
+  border-radius: 13px;
+  isolation: isolate;
+  border: 1px solid #dde5ea;
+}
+.map-window.panning {
+  cursor: grabbing;
+}
+.basemap {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill-rule: evenodd;
+  position: absolute;
+  pointer-events: none;
+}
+.geo-wood {
+  fill: #dcebdc;
+}
+.geo-field {
+  fill: #e6eddc;
+}
+.geo-landuse {
+  fill: #e5e8ec;
+}
+.geo-water {
+  fill: #8acef6;
+  stroke: #77bfeb;
+  stroke-width: 1;
+}
+.geo-waterway {
+  stroke: #99d4f8;
+  stroke-width: 3;
+}
+.geo-boundary {
+  stroke: #9da9bd;
+  stroke-width: 1.5;
+  stroke-dasharray: 7 6;
+  opacity: 0.7;
+}
+.geo-minor {
+  stroke: #fff;
+  stroke-width: 2.2;
+}
+.geo-road-border {
+  stroke: #d1d7e0;
+  stroke-width: 6.5;
+}
+.geo-road {
+  stroke: #fff;
+  stroke-width: 4.5;
+}
+.geo-rail {
+  stroke: #b4bfcc;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.geo-major-border {
+  stroke: #f1ce99;
+  stroke-width: 8;
+}
+.geo-major {
+  stroke: #fff3cc;
+  stroke-width: 5.5;
+}
+.dark .map-window {
+  background: #28364b;
+  border-color: #30445f;
+}
+.dark .geo-wood {
+  fill: #203f40;
+}
+.dark .geo-field {
+  fill: #334646;
+}
+.dark .geo-landuse {
+  fill: #303d52;
+}
+.dark .geo-water {
+  fill: #266b9c;
+  stroke: #3481b4;
+}
+.dark .geo-waterway {
+  stroke: #3679a8;
+}
+.dark .geo-minor {
+  stroke: #3a4c64;
+}
+.dark .geo-road-border {
+  stroke: #1d2b42;
+}
+.dark .geo-road {
+  stroke: #52627a;
+}
+.dark .geo-rail {
+  stroke: #656a7f;
+}
+.dark .geo-boundary {
+  stroke: #65748c;
+}
+.dark .geo-major-border {
+  stroke: #303849;
+}
+.dark .geo-major {
+  stroke: #8b785d;
+}
+.place,
+.station {
+  position: absolute;
+}
+.place {
+  translate: -50% -50%;
+  color: #455b65;
+  opacity: 0.98;
+  font-weight: 590;
+  font-size: 0.735rem;
+  text-shadow:
+    0 0 3px #fff,
+    1px 1px 1px #fff,
+    -1px -1px 1px #fff;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.place.city {
+  font-weight: 710;
+  letter-spacing: 0.04em;
+  font-size: 0.94rem;
+}
+.place.lake,
+.place.river {
+  font-size: 0.88rem;
+  color: #145d8a;
+  letter-spacing: 0.17em;
+  font-weight: 710;
+}
+.place.river {
+  font-size: 0.72rem;
+  rotate: 28deg;
+}
+.dark .place {
+  text-shadow: 0 1px 3px #162237;
+  color: #bdcee5;
+}
+.dark .place.lake,
+.dark .place.river {
+  color: #a5deff;
+}
+.station {
+  width: 38px;
+  height: 38px;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  border-radius: 50%;
+}
+.station i {
+  width: 21px;
+  height: 21px;
+  border: 3.5px solid white;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow:
+    0 0 0 8px color-mix(in srgb, var(--tone) 22%, transparent),
+    0 3px 9px #24387540;
+  transition: scale 0.22s var(--ease);
+}
+.station span {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 2px);
+  translate: 0 -50%;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow:
+    0 3px 10px #1d3b581a,
+    0 1px 4px #112d4d15;
+  border: 1px solid color-mix(in srgb, var(--tone) 39%, var(--surface));
+  border-radius: 9px;
+  padding: 7px 10px;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.station em {
+  font-style: normal;
+  font-size: 0.765rem;
+  color: var(--label);
+  font-weight: 660;
+}
+.station:is(.left:not(.near), .edge) span {
+  right: calc(100% + 2px);
+  left: auto;
+}
+.station:is(:hover, .lit, :focus-visible) {
+  z-index: 4;
+}
+.station:is(:hover, .lit, :focus-visible) i {
+  scale: 1.2;
+}
+.station:is(:hover, .lit, :focus-visible) span {
+  background: var(--label);
+  color: #fff;
+}
+.station:is(:hover, .lit, :focus-visible) em {
+  color: #fff;
+}
+.dark .station:is(:hover, .lit, :focus-visible) span,
+.dark .station:is(:hover, .lit, :focus-visible) em {
+  color: #0a203b;
+}
+.map-tools {
+  display: grid;
+  position: absolute;
+  right: 13px;
+  top: 13px;
+  gap: 8px;
+  z-index: 5;
+}
+.map-tools > div,
+.map-tools > .ib {
+  display: grid;
+  overflow: hidden;
+  box-shadow:
+    0 2px 8px #1838571c,
+    0 1px 3px #10182614;
+  border-radius: 9px;
+  background: var(--surface);
+}
+.map-tools .ib {
+  color: var(--ink);
+  width: 33px;
+  height: 33px;
+}
+.map-tools div > .ib {
+  border-radius: 0;
+}
+.map-tools div > .ib + .ib {
+  border-top: 1px solid var(--line);
+}
+.map-north {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  display: grid;
+  justify-items: center;
+  font-size: 0.68rem;
+  line-height: 1;
+  font-weight: 740;
+  color: var(--ink);
+  pointer-events: none;
+}
+.map-north svg {
+  width: 17px;
+  margin-top: 4px;
+}
+.map-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px 17px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--ink);
+}
+.map-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.attribution,
+.scale {
+  position: absolute;
+  bottom: 0;
+  font-size: 0.606rem;
+  line-height: 1.3;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  color: var(--ink);
+  z-index: 3;
+}
+.attribution {
+  right: 0;
+  padding: 3px 7px;
+  border-radius: 6px 0 0 0;
+}
+.attribution a {
+  color: inherit;
+}
+.attribution svg {
+  display: none;
+}
+.scale {
+  left: 12px;
+  bottom: 12px;
+  padding-bottom: 1px;
+  text-align: center;
+  background: none;
+  border-bottom: 2px solid currentColor;
+}
+.scale:before,
+.scale:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  height: 6px;
+  border-left: 2px solid currentColor;
+  left: 0;
+}
+.scale:after {
+  left: auto;
+  right: 0;
+}
+dialog.large-map {
+  width: min(1340px, 96vw);
+}
+.expanded .map-window {
+  height: clamp(350px, 65dvh, 820px);
+  flex: auto;
+}
+.expanded .card-title {
+  justify-content: center;
+}
+.expanded .segment {
+  margin: 0;
+}

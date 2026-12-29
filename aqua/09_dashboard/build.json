@@ -1,0 +1,12 @@
+{
+  "data": "6001e74b75ea694be2a37a7b06eb23e512181a0a51d6842c0d0243aa3afd83cc",
+  "html": "c73edc800e7ee9be5b4e106a5d1fbf1895c8ccf5f59e07028958d7a3c2f173d4",
+  "scripts": {
+    "bundle.py": "83679f8d9547bd4b6cc56729aba318032843e68f66ec0cef51a081fa75066b50",
+    "browser_checks.py": "ae66e5a543c0fddd58faf4988aca09a20e0ee82c26d60d8f8c213a5db9a3804d",
+    "brief.py": "6e04ec1b8b1340a10301efa09bc41593140f5f8f227d67d9ae6592646f94eceb",
+    "accessibility.py": "9101b1ed9b1f5bb23247e2966ef39910099f06319a368b79c4d7775ef1a9f59a",
+    "notice_checks.py": "91d0db618d8b845b6e5f9a284e50da663637aa8fe9e7b571e025cebf9de68801",
+    "s09.py": "dbed9e50c10bfb7e4d551629ef28952bbfb91bb303c7e721565ab112db33bc9b"
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AQUA-I · 대청호 수질 대시보드</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23345fe9' d='M20 2Q-10 35 20 38Q50 35 20 2'/%3E%3Cpath fill='white' d='M8 22Q14 18 20 22T33 20V24Q26 29 20 26T8 26Z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Aqua Review KR";font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,@@FONT@@) format("woff2")}
+@@CSS@@
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+@@VECTORS@@
+<linearGradient id="logo-grad" x1="0.8" y1="0.95" x2="0.3" y2="0"><stop stop-color="#2449d8"/><stop offset="1" stop-color="#438bff"/></linearGradient>
+<symbol id="logo" viewBox="0 0 40 44"><path fill="url(#logo-grad)" d="M19.3 1.4a1.5 1.5 0 0 1 2.1 0C25.2 6 37.9 18.5 37.9 26a17.7 17.7 0 1 1-35.4 0C2.5 18.5 15.6 5.3 19.3 1.4Z"/><path fill="#fff" d="M2.8 22c5-1.7 10.2-1.7 15.8.7 7 3.2 13.9 1.2 17.9-2.1a14 14 0 0 1 1.3 5c-6 3.6-12.4 5.3-20.8 1.8-6.3-2.6-9.7-2.2-14.5-.3A12 12 0 0 1 2.8 22Z"/><path d="M7 31q6-3 13 0t14-.2c-2.8 5.4-8.4 9-14 9-5.8 0-11.2-3.4-13-8.8Z" fill="#6be1fa"/></symbol>
+<symbol id="lake-art" viewBox="0 0 220 92">
+<circle cx="165" cy="25" r="18" fill="currentColor" opacity=".13"/>
+<path fill="currentColor" opacity=".16" d="M0 57L27 34L38 41L70 19L109 50L138 32L157 41L192 24L220 46V74H0Z"/>
+<path fill="currentColor" opacity=".21" d="M0 68L29 52L46 55L77 40L111 57L144 48L192 54L220 40V81H0Z"/>
+<g fill="none" stroke="currentColor" opacity=".72" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 70h48V45h118v25h54M47 50h119M56 51v19m13-19v19m13-19v19m13-19v19m13-19v19m13-19v19m13-19v19m13-19v19m13-19v19M47 70h118M64 44v-5h17v5m46 0v-5h15v5M50 39h12m20 0h42m18 0h21"/>
+<path d="M4 78q6-3 12 0t12 0t12 0t12 0m39 3q7 3 14 0t14 0t14 0t14 0m16-5q6 3 12 0t12 0t12 0t12 0M48 86q5 2 10 0t10 0t10 0M21 27q5-1 7 4q1-5 7-5m71-15q4-1 5 3q2-4 6-4"/>
+</g></symbol>
+</defs></svg>
+<div id="app"></div>
+<dialog id="layer" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>시연 화면을 열려면 브라우저에서 자바스크립트를 허용해 주세요.</noscript>
+<script id="snapshot" type="application/json">@@SNAPSHOT@@</script>
+<script id="license" type="text/plain">@@LICENSE@@</script>
+<script>
+'use strict';
+@@JS@@
+</script>
+</body>
+</html>
