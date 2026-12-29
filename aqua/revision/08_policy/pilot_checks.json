@@ -1,0 +1,16 @@
+{
+  "weeks": 49,
+  "original_rows": 147,
+  "guard_checks": [
+    "기준일 경과",
+    "정답 열 포함",
+    "미래 게시",
+    "중복 지점",
+    "미종료 창",
+    "예행 기록 채점",
+    "주차 덮어쓰기",
+    "저장 후 변경"
+  ],
+  "simulation_only": true,
+  "implementation": "2e583ea3eb34cebcdbf35536a58ad6e534e922805ea715eeda4b68daea9399b3"
+}

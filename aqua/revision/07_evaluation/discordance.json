@@ -1,0 +1,6 @@
+{
+  "shown": 60,
+  "high_signals": 20,
+  "high_but_lower_regression": 15,
+  "below_but_higher_regression": 0
+}

@@ -1,0 +1,10 @@
+﻿task,model,n,max_error
+stage,hold,147,0
+up,rf_recent_bal,147,1.110223025e-16
+up,hold,147,0
+cells,lgb_recent_bal,147,1.110223025e-16
+cells,hold,147,0
+count,linear_recent,147,1.776356839e-15
+count,hold,147,1.776356839e-15
+chla,extra_full,147,1.776356839e-15
+chla,hold,147,0

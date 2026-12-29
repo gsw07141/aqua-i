@@ -1,0 +1,7 @@
+﻿task,year,through,n,age,model,cut,past_fp,past_shown_neg,past_f2,past_shown_fpr
+up,2023,2022,153,7,linear_recent_bal,1.01,0,63,0,0
+up,2024,2023,306,14,rf_recent_bal,0.2,6,145,0.5813953488,0.04137931034
+up,2025,2024,462,14,rf_recent_bal,0.2,8,205,0.6756756757,0.03902439024
+cells,2023,2022,75,14,linear_recent_bal,0.4,3,59,0.625,0.05084745763
+cells,2024,2023,164,7,lgb_recent_bal,0.6,4,101,0.6862745098,0.0396039604
+cells,2025,2024,245,21,linear_recent_bal,0.4,10,171,0.6329113924,0.05847953216

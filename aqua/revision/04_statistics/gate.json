@@ -1,0 +1,25 @@
+{
+  "stage": 4,
+  "plan": "00ea03e81b93b23addbcf1c301bbc6a6e253796dbcc8b6cf14771851c3d40fe9",
+  "criterion": "동일 표본에서 기간·보류 민감도, 유입량 시차의 짝비교와 수온 추가 설명력을 검토한다.",
+  "started": "2026-12-29T16:18:39+09:00",
+  "previous": "dc99c5f77593dab2c509e78737c03f0e0c16e83006b25daf4c7504246910b4f9",
+  "code": {
+    "run.py": "fcd55bb65e0aa662eea95fb11420040bfd449daab79de8cba6b5b5f53befa3f3",
+    "src/paths.py": "f557bc6db2e691d5f474eb7e2af989fa46cdc299692f3b69498e06c84f293579",
+    "src/r04.py": "19b9b3428a2750c038c4cb3a2346fde2d1c05511e37874728254b8a5e34f0a4c"
+  },
+  "status": "PASS",
+  "metrics": {
+    "n": 567,
+    "retained": 559,
+    "paired_repetitions": 1500,
+    "adjusted_temp": -0.0065
+  },
+  "files": {
+    "README.md": "8379286c56ab17810c4581a58d0bb481664abe2d7d2823a5ee0b5951c3f35436",
+    "paired_inflow.csv": "39a6e4c286795a01b30172554317ac5c3f54cefd6926e9c0a052c56b4991d313",
+    "sensitivity.csv": "6cf5ad7ba80f3d0790c070e9ab442aff8ad8d9869400afd2a34b00583b4df77b"
+  },
+  "ended": "2026-12-29T16:18:42+09:00"
+}

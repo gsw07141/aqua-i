@@ -1,0 +1,36 @@
+{
+  "stage": 1,
+  "plan": "00ea03e81b93b23addbcf1c301bbc6a6e253796dbcc8b6cf14771851c3d40fe9",
+  "criterion": "보관 판본 445개와 가공표 12개를 대조한다. 발령문 22건을 다시 읽고 등록일, 발효일, 인용 관측 충돌을 구분한다.",
+  "started": "2026-12-29T16:18:36+09:00",
+  "previous": "f4e1786c3f9a30d1b8826086c4ccda1f4a6e71b62d0ac7ed2d7187a339387953",
+  "code": {
+    "run.py": "fcd55bb65e0aa662eea95fb11420040bfd449daab79de8cba6b5b5f53befa3f3",
+    "src/paths.py": "f557bc6db2e691d5f474eb7e2af989fa46cdc299692f3b69498e06c84f293579",
+    "src/r01.py": "332fb3f9dbb4ca144d75376b4530642a99cf17c2ff57ee024c67699d5241d9e9",
+    "src/board_index.py": "733ff87d59f5a74dbcd92091361024a935bafbbab1ea2ff7f75b3fb33a5ac3c1",
+    "src/documents.py": "6a1dbb0d0f15fa02c2755faccf66f909c1d21fa88b68a555666aaac5d8643244"
+  },
+  "status": "PASS",
+  "metrics": {
+    "raw": 445,
+    "processed": 12,
+    "board_matches": 230,
+    "press": 22,
+    "quotes": 88,
+    "stage_changes_2025": 19,
+    "stage_changes_2026": 0
+  },
+  "files": {
+    "README.md": "6bab5b59388077ff0b9a0c9a7c66e3879227aff7591c4be1947b453b4edbb3be",
+    "board_index.csv": "61c0575ec44c41acaca8f9b3b46bbf0a9b6d1fbf751e32b14d8bdee64a51160d",
+    "duration_checks.csv": "2c3196468b8d270e105b3cdb5589c25cf40a4333ea0f229d2a766ba9e0e7dda3",
+    "label_coverage.csv": "bea3c50c6c08af540651d82733765a7df5fd6658927761530eeffddc40d5281b",
+    "private/known_stages.csv": "7233bf4bb42d15c733af1d2acfe90d7725d589807f8fbe6e9c297b6bbe1c4b27",
+    "private/notices.csv": "5549cb37e09ff29a149c61ebf5c8e909c49277d9e87207854f15b81f772af638",
+    "private/press_quotes.csv": "003b17c0e0208ad65826109e1632090cc958ae6a19b044099411b1c10c09d58a",
+    "source_comparison.csv": "c527bd45367f45abbcbed2493f1f9dcbd61b424af3caacfc24b6efadd1a20d25",
+    "stage_sensitivity.csv": "2380a042b10018461136ed09251edaa402d19e86ad22843bfe7d3cbb5a67f6e9"
+  },
+  "ended": "2026-12-29T16:18:38+09:00"
+}

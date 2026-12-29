@@ -1,0 +1,7 @@
+﻿method,site_id,runs,total_fp,longest
+high,문의,2,5,4
+high,추동,1,1,1
+rise,문의,1,8,8
+rise,추동,1,6,6
+simple,추동,1,1,1
+simple_high,추동,2,3,2

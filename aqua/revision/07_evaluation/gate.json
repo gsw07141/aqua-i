@@ -1,0 +1,33 @@
+{
+  "stage": 7,
+  "plan": "00ea03e81b93b23addbcf1c301bbc6a6e253796dbcc8b6cf14771851c3d40fe9",
+  "criterion": "고정 예측과 새로운 비교를 구분한다. 전체·표시·보류, 고농도 신규·지속, 현황표 공백과 회귀 오차를 검산한다.",
+  "started": "2026-12-29T16:18:54+09:00",
+  "previous": "c6851b6b1a944f9622527fc4fb719c206fdf71af9959e8db9ea2512249870ee7",
+  "code": {
+    "run.py": "fcd55bb65e0aa662eea95fb11420040bfd449daab79de8cba6b5b5f53befa3f3",
+    "src/paths.py": "f557bc6db2e691d5f474eb7e2af989fa46cdc299692f3b69498e06c84f293579",
+    "src/r07.py": "cd77e2d1c7ce25ae2d432fc21bee8940732463688bda4dcf6a83499fdafd820e",
+    "src/comparison.py": "e3b5b360385cfef65d311cd1fddcddb7cbf70e6c2569946ffa5cb29c4355b9f1"
+  },
+  "status": "PASS",
+  "metrics": {
+    "frozen_rows": 1323,
+    "shown": 60,
+    "shown_with_label": 51,
+    "missing_label": 75,
+    "unseen_high": 5,
+    "automatic_dispatch": false
+  },
+  "files": {
+    "README.md": "ad2b4f20dc920cab7e7e3494d3e6d316cff8cbcfeda3ae4081e6f3c71b24abcb",
+    "classification.csv": "69aa98c851412be38810998460579642d7bbe5fefd0eb383764acdab25d52163",
+    "discordance.json": "4a79d211465f2f552a6cdef85f7bfc29e6963d5f74d81c0cea48a00ab96124c0",
+    "high_types.csv": "ce85a4a4d5db24cec7ac565a458906339cf3f27fae4a613819f73f3e836fcef9",
+    "missingness_sensitivity.csv": "ed8caf262c0c393c01afd3a14e2cfc31cf7498d376819ac861c3b31c1bfef2f4",
+    "paired_intervals.csv": "2840d4a12435b7e85ea5ba7e7cf56cd7c71a7077fb3ca0ab9b2f192b4a22f1c8",
+    "private/supplement.csv": "efbabaedd168ac28375dca29fece8d8ec28a02ef1abfa4b2719bbd8839b2f5bf",
+    "regression.csv": "9641986e6de65e60c01396d72e7e69fbec03a5b3c548e929a0b7311f0bdb951c"
+  },
+  "ended": "2026-12-29T16:18:55+09:00"
+}

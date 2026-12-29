@@ -1,0 +1,25 @@
+{
+  "stage": 0,
+  "plan": "00ea03e81b93b23addbcf1c301bbc6a6e253796dbcc8b6cf14771851c3d40fe9",
+  "criterion": "원본 00~09 무결성과 고정 예측 지문을 대조하고 사후 분석 범위와 판단 기준을 명시한다.",
+  "started": "2026-12-29T16:17:54+09:00",
+  "previous": null,
+  "code": {
+    "run.py": "fcd55bb65e0aa662eea95fb11420040bfd449daab79de8cba6b5b5f53befa3f3",
+    "src/paths.py": "f557bc6db2e691d5f474eb7e2af989fa46cdc299692f3b69498e06c84f293579",
+    "src/r00.py": "cd92b495bf428eddaf33894f8e84f0ac24869195d7df62b6a147c37f329722a3"
+  },
+  "status": "PASS",
+  "metrics": {
+    "locked_stages": 10,
+    "retrospective": true,
+    "retune_2026": false,
+    "automatic_dispatch": false
+  },
+  "files": {
+    "README.md": "eda4b722101e6400e831a6c48c52a72cb01506786e8e6a12bce04b7f679c79cb",
+    "baseline.csv": "151c4aa9ef15d8869304cef52cfcf55456c4b72175440bee313e1775585487fb",
+    "plan.json": "00ea03e81b93b23addbcf1c301bbc6a6e253796dbcc8b6cf14771851c3d40fe9"
+  },
+  "ended": "2026-12-29T16:17:55+09:00"
+}

@@ -1,0 +1,43 @@
+{
+  "stage": 8,
+  "plan": "00ea03e81b93b23addbcf1c301bbc6a6e253796dbcc8b6cf14771851c3d40fe9",
+  "criterion": "공식 확인을 유지한다. 대상 집합·반복 오탐·공동 순위와 주당 1·2곳의 결과를 대조하고 별도 비공개 검증 절차를 검사한다.",
+  "started": "2026-12-29T16:18:55+09:00",
+  "previous": "1d0da75df5ff04dcc40cffbd55863b2ee0c51db9463fccf8321b5aedd16129b5",
+  "code": {
+    "run.py": "fcd55bb65e0aa662eea95fb11420040bfd449daab79de8cba6b5b5f53befa3f3",
+    "src/paths.py": "f557bc6db2e691d5f474eb7e2af989fa46cdc299692f3b69498e06c84f293579",
+    "src/r08.py": "e818e0e68234f0b882663dc0a15331360a37ac89f125373ae608d6ee9ea35959",
+    "src/policy.py": "91e667e902c91ff7b95377868cf0a02460528ca91d31f77ece2ed6992dc2f469",
+    "src/prospective.py": "e65f148e42e115ace66c7329cff8d8474121d65ea91cf01d117d148ef2f8b432",
+    "shadow/record.py": "2e583ea3eb34cebcdbf35536a58ad6e534e922805ea715eeda4b68daea9399b3",
+    "shadow/inputs.csv": "e2e9e154a49e44ecb983549923a589e4677cab4ae09b6f0fbd8f1aa5f27fbb69",
+    "shadow/outcomes.csv": "34f51d1610d80ed4ce7d3caf73db4fcd1b242bbbc810ad6b08715890665ff2c9",
+    "shadow/README.md": "c8afce1a325d79e687f277eddb16dc382189de55dc6bbe4262255bdbaf5ffb90"
+  },
+  "status": "PASS",
+  "metrics": {
+    "model_jobs": 55,
+    "rule_jobs": 55,
+    "different_keys": 0,
+    "all_followup": 133,
+    "tied_weeks": 7,
+    "guards": 8,
+    "field_validation": false
+  },
+  "files": {
+    "README.md": "0b22dbcc45127678c40fe80e8e14a96202d707d9e74c5056156bd0d3a5093aaa",
+    "burden_scenarios.csv": "53281bee01e87e9a21a3a7750b52ca5240e1e57a0ce34f7b853fc4301e5c4ddf",
+    "lead_requirement.csv": "9ad49067879c259e6c31263554e243a5a3c8f55ab9b3efce66e377456f0ece2f",
+    "pilot_checks.json": "8c6f1a9d2d3b3626b4c9459034e30094bf93bc1f22366f904f1d8c5b664f3dcc",
+    "priority.csv": "8e8b774673c49b0f51759cec4e08d6f9cdab933a423912e6bdae36ceaf6bc396",
+    "private/decisions.csv": "1415780fe44e459ee0891e438db9cda28332211cdb677b980606f70bff01ceb9",
+    "private/first_pilot_input.csv": "5301cec438ae83727b4c73db19fd8917e1b430bb7d68befe9ac3b7ed8d7e38fc",
+    "private/fp_runs.csv": "6e6b0dbc345e6be02836f5d3823649ad02bf9cdc62a8704265fa39e98c1b7556",
+    "private/prior_signals.csv": "a50fbc0e791b0e244de71f43480504cd0cd264f95c67ed8308d1e05a263ba1c3",
+    "private/weekly_priority.csv": "102c47f745dc1dd18f6958a8bfc74b10a5ef90cfc361ae483bfe0103f69653cf",
+    "repeated_false_positives.csv": "70cb50982497def24e55482af5e08265c335f6be3f40b29ca912164c95f97fd4",
+    "workload.csv": "5fd28877f390bdf66f8cad66dd8bcc154244a8dd5154e7073c98af89479cc7f1"
+  },
+  "ended": "2026-12-29T16:18:57+09:00"
+}

@@ -1,0 +1,28 @@
+{
+  "stage": 2,
+  "plan": "00ea03e81b93b23addbcf1c301bbc6a6e253796dbcc8b6cf14771851c3d40fe9",
+  "criterion": "전체 1,530개 지점·주를 유지한다. 연차 보류 사유와 목표별 사용 여부, 공백 근거, 정답보다 앞선 관측을 구분한다.",
+  "started": "2026-12-29T16:18:38+09:00",
+  "previous": "a9d9ca9cd708cce060f75cd9d9057faec4df91469860cc2f8ed5dab32e128f89",
+  "code": {
+    "run.py": "fcd55bb65e0aa662eea95fb11420040bfd449daab79de8cba6b5b5f53befa3f3",
+    "src/paths.py": "f557bc6db2e691d5f474eb7e2af989fa46cdc299692f3b69498e06c84f293579",
+    "src/r02.py": "11933a2117ca0b6c6b5fbbf1cf64ed72ece4df169a972c2bb78e20c3e4830869"
+  },
+  "status": "PASS",
+  "metrics": {
+    "rows": 1530,
+    "held_count": 9,
+    "held_date": 4,
+    "early_samples_2026": 20,
+    "changed_high": 3
+  },
+  "files": {
+    "README.md": "ef6116c9acf33e1ae27d05a45c38bf473d33fcbc0dd735dd15f62b95d2d63dc2",
+    "annual_eligibility.csv": "dfda0c8a100bfc4b0f1681e1931435bdf86d805997ac3ccc6bafb5bb6ca635ad",
+    "private/eligibility.csv": "c49452ec4ec2876a6b0e34253e3997e86eacf1c95b50e7e45a90d558ef9858d0",
+    "private/exceptions.csv": "86d6f445bfdb63e040b78c112e65807119701d1f6902358ed2deb421ed8946e6",
+    "target_status.csv": "71008ca4491b9903a9189fcee5995185e62b51a0da0e877ab6aae340e5a13d1a"
+  },
+  "ended": "2026-12-29T16:18:39+09:00"
+}

@@ -1,0 +1,31 @@
+{
+  "stage": 5,
+  "plan": "00ea03e81b93b23addbcf1c301bbc6a6e253796dbcc8b6cf14771851c3d40fe9",
+  "criterion": "원문 판본을 발행 시점별로 제한해 입력과 특성을 재구성한다. 공개 지연과 공식 단계 확인 경로를 분리하고 고정 예측을 대조한다.",
+  "started": "2026-12-29T16:18:42+09:00",
+  "previous": "6e6f8fc87ee8950e1c7e44a54cb139408f6f1c3883567bea0106f636b9221bf1",
+  "code": {
+    "run.py": "fcd55bb65e0aa662eea95fb11420040bfd449daab79de8cba6b5b5f53befa3f3",
+    "src/paths.py": "f557bc6db2e691d5f474eb7e2af989fa46cdc299692f3b69498e06c84f293579",
+    "src/r05.py": "b85f0ed9d262ddf739a3cff9466086a9f974cc300217c6f975d7476d991cd9e9",
+    "src/documents.py": "6a1dbb0d0f15fa02c2755faccf66f909c1d21fa88b68a555666aaac5d8643244",
+    "src/reconstruct.py": "8f8a2d38880a92d4a5adff8aeb0bb8b3db25279efe4f7419d1deea86cb9cdc51"
+  },
+  "status": "PASS",
+  "metrics": {
+    "raw_rows": 2142,
+    "inputs": 1530,
+    "features": 26,
+    "replayed": 1323,
+    "probes": 21,
+    "delay3_fresh": 51
+  },
+  "files": {
+    "README.md": "14fe9bcf2fed1a60ca811acc3ff9a6dd67222f2c30f42bb93d5384ff27a73a9c",
+    "prefix_tests.csv": "1c9251d9bd90de3bb15ad6c7dbfdef8b5bb17ecec826dc6b41e8e2ed6613843f",
+    "private/manual_day_exclusion.csv": "a62a55ef0a8621bbfddee6cecca2fb9701070e042b96bcaaa678de515e503e2a",
+    "publication_delay.csv": "25f25606892c3bea6805a08c6ffc5c4fe1a8e3a2fb910105444b08f1e7682de0",
+    "replay.csv": "2cee12891c6b500531b5b3eca809febaab6a4e6689ed02f2171a0ec3aa15838a"
+  },
+  "ended": "2026-12-29T16:18:45+09:00"
+}

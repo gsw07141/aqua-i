@@ -1,0 +1,42 @@
+{
+  "stage": 6,
+  "plan": "00ea03e81b93b23addbcf1c301bbc6a6e253796dbcc8b6cf14771851c3d40fe9",
+  "criterion": "2026년을 배제한다. 과거 연도만으로 경과일·모델·임계값을 정한다. 같은 점검 한도, 보류 기준, 연차 제외 및 변수 추가의 영향을 비교한다.",
+  "started": "2026-12-29T16:18:45+09:00",
+  "previous": "95de2c01191f8c45ff1a05059b15cdf4bfecccb63dafb38ccf6de0863f26a0a3",
+  "code": {
+    "run.py": "fcd55bb65e0aa662eea95fb11420040bfd449daab79de8cba6b5b5f53befa3f3",
+    "src/paths.py": "f557bc6db2e691d5f474eb7e2af989fa46cdc299692f3b69498e06c84f293579",
+    "src/r06.py": "87ae0f10f2a6bf23d30be4efcd721c4dca0fa9bb9cfddac134eb97f573884a61",
+    "src/comparison.py": "e3b5b360385cfef65d311cd1fddcddb7cbf70e6c2569946ffa5cb29c4355b9f1"
+  },
+  "status": "PASS",
+  "metrics": {
+    "outer_years": 3,
+    "choices": 6,
+    "reviewed_2026": 0,
+    "model_up_hits": 12,
+    "rule_up_hits": 13,
+    "regression_pairs": 290
+  },
+  "files": {
+    "README.md": "4b104c88a15cbce99cc512a95ba172e38adad23b88b2061de5157828f0d2fa2f",
+    "age_sensitivity.csv": "38b868617ae32b382773d1bb36549892a60c0ceace98d1d9d303f5307cad3d5f",
+    "board_sensitivity.csv": "fa5f6276ad8f327efd159a7bf2fd4a211e886abc029d6396f92e4bceb965a8fa",
+    "budget_by_year.csv": "4a03e419c578ac228eab49d8df4841f3618314b9c98d3609e48d45bc1427b0a7",
+    "budget_total.csv": "a09cf6194eaf0bd6864bfa811d1a5f2656e88d0c61dc72e958ebf81d4f1fd0bf",
+    "cells_past_grid.csv": "c3965b3af8a2e96a3648ced7c83c84c28ddae12ff3f10228a85c6b7ae17edad1",
+    "choice_instability.csv": "3fb1710c552b0684460edaead14737dff467afb7d2607f7b49f1ed8228061827",
+    "feature_ablation.csv": "330d4bfd05bf2f1f23c0c91ac6d8616dcc0bd39b2ec1cd41491b2deccc9e5186",
+    "feature_ablation_years.csv": "b3f9bee78b40326785091fb9e1bf7c3e6e99cf2c86fc0600083a5b8bcbe30810",
+    "history_choices.csv": "2abf9e749267b212433a78eaa48690592cac55cf9f1bcaea3f2621f7df7750c0",
+    "outer_detection.csv": "23d0eba19e4cabdd66eb2caa6d9c70d23afaf9222f2b63741bc34021820447e2",
+    "paired_mae.json": "9ca9ad0170671df326a865af2d5c723827d1584bfd3b02bd5f45e85e9c35afb0",
+    "private/cells_outer.csv": "dbad4b11f2e89eab94c2c67e13aa60212e555999adbfb716c0165d5d70abeedb",
+    "private/regression_oof.csv": "adbd15cd30d5ded435e376da6505679dcf67ac6ed892e2cd38acfbd49c163d75",
+    "private/up_outer.csv": "1b1c347b4ff1596bcf73e1b1eb78f96d97a05367c7127f3f70d289de23ceaaf8",
+    "regression_sensitivity.csv": "1312b40469a3183c12bb4b1f947f5c47c720147993920b2519808c6771b503d0",
+    "up_past_grid.csv": "b2711d166665d5abc70d8ada1e3b513365185f9ca36d1b079afe5920b0044d2f"
+  },
+  "ended": "2026-12-29T16:18:54+09:00"
+}

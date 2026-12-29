@@ -1,0 +1,10 @@
+{
+  "method": "rf_full minus linear_recent",
+  "block": 8,
+  "year_strata": 4,
+  "valid": 1500,
+  "n": 290,
+  "estimate": -0.009301309776724153,
+  "low": -0.12035006240649895,
+  "high": 0.09487832885897947
+}

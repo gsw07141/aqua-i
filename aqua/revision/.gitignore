@@ -1,0 +1,9 @@
+.local/
+**/private/
+09_dashboard/index.html
+09_dashboard/trial.html
+09_dashboard/previews/
+09_dashboard/*.zip
+09_dashboard/*.pdf
+__pycache__/
+.ruff_cache/

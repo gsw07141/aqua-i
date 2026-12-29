@@ -1,0 +1,28 @@
+{
+  "stage": 3,
+  "plan": "00ea03e81b93b23addbcf1c301bbc6a6e253796dbcc8b6cf14771851c3d40fe9",
+  "criterion": "상향과 신규 고농도 사례를 지점별로 연결한다. 채수·공개·공식 발효·예측 시점을 밝히고 미상은 따로 센다.",
+  "started": "2026-12-29T16:18:39+09:00",
+  "previous": "d8733b836d772fef9005cde3b3083708e72a01c00ae36efedaf21bc23cee2a6e",
+  "code": {
+    "run.py": "fcd55bb65e0aa662eea95fb11420040bfd449daab79de8cba6b5b5f53befa3f3",
+    "src/paths.py": "f557bc6db2e691d5f474eb7e2af989fa46cdc299692f3b69498e06c84f293579",
+    "src/r03.py": "32c0a743bbc5936ed58887ab13179a46eb5ee64e643b29b7525bed18dc2cfc71"
+  },
+  "status": "PASS",
+  "metrics": {
+    "rises": 26,
+    "entries": 16,
+    "linked": 11,
+    "known_hours": 12
+  },
+  "files": {
+    "README.md": "bd57415dc686a989cb171bacb33ef9f469496188944449d4f138505f5921b3c9",
+    "high_types.csv": "d3bf0fdebf8ea5537a7fcb31dbb7c0e1f6ea412ed4ada0bfe971508bb9c6c7d9",
+    "lag_summary.csv": "b22440364a89ed5f176e939c5eab8de80763b8c013f333bd194320abfdb6c9a5",
+    "private/onsets.csv": "a1ee3cda0d04c376b8c9ffbd5660a0ea8face2c41d4e7775dec5581bfbee1556",
+    "private/rises.csv": "8bbfb789ea1a59aa166e7895228af5a0b9815d9230ddbab6c2c922e028f13d57",
+    "rise_evidence.csv": "21912f6b08b7d2e3d4c2199227906bbfa79ce0d11136db865a97738fe1b49f4b"
+  },
+  "ended": "2026-12-29T16:18:39+09:00"
+}

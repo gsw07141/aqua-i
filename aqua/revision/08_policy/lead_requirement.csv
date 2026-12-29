@@ -1,0 +1,9 @@
+﻿method,required_hours,events,signals,matched,timely,event_dates
+rise,0,5,18,4,4,4
+rise,24,5,18,4,0,4
+rise,48,5,18,4,0,4
+rise,168,5,18,4,0,4
+simple,0,5,5,4,4,4
+simple,24,5,5,4,0,4
+simple,48,5,5,4,0,4
+simple,168,5,5,4,0,4
