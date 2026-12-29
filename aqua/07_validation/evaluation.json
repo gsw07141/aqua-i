@@ -1,0 +1,11 @@
+{
+  "issued_at": "2026-12-29T12:07:39+09:00",
+  "selection": "5cc5246b2b5b5bf882086ed0706fc40e9ea2a6c09ef6eda51802f086607a525b",
+  "predictions": "1e2e35bd459a39a9fd19fbf076267cdf0f1caa6e7fdc7bb03d6da6bd4b74f49d",
+  "rows": 1323,
+  "test_year": 2026,
+  "up_budget_met": false,
+  "cells_budget_met": false,
+  "evaluation_reused": true,
+  "diagnostics_only": true
+}

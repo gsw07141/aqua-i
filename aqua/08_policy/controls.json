@@ -1,0 +1,14 @@
+{
+  "automatic_release": false,
+  "manual_checks": [
+    "공식 발령문과 발효 시각 대조",
+    "채수일과 공개일, 지점 코드 대조",
+    "다음 확인 대상과 보류 사유 기록"
+  ],
+  "input_age_days": 14,
+  "review": "fresh AND (rise OR high)",
+  "active_alerts": "always retain",
+  "outcome_independent": true,
+  "source_mapping": "57a38c9316e3be7f39b858440272bb256e2713a2b41075569c9ffc72577c3a9f",
+  "data_digest": "6001e74b75ea694be2a37a7b06eb23e512181a0a51d6842c0d0243aa3afd83cc"
+}

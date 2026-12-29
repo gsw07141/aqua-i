@@ -1,0 +1,11 @@
+﻿task,model,lower,upper,n,positives,avg_score,event_rate
+up,rf_recent_bal,0,0.2,129,1,0.0003129671213,0.007751937984
+up,rf_recent_bal,0.2,0.4,5,1,0.3320971765,0.2
+up,rf_recent_bal,0.4,0.6,7,0,0.4781738826,0
+up,rf_recent_bal,0.6,0.8,5,2,0.6874451137,0.4
+up,rf_recent_bal,0.8,1,1,1,0.9371015177,1
+cells,lgb_recent_bal,0,0.2,46,7,0.03744991611,0.152173913
+cells,lgb_recent_bal,0.2,0.4,5,0,0.2654997007,0
+cells,lgb_recent_bal,0.4,0.6,4,3,0.4774580059,0.75
+cells,lgb_recent_bal,0.6,0.8,9,4,0.6660698494,0.4444444444
+cells,lgb_recent_bal,0.8,1,8,7,0.8952984374,0.875

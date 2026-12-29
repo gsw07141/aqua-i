@@ -1,0 +1,29 @@
+{
+  "stage": 8,
+  "started": "2026-12-29T12:13:47+09:00",
+  "criterion": "결과별 근거와 한계, 담당자 확인 절차, 보류 조건을 연결한다. 미측정 약품 최적량·비용·탄소 절감 효과 주장을 배제한다.",
+  "protocol": "5d19d20354c63260c383989851bc9f82dfd76ef4d2c3cb506be4350f1dfb312a",
+  "status": "PASS",
+  "ended": "2026-12-29T12:13:50+09:00",
+  "metrics": {
+    "weeks": 49,
+    "records": 147,
+    "review": 28,
+    "already_active": 25,
+    "extra": 3,
+    "deferred": 87,
+    "blind_replay_equal": true,
+    "auto_release": false
+  },
+  "code_sha256": "50bcdc8c7f962d845a09ce7df37e337395d61ff491c7e1a408e942bf1b85c1f4",
+  "artifacts": {
+    "README.md": "2491ff79d07c07281f66f1beec6e3a74ad98524eddd5b68ec2b4bcf9ffc4d9e3",
+    "actions.csv": "672f157a157c19f6608b03d051ab9e7ecf99202524d48346ce108459a39fb181",
+    "cases.csv": "0dc350c4dff3d99568b0975878276b88bd88863d7e9fe5fe2c715ef9bc4114b3",
+    "controls.json": "4a4f7accb75e93cf6c5afdf003dd3cbcf863c75e2e27d1f173d3a456b32b3249",
+    "private/demo.json": "6001e74b75ea694be2a37a7b06eb23e512181a0a51d6842c0d0243aa3afd83cc",
+    "private/queue.csv": "f2359204b8acc950790bb5c895ed7fe0c737d470bba10ca127f7c9b0ad5d2826",
+    "queue_counts.csv": "f19fa8cd2a7ca7e44c8c6024177842062496a8b106a62928b1bf9e54c3ae47de",
+    "workload.csv": "aa5c97f31fdec9613bd0b0ef9ec29d5d5e2c682034c9f0ede271b3dc12c7ffd7"
+  }
+}
