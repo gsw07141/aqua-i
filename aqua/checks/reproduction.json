@@ -1,0 +1,55 @@
+{
+  "source_revision": "12a6015",
+  "method": "독립 Git 아카이브에서 00~06을 CPU 한 스레드로 실행. gate 자체를 제외한 기록 산출물 대조. selection.json의 at만 비교에서 제외.",
+  "checks": [
+    {
+      "stage": 0,
+      "matched": 2,
+      "mismatched": 0,
+      "metrics_match": true
+    },
+    {
+      "stage": 1,
+      "matched": 7,
+      "mismatched": 0,
+      "metrics_match": true
+    },
+    {
+      "stage": 2,
+      "matched": 11,
+      "mismatched": 0,
+      "metrics_match": true
+    },
+    {
+      "stage": 3,
+      "matched": 21,
+      "mismatched": 0,
+      "metrics_match": true
+    },
+    {
+      "stage": 4,
+      "matched": 8,
+      "mismatched": 0,
+      "metrics_match": true
+    },
+    {
+      "stage": 5,
+      "matched": 6,
+      "mismatched": 0,
+      "metrics_match": true
+    },
+    {
+      "stage": 6,
+      "matched": 11,
+      "mismatched": 0,
+      "metrics_match": true
+    }
+  ],
+  "total": 66,
+  "match": true,
+  "scored_test_in_reproduction": false,
+  "original_selection": "2026-12-29T12:06:56+09:00",
+  "reproduction_selection": "2026-12-29T12:47:09+09:00",
+  "oof_sha256": "b2c29970f1bbebcac34c480878fa8a4b23ccd5bbed3a51f199281e0b62ed1570",
+  "local_log_sha256": "90070ffbd88268437e9857f39b2209a4094f91552bf68a6dab9eb9031f830737"
+}
