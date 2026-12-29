@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "scope": "00~08 보완 분석만 재실행. 기준 프로젝트와 원본은 동일한 판본을 참조. 2026년 재학습·재선정 없음.",
+  "copied_inputs": [
+    "00_design/plan.json",
+    "01_sources/board_index.csv"
+  ],
+  "exclusions": "실행 시각과 연결 지문을 담은 gate.json, 진행 로그, 별도 시연 화면 및 예행 기록",
+  "exact_matches": 66,
+  "manifest_sha256": "95e7065b153ce6098df123729d6c9010287cedc742f196a7389a88f1a46cbfdd",
+  "stages": [
+    {
+      "stage": "00_design",
+      "shared": 2,
+      "private": 0
+    },
+    {
+      "stage": "01_sources",
+      "shared": 5,
+      "private": 3
+    },
+    {
+      "stage": "02_targets",
+      "shared": 3,
+      "private": 2
+    },
+    {
+      "stage": "03_timeline",
+      "shared": 4,
+      "private": 2
+    },
+    {
+      "stage": "04_statistics",
+      "shared": 3,
+      "private": 0
+    },
+    {
+      "stage": "05_replay",
+      "shared": 4,
+      "private": 1
+    },
+    {
+      "stage": "06_selection",
+      "shared": 14,
+      "private": 3
+    },
+    {
+      "stage": "07_evaluation",
+      "shared": 7,
+      "private": 1
+    },
+    {
+      "stage": "08_policy",
+      "shared": 7,
+      "private": 5
+    }
+  ],
+  "script_sha256": "1191a6b31be6b3409d8ea5e69f39c1d444ffa1b8f360d2314b2c56592dc7bd00"
+}

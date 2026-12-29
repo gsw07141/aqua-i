@@ -1,0 +1,36 @@
+{
+  "selection": "5cc5246b2b5b5bf882086ed0706fc40e9ea2a6c09ef6eda51802f086607a525b",
+  "frozen": "1e2e35bd459a39a9fd19fbf076267cdf0f1caa6e7fdc7bb03d6da6bd4b74f49d",
+  "html": "b3bdfcb87d08d11b82857b403b6796e34f2b491441280e27aca5c3cabb4b6346",
+  "trial": "e73ca4d8b5c9f609f1f9f39e80253197f4d858950765acf201561c5f79863590",
+  "offline": {
+    "members": [
+      "index.html",
+      "trial.html",
+      "AQUA-I-review.pdf",
+      "serve.py",
+      "시연방법.txt"
+    ],
+    "http_tests": 20,
+    "opened_offline": true,
+    "bytes": 1663867,
+    "sha256": "c26fc9cffa9c19a83268ef802f8337b64ac8d9dde2890e9aa7eebf5dc7a88e3c"
+  },
+  "pdf": {
+    "pages": 4,
+    "clearance_css_px": [
+      69,
+      96,
+      48,
+      51
+    ],
+    "bytes": 1396600,
+    "searchable": true,
+    "sha256": "95394ffa33c46193f3d039ed0f89b84fbc5715f23cfd6d4936943a85f0d7a4bd"
+  },
+  "checks": "1162b374dc2cbe95a1627fdfce95ac32303c7bf1439b24b5e504b268c935f996",
+  "assessment": "사후 진단 및 브라우저 모의 시험",
+  "trial_sessions": 0,
+  "prospective_evaluation": false,
+  "automatic_dispatch": false
+}
