@@ -1,0 +1,27 @@
+﻿field,label,bundle,missing_dev
+site_m,문의 지점,"season, history, recent, water, full",0
+site_c,추동 지점,"season, history, recent, water, full",0
+site_h,회남 지점,"season, history, recent, water, full",0
+sin1,연중 주기 sin,"season, history, recent, water, full",0
+cos1,연중 주기 cos,"season, history, recent, water, full",0
+sin2,반년 주기 sin,"season, history, recent, water, full",0
+cos2,반년 주기 cos,"season, history, recent, water, full",0
+current,현재 공식 단계,"stage, up",1
+log_cells,최근 세포수,"recent, water, full",715
+age_log,채수 경과일,"history, recent, water, full",72
+stale,14일 초과,"recent, water, full",0
+missing,측정 공백,"recent, water, full",0
+temp,현장 수온,"water, full",715
+log_chla,클로로필-a,"water, full",733
+chla_age,엽록소 경과일,"water, full",72
+temp_age,수온 경과일,"water, full",72
+d_cells,세포수 변화,full,715
+d_temp,수온 변화,full,715
+d_chla,엽록소 변화,full,733
+gap_cells,관측 간격,full,715
+cross_max,지점 최대 세포수,full,714
+cross_mean,지점 평균 세포수,full,714
+fresh_share,최근 관측 지점 비율,full,0
+unmasked_cells,최근 세포수(기간 제한 없음),history,72
+unmasked_temp,수온(기간 제한 없음),history,72
+unmasked_chla,엽록소(기간 제한 없음),history,72

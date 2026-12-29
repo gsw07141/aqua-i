@@ -1,0 +1,1014 @@
+{
+  "stage": [
+    {
+      "name": "hold",
+      "algorithm": "hold",
+      "pack": "none",
+      "power": 0
+    },
+    {
+      "name": "linear_season",
+      "algorithm": "linear",
+      "pack": "season",
+      "power": 0
+    },
+    {
+      "name": "linear_season_bal",
+      "algorithm": "linear",
+      "pack": "season",
+      "power": 1
+    },
+    {
+      "name": "linear_recent",
+      "algorithm": "linear",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "linear_recent_bal",
+      "algorithm": "linear",
+      "pack": "recent",
+      "power": 1
+    },
+    {
+      "name": "linear_history",
+      "algorithm": "linear",
+      "pack": "history",
+      "power": 0
+    },
+    {
+      "name": "linear_history_bal",
+      "algorithm": "linear",
+      "pack": "history",
+      "power": 1
+    },
+    {
+      "name": "linear_water",
+      "algorithm": "linear",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "linear_water_bal",
+      "algorithm": "linear",
+      "pack": "water",
+      "power": 1
+    },
+    {
+      "name": "linear_full",
+      "algorithm": "linear",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "linear_full_bal",
+      "algorithm": "linear",
+      "pack": "full",
+      "power": 1
+    },
+    {
+      "name": "rf_recent",
+      "algorithm": "rf",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "rf_recent_bal",
+      "algorithm": "rf",
+      "pack": "recent",
+      "power": 1
+    },
+    {
+      "name": "extra_recent",
+      "algorithm": "extra",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "extra_recent_bal",
+      "algorithm": "extra",
+      "pack": "recent",
+      "power": 1
+    },
+    {
+      "name": "xgb_recent",
+      "algorithm": "xgb",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "xgb_recent_bal",
+      "algorithm": "xgb",
+      "pack": "recent",
+      "power": 1
+    },
+    {
+      "name": "lgb_recent",
+      "algorithm": "lgb",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "lgb_recent_bal",
+      "algorithm": "lgb",
+      "pack": "recent",
+      "power": 1
+    },
+    {
+      "name": "rf_water",
+      "algorithm": "rf",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "rf_water_bal",
+      "algorithm": "rf",
+      "pack": "water",
+      "power": 1
+    },
+    {
+      "name": "extra_water",
+      "algorithm": "extra",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "extra_water_bal",
+      "algorithm": "extra",
+      "pack": "water",
+      "power": 1
+    },
+    {
+      "name": "xgb_water",
+      "algorithm": "xgb",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "xgb_water_bal",
+      "algorithm": "xgb",
+      "pack": "water",
+      "power": 1
+    },
+    {
+      "name": "lgb_water",
+      "algorithm": "lgb",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "lgb_water_bal",
+      "algorithm": "lgb",
+      "pack": "water",
+      "power": 1
+    },
+    {
+      "name": "rf_full",
+      "algorithm": "rf",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "rf_full_bal",
+      "algorithm": "rf",
+      "pack": "full",
+      "power": 1
+    },
+    {
+      "name": "extra_full",
+      "algorithm": "extra",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "extra_full_bal",
+      "algorithm": "extra",
+      "pack": "full",
+      "power": 1
+    },
+    {
+      "name": "xgb_full",
+      "algorithm": "xgb",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "xgb_full_bal",
+      "algorithm": "xgb",
+      "pack": "full",
+      "power": 1
+    },
+    {
+      "name": "lgb_full",
+      "algorithm": "lgb",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "lgb_full_bal",
+      "algorithm": "lgb",
+      "pack": "full",
+      "power": 1
+    },
+    {
+      "name": "xgb_history",
+      "algorithm": "xgb",
+      "pack": "history",
+      "power": 0
+    },
+    {
+      "name": "xgb_history_bal",
+      "algorithm": "xgb",
+      "pack": "history",
+      "power": 1
+    },
+    {
+      "name": "lgb_history",
+      "algorithm": "lgb",
+      "pack": "history",
+      "power": 0
+    },
+    {
+      "name": "lgb_history_bal",
+      "algorithm": "lgb",
+      "pack": "history",
+      "power": 1
+    },
+    {
+      "name": "LSTM",
+      "algorithm": "LSTM",
+      "pack": "full",
+      "power": -1
+    },
+    {
+      "name": "GRU",
+      "algorithm": "GRU",
+      "pack": "full",
+      "power": -1
+    }
+  ],
+  "up": [
+    {
+      "name": "hold",
+      "algorithm": "hold",
+      "pack": "none",
+      "power": 0
+    },
+    {
+      "name": "linear_season",
+      "algorithm": "linear",
+      "pack": "season",
+      "power": 0
+    },
+    {
+      "name": "linear_season_bal",
+      "algorithm": "linear",
+      "pack": "season",
+      "power": 1
+    },
+    {
+      "name": "linear_recent",
+      "algorithm": "linear",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "linear_recent_bal",
+      "algorithm": "linear",
+      "pack": "recent",
+      "power": 1
+    },
+    {
+      "name": "linear_history",
+      "algorithm": "linear",
+      "pack": "history",
+      "power": 0
+    },
+    {
+      "name": "linear_history_bal",
+      "algorithm": "linear",
+      "pack": "history",
+      "power": 1
+    },
+    {
+      "name": "linear_water",
+      "algorithm": "linear",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "linear_water_bal",
+      "algorithm": "linear",
+      "pack": "water",
+      "power": 1
+    },
+    {
+      "name": "linear_full",
+      "algorithm": "linear",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "linear_full_bal",
+      "algorithm": "linear",
+      "pack": "full",
+      "power": 1
+    },
+    {
+      "name": "rf_recent",
+      "algorithm": "rf",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "rf_recent_bal",
+      "algorithm": "rf",
+      "pack": "recent",
+      "power": 1
+    },
+    {
+      "name": "extra_recent",
+      "algorithm": "extra",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "extra_recent_bal",
+      "algorithm": "extra",
+      "pack": "recent",
+      "power": 1
+    },
+    {
+      "name": "xgb_recent",
+      "algorithm": "xgb",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "xgb_recent_bal",
+      "algorithm": "xgb",
+      "pack": "recent",
+      "power": 1
+    },
+    {
+      "name": "lgb_recent",
+      "algorithm": "lgb",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "lgb_recent_bal",
+      "algorithm": "lgb",
+      "pack": "recent",
+      "power": 1
+    },
+    {
+      "name": "rf_water",
+      "algorithm": "rf",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "rf_water_bal",
+      "algorithm": "rf",
+      "pack": "water",
+      "power": 1
+    },
+    {
+      "name": "extra_water",
+      "algorithm": "extra",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "extra_water_bal",
+      "algorithm": "extra",
+      "pack": "water",
+      "power": 1
+    },
+    {
+      "name": "xgb_water",
+      "algorithm": "xgb",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "xgb_water_bal",
+      "algorithm": "xgb",
+      "pack": "water",
+      "power": 1
+    },
+    {
+      "name": "lgb_water",
+      "algorithm": "lgb",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "lgb_water_bal",
+      "algorithm": "lgb",
+      "pack": "water",
+      "power": 1
+    },
+    {
+      "name": "rf_full",
+      "algorithm": "rf",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "rf_full_bal",
+      "algorithm": "rf",
+      "pack": "full",
+      "power": 1
+    },
+    {
+      "name": "extra_full",
+      "algorithm": "extra",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "extra_full_bal",
+      "algorithm": "extra",
+      "pack": "full",
+      "power": 1
+    },
+    {
+      "name": "xgb_full",
+      "algorithm": "xgb",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "xgb_full_bal",
+      "algorithm": "xgb",
+      "pack": "full",
+      "power": 1
+    },
+    {
+      "name": "lgb_full",
+      "algorithm": "lgb",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "lgb_full_bal",
+      "algorithm": "lgb",
+      "pack": "full",
+      "power": 1
+    },
+    {
+      "name": "xgb_history",
+      "algorithm": "xgb",
+      "pack": "history",
+      "power": 0
+    },
+    {
+      "name": "xgb_history_bal",
+      "algorithm": "xgb",
+      "pack": "history",
+      "power": 1
+    },
+    {
+      "name": "lgb_history",
+      "algorithm": "lgb",
+      "pack": "history",
+      "power": 0
+    },
+    {
+      "name": "lgb_history_bal",
+      "algorithm": "lgb",
+      "pack": "history",
+      "power": 1
+    },
+    {
+      "name": "LSTM",
+      "algorithm": "LSTM",
+      "pack": "full",
+      "power": -1
+    },
+    {
+      "name": "GRU",
+      "algorithm": "GRU",
+      "pack": "full",
+      "power": -1
+    }
+  ],
+  "cells": [
+    {
+      "name": "hold",
+      "algorithm": "hold",
+      "pack": "none",
+      "power": 0
+    },
+    {
+      "name": "linear_season",
+      "algorithm": "linear",
+      "pack": "season",
+      "power": 0
+    },
+    {
+      "name": "linear_season_bal",
+      "algorithm": "linear",
+      "pack": "season",
+      "power": 1
+    },
+    {
+      "name": "linear_recent",
+      "algorithm": "linear",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "linear_recent_bal",
+      "algorithm": "linear",
+      "pack": "recent",
+      "power": 1
+    },
+    {
+      "name": "linear_history",
+      "algorithm": "linear",
+      "pack": "history",
+      "power": 0
+    },
+    {
+      "name": "linear_history_bal",
+      "algorithm": "linear",
+      "pack": "history",
+      "power": 1
+    },
+    {
+      "name": "linear_water",
+      "algorithm": "linear",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "linear_water_bal",
+      "algorithm": "linear",
+      "pack": "water",
+      "power": 1
+    },
+    {
+      "name": "linear_full",
+      "algorithm": "linear",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "linear_full_bal",
+      "algorithm": "linear",
+      "pack": "full",
+      "power": 1
+    },
+    {
+      "name": "rf_recent",
+      "algorithm": "rf",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "rf_recent_bal",
+      "algorithm": "rf",
+      "pack": "recent",
+      "power": 1
+    },
+    {
+      "name": "extra_recent",
+      "algorithm": "extra",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "extra_recent_bal",
+      "algorithm": "extra",
+      "pack": "recent",
+      "power": 1
+    },
+    {
+      "name": "xgb_recent",
+      "algorithm": "xgb",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "xgb_recent_bal",
+      "algorithm": "xgb",
+      "pack": "recent",
+      "power": 1
+    },
+    {
+      "name": "lgb_recent",
+      "algorithm": "lgb",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "lgb_recent_bal",
+      "algorithm": "lgb",
+      "pack": "recent",
+      "power": 1
+    },
+    {
+      "name": "rf_water",
+      "algorithm": "rf",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "rf_water_bal",
+      "algorithm": "rf",
+      "pack": "water",
+      "power": 1
+    },
+    {
+      "name": "extra_water",
+      "algorithm": "extra",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "extra_water_bal",
+      "algorithm": "extra",
+      "pack": "water",
+      "power": 1
+    },
+    {
+      "name": "xgb_water",
+      "algorithm": "xgb",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "xgb_water_bal",
+      "algorithm": "xgb",
+      "pack": "water",
+      "power": 1
+    },
+    {
+      "name": "lgb_water",
+      "algorithm": "lgb",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "lgb_water_bal",
+      "algorithm": "lgb",
+      "pack": "water",
+      "power": 1
+    },
+    {
+      "name": "rf_full",
+      "algorithm": "rf",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "rf_full_bal",
+      "algorithm": "rf",
+      "pack": "full",
+      "power": 1
+    },
+    {
+      "name": "extra_full",
+      "algorithm": "extra",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "extra_full_bal",
+      "algorithm": "extra",
+      "pack": "full",
+      "power": 1
+    },
+    {
+      "name": "xgb_full",
+      "algorithm": "xgb",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "xgb_full_bal",
+      "algorithm": "xgb",
+      "pack": "full",
+      "power": 1
+    },
+    {
+      "name": "lgb_full",
+      "algorithm": "lgb",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "lgb_full_bal",
+      "algorithm": "lgb",
+      "pack": "full",
+      "power": 1
+    },
+    {
+      "name": "xgb_history",
+      "algorithm": "xgb",
+      "pack": "history",
+      "power": 0
+    },
+    {
+      "name": "xgb_history_bal",
+      "algorithm": "xgb",
+      "pack": "history",
+      "power": 1
+    },
+    {
+      "name": "lgb_history",
+      "algorithm": "lgb",
+      "pack": "history",
+      "power": 0
+    },
+    {
+      "name": "lgb_history_bal",
+      "algorithm": "lgb",
+      "pack": "history",
+      "power": 1
+    },
+    {
+      "name": "LSTM",
+      "algorithm": "LSTM",
+      "pack": "full",
+      "power": -1
+    },
+    {
+      "name": "GRU",
+      "algorithm": "GRU",
+      "pack": "full",
+      "power": -1
+    }
+  ],
+  "count": [
+    {
+      "name": "hold",
+      "algorithm": "hold",
+      "pack": "none",
+      "power": 0
+    },
+    {
+      "name": "linear_season",
+      "algorithm": "linear",
+      "pack": "season",
+      "power": 0
+    },
+    {
+      "name": "linear_recent",
+      "algorithm": "linear",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "linear_history",
+      "algorithm": "linear",
+      "pack": "history",
+      "power": 0
+    },
+    {
+      "name": "linear_water",
+      "algorithm": "linear",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "linear_full",
+      "algorithm": "linear",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "rf_recent",
+      "algorithm": "rf",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "extra_recent",
+      "algorithm": "extra",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "xgb_recent",
+      "algorithm": "xgb",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "lgb_recent",
+      "algorithm": "lgb",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "rf_water",
+      "algorithm": "rf",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "extra_water",
+      "algorithm": "extra",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "xgb_water",
+      "algorithm": "xgb",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "lgb_water",
+      "algorithm": "lgb",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "rf_full",
+      "algorithm": "rf",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "extra_full",
+      "algorithm": "extra",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "xgb_full",
+      "algorithm": "xgb",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "lgb_full",
+      "algorithm": "lgb",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "xgb_history",
+      "algorithm": "xgb",
+      "pack": "history",
+      "power": 0
+    },
+    {
+      "name": "lgb_history",
+      "algorithm": "lgb",
+      "pack": "history",
+      "power": 0
+    },
+    {
+      "name": "LSTM",
+      "algorithm": "LSTM",
+      "pack": "full",
+      "power": -1
+    },
+    {
+      "name": "GRU",
+      "algorithm": "GRU",
+      "pack": "full",
+      "power": -1
+    }
+  ],
+  "chla": [
+    {
+      "name": "hold",
+      "algorithm": "hold",
+      "pack": "none",
+      "power": 0
+    },
+    {
+      "name": "linear_season",
+      "algorithm": "linear",
+      "pack": "season",
+      "power": 0
+    },
+    {
+      "name": "linear_recent",
+      "algorithm": "linear",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "linear_history",
+      "algorithm": "linear",
+      "pack": "history",
+      "power": 0
+    },
+    {
+      "name": "linear_water",
+      "algorithm": "linear",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "linear_full",
+      "algorithm": "linear",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "rf_recent",
+      "algorithm": "rf",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "extra_recent",
+      "algorithm": "extra",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "xgb_recent",
+      "algorithm": "xgb",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "lgb_recent",
+      "algorithm": "lgb",
+      "pack": "recent",
+      "power": 0
+    },
+    {
+      "name": "rf_water",
+      "algorithm": "rf",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "extra_water",
+      "algorithm": "extra",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "xgb_water",
+      "algorithm": "xgb",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "lgb_water",
+      "algorithm": "lgb",
+      "pack": "water",
+      "power": 0
+    },
+    {
+      "name": "rf_full",
+      "algorithm": "rf",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "extra_full",
+      "algorithm": "extra",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "xgb_full",
+      "algorithm": "xgb",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "lgb_full",
+      "algorithm": "lgb",
+      "pack": "full",
+      "power": 0
+    },
+    {
+      "name": "xgb_history",
+      "algorithm": "xgb",
+      "pack": "history",
+      "power": 0
+    },
+    {
+      "name": "lgb_history",
+      "algorithm": "lgb",
+      "pack": "history",
+      "power": 0
+    },
+    {
+      "name": "LSTM",
+      "algorithm": "LSTM",
+      "pack": "full",
+      "power": -1
+    },
+    {
+      "name": "GRU",
+      "algorithm": "GRU",
+      "pack": "full",
+      "power": -1
+    }
+  ]
+}

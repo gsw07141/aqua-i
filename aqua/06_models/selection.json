@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-29T12:06:56+09:00",
+  "development_years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "max_issue": "2025-12-22",
+  "protocol": "5d19d20354c63260c383989851bc9f82dfd76ef4d2c3cb506be4350f1dfb312a",
+  "code": {
+    "development.py": "8c1e841e282a97950b206ed71d1c8626031acb0b93f45d67f8846e6ed69e5657",
+    "learn.py": "3d392d3e8f01e36a4dab4e2bcaa82c314bb88ce1d1633f67e9787dfb58077f97",
+    "features.py": "e24d14b3792f251440952252da2666614f24354566b094ce8c815ed9b5aa5948",
+    "s06.py": "ca1732d03123e59dbb7cd060f1c740366089073425409b42f07f68025d70ceb9",
+    "neural.py": "633f21a72dd776bc3789822367da2c9f89c46013b213dc60f647d32c84a540ed",
+    "prepare_nn.py": "ddb84feaa0031ca9c7f831ce9b3023588eb0b9a31b0bf55ff046226b4f6c122d",
+    "metrics.py": "35a68c145a8808fc38a92cf4ff5c4809de21ef3c4e494d8387bd723d5f4822a2",
+    "panel.py": "ace359bef70801b301d140768efefc98138cdcb90c79994eae0d44f03d9beb9e"
+  },
+  "selected": {
+    "stage": {
+      "name": "hold",
+      "algorithm": "hold",
+      "pack": "none",
+      "power": 0,
+      "threshold": null,
+      "within_limit": true
+    },
+    "up": {
+      "name": "rf_recent_bal",
+      "algorithm": "rf",
+      "pack": "recent",
+      "power": 1,
+      "threshold": 0.2,
+      "within_limit": true
+    },
+    "cells": {
+      "name": "lgb_recent_bal",
+      "algorithm": "lgb",
+      "pack": "recent",
+      "power": 1,
+      "threshold": null,
+      "within_limit": true
+    },
+    "count": {
+      "name": "linear_recent",
+      "algorithm": "linear",
+      "pack": "recent",
+      "power": 0,
+      "threshold": null,
+      "within_limit": true
+    },
+    "chla": {
+      "name": "extra_full",
+      "algorithm": "extra",
+      "pack": "full",
+      "power": 0,
+      "threshold": null,
+      "within_limit": true
+    }
+  },
+  "oof": "b2c29970f1bbebcac34c480878fa8a4b23ccd5bbed3a51f199281e0b62ed1570",
+  "seed": 1729,
+  "test_opened": false
+}

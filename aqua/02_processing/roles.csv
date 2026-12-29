@@ -1,0 +1,52 @@
+﻿field,role
+site_id,시점 정보 또는 입력 후보
+issue_at,시점 정보 또는 입력 후보
+target_date,사후 정답
+state_asof,시점 정보 또는 입력 후보
+state_t7,사후 정답
+up,사후 정답
+target_sample_date,사후 정답
+lead_days,사후 정답
+target_available_at,사후 정답
+target_cells,사후 정답
+target_chla,사후 정답
+cells_last,시점 정보 또는 입력 후보
+cells_age_days,시점 정보 또는 입력 후보
+cells_available_at,시점 정보 또는 입력 후보
+sample_date,시점 정보 또는 입력 후보
+source_file,시점 정보 또는 입력 후보
+cells_prev,시점 정보 또는 입력 후보
+cells_gap,시점 정보 또는 입력 후보
+water_temp_last,시점 정보 또는 입력 후보
+water_temp_age_days,시점 정보 또는 입력 후보
+water_temp_available_at,시점 정보 또는 입력 후보
+water_temp_prev,시점 정보 또는 입력 후보
+water_temp_gap,시점 정보 또는 입력 후보
+chla_last,시점 정보 또는 입력 후보
+chla_age_days,시점 정보 또는 입력 후보
+chla_available_at,시점 정보 또는 입력 후보
+chla_prev,시점 정보 또는 입력 후보
+chla_gap,시점 정보 또는 입력 후보
+change_date,사후 정답
+notice_days,사후 정답
+notice_hours,사후 정답
+board_id,사후 정답
+target_band,사후 정답
+last_band,시점 정보 또는 입력 후보
+last_actual,사후 정답
+year,시점 정보 또는 입력 후보
+month,시점 정보 또는 입력 후보
+split,시점 정보 또는 입력 후보
+fresh,시점 정보 또는 입력 후보
+quality,시점 정보 또는 입력 후보
+air_temp_7d,탐색 전용
+inflow_7d,탐색 전용
+inflow_7d_prev,탐색 전용
+level_last,탐색 전용
+storage_pct_7d,탐색 전용
+wind_7d,탐색 전용
+dam_rain_7d,탐색 전용
+outflow_7d,탐색 전용
+sunshine_7d,탐색 전용
+review_band,사후 정답
+retro_only,사후 정답

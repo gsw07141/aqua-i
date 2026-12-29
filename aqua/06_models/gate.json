@@ -1,0 +1,35 @@
+{
+  "stage": 6,
+  "started": "2026-12-29T12:06:44+09:00",
+  "criterion": "과제마다 유지 기준과 후보를 같은 연도·표본으로 비교하고 선정표, 임계값, 설정, 검증 예측값을 보존한다. 개발에 2026년 사용 0건.",
+  "protocol": "5d19d20354c63260c383989851bc9f82dfd76ef4d2c3cb506be4350f1dfb312a",
+  "status": "PASS",
+  "ended": "2026-12-29T12:06:57+09:00",
+  "metrics": {
+    "task_configurations": 167,
+    "year_configurations": 668,
+    "oof_rows": 75568,
+    "best": {
+      "stage": "hold",
+      "up": "rf_recent_bal",
+      "cells": "lgb_recent_bal",
+      "count": "linear_recent",
+      "chla": "extra_full"
+    },
+    "test_used": false
+  },
+  "code_sha256": "ca1732d03123e59dbb7cd060f1c740366089073425409b42f07f68025d70ceb9",
+  "artifacts": {
+    "README.md": "9bccd0da9b2b6fbfcfb7e89bb29869cd5fd3aa79da873f1f890b46615ce95295",
+    "all_scores.csv": "6c033075808d6c6e7e0d535a27b5358281abefc6f7f6cfd1bc575b448af7e8be",
+    "by_group.csv": "e0ea3f36d30b9d80b8ff2633f5d5b779b4996e68bbe870497c317637cc297d54",
+    "candidates.json": "74669325b01b238423fd412ef4b2f4a524e372174a14188f49bfa94370d333f0",
+    "development.png": "af337a09bab90e790f7e2bc3d29de8314842146a4ba4a3c25cc4638bf207d70b",
+    "earlier_year_selection.csv": "2329c6dcc6cf4b15538312f4ae9b066808a6d91da25cda6557bde8a472511921",
+    "leaderboard.csv": "a29cbe8a7ff96103cf3774dd4bef22f5174a390377b7b7f686d72b5025520c99",
+    "private/all_oof.csv": "b2c29970f1bbebcac34c480878fa8a4b23ccd5bbed3a51f199281e0b62ed1570",
+    "private/chosen_oof.csv": "1be7d3e6ef44a80bac69a618bbf5a7d8ed9db7b18dd9f56b4aeb1d32b3457e0e",
+    "selected_and_baseline.csv": "53386e584d3fed8fa6453e056d8921a3f0f37afa83a0d6c780f0ba9320fff180",
+    "selection.json": "5cc5246b2b5b5bf882086ed0706fc40e9ea2a6c09ef6eda51802f086607a525b"
+  }
+}

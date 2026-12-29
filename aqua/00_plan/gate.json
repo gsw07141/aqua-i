@@ -1,0 +1,24 @@
+{
+  "stage": 0,
+  "started": "2026-12-29T11:54:53+09:00",
+  "criterion": "목표, 기간, 비교 기준, 오탐 한도, 자료 사용 범위와 통과 기준을 명시하고 버전을 고정한다.",
+  "protocol": "5d19d20354c63260c383989851bc9f82dfd76ef4d2c3cb506be4350f1dfb312a",
+  "status": "PASS",
+  "ended": "2026-12-29T11:54:53+09:00",
+  "metrics": {
+    "targets": 5,
+    "sites": 3,
+    "development_years": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "evaluation": 2026
+  },
+  "code_sha256": "0332e08c37ba9165c2c8b7709e12d294406f7409cfc169995e0b0d1538a5eac0",
+  "artifacts": {
+    "README.md": "c11bf4c006fc20fba5577b296527f01a688806003b3db767110ce226b127ffea",
+    "protocol.json": "5d19d20354c63260c383989851bc9f82dfd76ef4d2c3cb506be4350f1dfb312a"
+  }
+}

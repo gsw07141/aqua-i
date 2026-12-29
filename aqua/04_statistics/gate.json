@@ -1,0 +1,28 @@
+{
+  "stage": 4,
+  "started": "2026-12-29T12:00:09+09:00",
+  "criterion": "같은 표본에서 단순 및 보정 상관을 계산한다. 지점·시간 의존을 고려한 불확실성과 시차 민감도를 함께 보고한다.",
+  "protocol": "5d19d20354c63260c383989851bc9f82dfd76ef4d2c3cb506be4350f1dfb312a",
+  "status": "PASS",
+  "ended": "2026-12-29T12:00:14+09:00",
+  "metrics": {
+    "common_n": 567,
+    "dates": 192,
+    "bootstrap_each": 1500,
+    "blocks": [
+      4,
+      8
+    ]
+  },
+  "code_sha256": "c6b0aaaade465a70fefd634602724684d2bd9744549d07a703b9d51e1e69718f",
+  "artifacts": {
+    "README.md": "b177f9a3da783d02784b67afab90644656684bb3d9acde791e4c90e65de5a481",
+    "calendar_lags.csv": "dca80fb9335d06c588ab8d50da0b46e008e289c7475cb97c7023bb595790bf9c",
+    "pair_counts.csv": "142d6b51a962a4b829e4dd035ee0c10ec0526c8cdb2b03d73ca74bfa36498322",
+    "pearson_log.csv": "6965caac3a68e9cc19ed5ab7e1ff8751e21e88c13e98ba157c77cebdbae7c6fa",
+    "rank.png": "a896930f890b42d388dcdea311c7738598b01ae3254f183accd36f7f18edd95f",
+    "rank_associations.csv": "1a3b0f43b55fe458e31a026f3da62df06911e14ceb22f82be790b1874bd6c358",
+    "robustness.csv": "1588ae1a0ebeecd861f6a111b85498f4173185c1ce68d2512dfc9715ad5c0605",
+    "spearman.csv": "8e56c7529a0f7a7210e17e2849bef6735699e4c1ba1868faf24578b640f592e9"
+  }
+}

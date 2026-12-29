@@ -1,0 +1,9 @@
+.local/
+.venv/
+node_modules/
+**/private/
+**/private.*
+**/private_*
+09_dashboard/index.html
+09_dashboard/previews/
+09_dashboard/*.zip

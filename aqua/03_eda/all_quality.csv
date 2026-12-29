@@ -1,0 +1,4 @@
+﻿quality,calendar,valid_state,up,measured,usable,recent_pair,strict7,high,onset,age_median,coverage,observed_high_rate
+missing,72,72,0,12,0,0,12,0,0,,0.1666666667,0
+recent,668,666,36,570,570,570,519,56,17,7,0.8532934132,0.09824561404
+stale,643,643,1,121,121,0,115,5,1,98,0.1881804044,0.04132231405

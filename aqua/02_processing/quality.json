@@ -1,0 +1,10 @@
+{
+  "calendar": 1557,
+  "unique_samples": 856,
+  "duplicates": 0,
+  "temporal_errors": 0,
+  "cross_year_excluded": 27,
+  "unverified_states": 2,
+  "bad_dates_raw": 14,
+  "sample_conflicts": 4
+}

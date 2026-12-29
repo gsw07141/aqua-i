@@ -1,0 +1,24 @@
+{
+  "stage": 1,
+  "started": "2026-12-29T11:56:38+09:00",
+  "criterion": "원본 436개와 연차 대조 파일 9개의 크기와 SHA-256 일치율 100%. 필수 가공표와 미확보 목록을 확인한다.",
+  "protocol": "5d19d20354c63260c383989851bc9f82dfd76ef4d2c3cb506be4350f1dfb312a",
+  "status": "PASS",
+  "ended": "2026-12-29T11:56:39+09:00",
+  "metrics": {
+    "verified": 445,
+    "missing_sources": 7,
+    "input_tables": 12,
+    "isolated_late_release": 1
+  },
+  "code_sha256": "316e710101c62f2de8bf3e6049f0610fbf0c62291f29fb7a3e726a1a2d6984cc",
+  "artifacts": {
+    "README.md": "072f4170073af85efad483cf8c289b36376de49bda528d9409b4fa02f268fd7c",
+    "catalog.csv": "37d3d9037fdd15aa5b4837713b93c70014ed6544d9639da9084f9b8142af0221",
+    "processed_snapshot.csv": "60dd1fd71234ea69b97068424fea24cb788f64d777bc587985c8af05373e9285",
+    "publication_coverage.csv": "e373728a6d0dfe6e1c14c715619468b4b6d160587467dff140cad63d83f06c1a",
+    "source_sizes.csv": "c25edffc809da90b51c62fa2958feb524885555187ec7f1bdf6a3c746db9e5c9",
+    "supplement.json": "7b20ba2d93d645396e01d8df013150b5e8b431a2eb1fe2ffaede802e661d5d90",
+    "verified_sources.csv": "2f1ffe478cad649ef8654ff3451483274cbf61c5170589903140a9576c51eee6"
+  }
+}

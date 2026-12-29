@@ -1,0 +1,26 @@
+﻿id,dataset,provider,status,detail,limits,role
+K01,통합물관리 수질 자료,국립환경과학원,성공,https://www.data.go.kr/data/15169680/fileData.do,100행 조사표에 대상 G 코드 없음,기타 참고 또는 미확보
+K02,금강수계 조류현황,금강유역환경청,부분 성공,https://mcee.go.kr/gg/web/board/read.do?boardId=1916280&boardMasterId=715&menuId=10141,"연도 오류와 공백, 공표 지연",시점 검증 입력과 채수 정답
+K03,조류경보제 운영 매뉴얼 표 1·지점표,환경부·국립환경과학원,성공,https://www.water.or.kr/upload/board/2026/04/20260416110044_1.pdf,시각·당시 공개 이력 미수록,발령 복원
+K04,날씨누리 과거관측,기상청,성공,https://www.weather.go.kr/w/weather/land/past-obs/obs-by-element.do,"강수 공란, 위치 이력 미검증",보조 분석
+K05,경보 시 정수 냄새 검사,한국수자원공사,성공,https://www.data.go.kr/data/15117560/fileData.do,"같은 행 반복, 시설 식별 불가",기타 참고 또는 미확보
+K06,MyWater 대청댐 일 수문,한국수자원공사,성공,https://www.water.or.kr/kor/menu/sub.do?menuId=13_91,"댐 공통, 과거 판본 시각 미확인",보조 분석
+K07,대청호 발령·하향·해제 공지,금강유역환경청,성공,https://mcee.go.kr/gg/web/board/read.do?boardId=1757320&boardMasterId=237&menuId=2291,"누락 공지 가능성, 배포일과 차이",발령 복원
+K08,WAMIS 수질측정망 관련 정보,한강홍수통제소,성공,https://www.data.go.kr/data/15122594/fileData.do,"반복 열, 음수 기호, 월 집계",위치 검토
+K09,취수시설 현황,한국수자원공사,성공,https://www.data.go.kr/data/15131378/fileData.do,시설 명칭에 의한 추정 위험,기타 참고 또는 미확보
+K10,경보 시 원수 독소 검사,한국수자원공사,성공,https://www.data.go.kr/data/15117553/fileData.do,"발령 후 편의표본, 시료 구분 필요",기타 참고 또는 미확보
+K11,경보 시 정수 독소 검사,한국수자원공사,성공,https://www.data.go.kr/data/15117559/fileData.do,수역별 원수와 일대일 불가,기타 참고 또는 미확보
+K12,경보 시 원수 냄새 검사,한국수자원공사,성공,https://www.data.go.kr/data/15117555/fileData.do,"헤더 이동 의심, 실제 열 순서 검토",기타 참고 또는 미확보
+K13,광역 정수장 제원정보,한국수자원공사,성공,https://www.data.go.kr/data/15049844/fileData.do,실제 처리량 없음,기타 참고 또는 미확보
+K14,수문제원현황,한국수자원공사,성공,https://www.data.go.kr/data/15083336/fileData.do,"조정지 구별, 일변동 없음",기타 참고 또는 미확보
+I01,전국 내륙 수질 위성 매칭 검증표,Lee·Kim / Zenodo,성공,https://zenodo.org/records/23750573,"위성일 선택편향, 모형값 섞임",기타 참고 또는 미확보
+I02,대청댐 상류 수위·유입 연구 장부,Koo / 4TU,성공,https://data.4tu.nl/datasets/e343331b-496f-40ab-83eb-f546df6dffa6/1,"공백 기호, 연구판 고정",기타 참고 또는 미확보
+I03,창녕함안보 녹조 연구표,Zenodo 연구팀,성공,https://zenodo.org/records/21995825,"타 수계, 대청호 결합 불가",기타 참고 또는 미확보
+I04,ERA5 일 재분석,ECMWF / Open-Meteo,성공,https://open-meteo.com/en/docs/historical-weather-api,재분석 지연과 공간 평균,기타 참고 또는 미확보
+K15,조류경보제 조회서비스,국립환경과학원,인증 대기,https://www.data.go.kr/data/15126738/openapi.do,"키 필요, 명세상 100mL 표기 대조",기타 참고 또는 미확보
+K16,수질 DB 측정망,국립환경과학원,인증 대기,https://www.data.go.kr/data/15081073/openapi.do,"키 필요, G망과 다름",기타 참고 또는 미확보
+K17,다목적댐 방류수 수질,한국수자원공사,인증 대기,https://www.data.go.kr/data/15099032/openapi.do,"키 필요, 취수원과 다름",기타 참고 또는 미확보
+K18,광역정수장 슬러지 처리실적,한국수자원공사,실패·빈 응답,https://www.data.go.kr/data/15064529/fileData.do,"2025년 천안·청주 관리번호 조회는 표제만 반환, 코드 동등성 미확인",기타 참고 또는 미확보
+K19,국가 녹조 예측 원발표본,국립환경과학원,미확보,https://mcee.go.kr/home/web/board/read.do?boardId=1861480&boardMasterId=939&menuId=10598,"계획서만 확인, 원발표 전체 이력 경로 미확인",기타 참고 또는 미확보
+I05,일별 대기·복사,NASA POWER,대체 경로만 확인,https://power.larc.nasa.gov/docs/services/api/temporal/daily/,"태양시·지연, I04와 중복 목적",기타 참고 또는 미확보
+I06,GSOD 지상 일요약,NOAA NCEI,대체 경로만 확인,https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC00516,"보은 2024·대전 2026 경로 404, 단위 변환 필요",기타 참고 또는 미확보

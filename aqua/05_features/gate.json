@@ -1,0 +1,23 @@
+{
+  "stage": 5,
+  "started": "2026-12-29T12:01:24+09:00",
+  "criterion": "허용한 입력만 쓰고 미래값 교란 시험을 통과한다. 연도별 학습 정답·평가일 겹침 0건, 연속 주 입력 수를 검증한다.",
+  "protocol": "5d19d20354c63260c383989851bc9f82dfd76ef4d2c3cb506be4350f1dfb312a",
+  "status": "PASS",
+  "ended": "2026-12-29T12:01:25+09:00",
+  "metrics": {
+    "features": 26,
+    "calendar_tests": 6,
+    "leakage_failures": 0,
+    "folds": 20
+  },
+  "code_sha256": "b49c042a36725ea15d62295508b204524034c46b27aa967368bf40dab485ec18",
+  "artifacts": {
+    "README.md": "7c36a551be9469aee14b2901f1ddddbecac396ecb6edfc2ad6d19c92d3ec611b",
+    "features.csv": "eb2348573584d1418503025fcc4a52ded198bd774af9a009797e879161d4db3c",
+    "folds.csv": "bcbc8543f220cb8c5818bdac65b03c8f1dd898cb98877a20cf37c8ae7a932a1c",
+    "future_perturbation.csv": "97d45589c56e93afb50092dd835e1fa4e6d3fea266407dd664f677b81d7ac97b",
+    "private/development_features.csv": "df3ca651228ab7da996e978e5b6a6798d1281832cd7950a1d6e42b897ab3edbe",
+    "private/test_features.csv": "4919f2e41dfb3a9a62f91eb05fffbb6cdd4301c03efd822a31a0a7dab6647969"
+  }
+}

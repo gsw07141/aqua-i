@@ -1,0 +1,32 @@
+{
+  "stage": 2,
+  "started": "2026-12-29T11:58:01+09:00",
+  "criterion": "지점·발행일 중복 0건, 관측값 공개시각 위반 0건, 세 지점 달력 완전성 100%. 정답과 입력을 분리한다.",
+  "protocol": "5d19d20354c63260c383989851bc9f82dfd76ef4d2c3cb506be4350f1dfb312a",
+  "status": "PASS",
+  "ended": "2026-12-29T11:58:02+09:00",
+  "metrics": {
+    "calendar": 1557,
+    "unique_samples": 856,
+    "duplicates": 0,
+    "temporal_errors": 0,
+    "cross_year_excluded": 27,
+    "unverified_states": 2,
+    "bad_dates_raw": 14,
+    "sample_conflicts": 4
+  },
+  "code_sha256": "ad7c7f6183170ba31f0b556e90cff98d46503ed5ab3c5f3e75638ba5364304ed",
+  "artifacts": {
+    "README.md": "c533984e5a5ed98e89039349c8be97e22f11b666548ca24f6964644f42fd0996",
+    "boundary.csv": "4027c42060033584ce397c3adae98c31248c353ddfe12ae510abcecc45c44ff6",
+    "private/development_context.csv": "7b162136328de0a85ea9f57354b19697ff8440a126588e6e8c9568ab515e5d5c",
+    "private/development_inputs.csv": "fdafc97bda4c2d6b9020faca0af4127c0c43e0cb512433221eec358832918871",
+    "private/development_labels.csv": "f69a255f6cdc4385a1bd668d52211599d3ca6586f351b618c34105297082f6bf",
+    "private/test_context.csv": "f98ba42d767c766d81a8477026f5c2137a1fd2216f01350909cf754b70ccab24",
+    "private/test_inputs.csv": "955d9e167f6d42f0f028239443cfafdffe06578d7c8128398678d4e222c51301",
+    "private/test_labels.csv": "6ed176849086c4aaeca6a87448ae4e0de7e623e2c420d6f433e1b05c7c2febf4",
+    "quality.json": "282b8e4b2c1b8f8b4ec08e1d8ff2dec5c88566824a3456a0676801d3f3aecc75",
+    "reconstruction.csv": "7cc9337c18c3e864e4dcd0135f999843987e2c812143dbd9f2ad885873e13283",
+    "roles.csv": "43d83a991dbaeb9d9a66c1a0d6f0ba6e54d49703ee70f8d36598788517bec909"
+  }
+}
