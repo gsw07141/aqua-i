@@ -1,0 +1,9 @@
+# 아래 버전에서 돌려 확인함 (Python 3.10, CPU)
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+xgboost==3.2.0
+lightgbm==4.7.0
+joblib==1.6.0
+matplotlib==3.10.9
+torch>=2.2   # 2.12.1에서 확인
