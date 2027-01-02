@@ -1,0 +1,36 @@
+﻿열,뜻,단위,출처,쓰임
+site_id,조류경보 지점,,data/raw/algae (국립환경과학원 조류경보제 측정결과조회),키
+issue_at,발행 기준 월요일,날짜,계산,키
+target_sample_date,정답이 된 채수일 (발행 5~9일 뒤 중 7일 뒤에 가장 가까운 날),날짜,data/raw/algae (국립환경과학원 조류경보제 측정결과조회),정답 날짜
+year / month / week,"발행일의 연도, 월, ISO 주차",,issue_at에서 계산,분할·입력
+cells_last,발행일보다 먼저 채수된 가장 최근 유해남조류 세포수,세포/mL,data/raw/algae (국립환경과학원 조류경보제 측정결과조회),입력
+log_cells_last,log(1 + cells_last),,계산,입력
+cells_age_days,그 채수 뒤 지난 날수,일,계산,입력
+cells_change_1w,그 직전 채수 대비 log 세포수 변화 (두 채수가 10일 이내일 때만),,계산,입력
+last_stage,"가장 최근 채수 농도 구간 (0 미발생, 1 관심, 2 경계 이상)",,계산,입력·기준선
+chla_last,가장 최근 채수의 클로로필-a,mg/m³,data/raw/algae (국립환경과학원 조류경보제 측정결과조회),입력·기준선
+water_temp_last / ph_last / do_last,"가장 최근 채수의 수온, pH, 용존산소","°C, -, mg/L",data/raw/algae (국립환경과학원 조류경보제 측정결과조회),입력
+transparency_last / turbidity_last,"가장 최근 채수의 투명도, 탁도","m, NTU",data/raw/algae (국립환경과학원 조류경보제 측정결과조회),입력
+log_cells_hoenam,같은 발행 주 회남의 log_cells_last (상류 상태),,계산,입력
+lake_max_log_cells,같은 발행 주 세 지점 중 가장 큰 log_cells_last,,계산,입력
+season_sin / season_cos,연중 위치의 사인·코사인,,계산,입력
+site_회남 / site_문의 / site_추동,지점 표시 변수,0/1,계산,입력
+wq_tp / wq_tn,"표층 총인, 총질소 (발행일보다 wq-lag-days 일 이상 먼저 채수된 가장 최근 값)",mg/L,data/raw/water_quality (국립환경과학원 수질 DB),입력
+wq_np_ratio,총질소 ÷ 총인,,계산,입력
+wq_toc / wq_chla,"표층 총유기탄소, 클로로필-a","mg/L, mg/m³",data/raw/water_quality,입력
+wq_temp_diff,표층 수온 − 저층 수온,°C,계산,입력
+wq_do_bottom,저층 용존산소,mg/L,data/raw/water_quality,입력
+wq_age_days,"그 채수 뒤 지난 날수 (추동은 주 1회, 회남·문의는 월 1회 채수)",일,계산,입력
+air_temp_7d,"발행 전날까지 7일 평균 기온 (추동은 대전, 문의는 청주, 회남은 보은 관측소)",°C,data/raw/weather (기상청 ASOS 일자료),입력
+air_temp_change_7d,그 7일 평균 − 바로 앞 7일 평균,°C,계산,입력
+rain_7d / rain_14d,"발행 전날까지 7일, 14일 누적 강수량 (강수 없는 날은 0)",mm,data/raw/weather,입력
+sunshine_7d,발행 전날까지 7일 평균 일조시간,시간/일,data/raw/weather,입력
+wind_7d,발행 전날까지 7일 평균 풍속,m/s,data/raw/weather,입력
+log_inflow_7d / log_outflow_7d,"발행 전날까지 7일 평균 대청댐 유입량, 총방류량에 log(1+x)",㎥/s의 log,data/raw/dam (한국수자원공사 수문 운영 정보),입력
+dam_level,발행 전날 대청댐 수위,EL.m,data/raw/dam,입력
+dam_level_change_7d,발행 전날 수위 − 그 7일 전 수위,m,계산,입력
+target_stage,"다음 주 채수 농도 구간 (0 미발생 <1천, 1 관심 1천~1만, 2 경계 이상 ≥1만)",,계산,정답 (분류)
+target_stage_name,위 구간의 이름,,계산,표시용
+target_cells,다음 주 채수 유해남조류 세포수,세포/mL,data/raw/algae (국립환경과학원 조류경보제 측정결과조회),정답 (회귀 원값)
+log_target_cells,log(1 + target_cells),,계산,정답 (회귀)
+target_chla,다음 주 채수 클로로필-a,mg/m³,data/raw/algae (국립환경과학원 조류경보제 측정결과조회),정답 (회귀)

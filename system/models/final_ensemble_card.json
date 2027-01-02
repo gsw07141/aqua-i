@@ -1,0 +1,82 @@
+{
+  "main": "쌓기 앙상블(XGBoost, LightGBM, CatBoost, 로지스틱 회귀의 순서형 확률을 로지스틱 회귀로 합침) + 문턱",
+  "comparison": "평균 앙상블 + 등위 보정 + 문턱 + 결합 규칙 (method=\"average\")",
+  "features": [
+    "log_cells_last",
+    "cells_age_days",
+    "cells_change_1w",
+    "last_stage",
+    "chla_last",
+    "water_temp_last",
+    "ph_last",
+    "do_last",
+    "transparency_last",
+    "turbidity_last",
+    "log_cells_hoenam",
+    "lake_max_log_cells",
+    "season_sin",
+    "season_cos",
+    "site_회남",
+    "site_문의",
+    "site_추동",
+    "air_temp_7d",
+    "air_temp_change_7d",
+    "rain_7d",
+    "rain_14d",
+    "sunshine_7d",
+    "wind_7d",
+    "log_inflow_7d",
+    "log_outflow_7d",
+    "dam_level",
+    "dam_level_change_7d",
+    "wq_tp",
+    "wq_tn",
+    "wq_toc",
+    "wq_chla",
+    "wq_np_ratio",
+    "wq_temp_diff",
+    "wq_do_bottom",
+    "wq_age_days",
+    "hot_days_30",
+    "dry_days",
+    "gsr_7d",
+    "gsr_14d",
+    "water_hot_weeks",
+    "hoenam_minus_site",
+    "hoenam_change_1w"
+  ],
+  "n_features": 42,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "wq_lag_days": 60,
+  "thresholds": {
+    "average": [
+      0.3,
+      0.45
+    ],
+    "stacking": [
+      0.3,
+      0.85
+    ]
+  },
+  "trained_rows": 1357,
+  "trained_period": [
+    "2017-01-23",
+    "2025-12-29"
+  ],
+  "tuned_on_years": [
+    2023,
+    2024,
+    2025
+  ],
+  "macro_F1_on_tuning_years": {
+    "average": 0.761,
+    "stacking": 0.767
+  },
+  "note": "macro_F1_on_tuning_years 는 문턱을 고른 자료에서 잰 값이라 성능 추정치가 아니다. 성능은 outputs/experiments_boost_wq60_summary.csv 를 본다."
+}
